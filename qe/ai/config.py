@@ -59,6 +59,22 @@ class BudgetConfig(FrozenModel):
     retry_backoff_s: float | None = Field(None, ge=0, le=60)
 
 
+class DataSourceConfig(FrozenModel):
+    """The corrected, snapshot-pinned price artifact a research run must use.
+
+    ``snapshot_id`` is verified (every file re-hashed) against the artifact on
+    disk, and ``calendar_version`` is the session calendar whose digest the
+    snapshot was built with. If anything differs the run is refused — there is
+    no fallback to the book's own lake. Optional (default ``None``), so existing
+    research-config hashes do not move.
+    """
+
+    dataset: str  # artifact name; must equal the last component of lake_root
+    lake_root: str  # relative to base_dir; read-only
+    snapshot_id: str = Field(pattern=r"^ds-[0-9a-f]{16}$")
+    calendar_version: str  # governance/calendars/nse-session-<calendar_version>.json
+
+
 class ResearchRunConfig(FrozenModel):
     schema_version: Literal["qe_ai_research/1"] = "qe_ai_research/1"
     name: str
@@ -85,6 +101,10 @@ class ResearchRunConfig(FrozenModel):
     region: str = "ap-south-1"
     seed: int = 0
     use_cache: bool = True
+    # Pinned corrected price artifact. REQUIRED for any real (paid) backend by
+    # run_research; None keeps the legacy behavior (the book's own lake) for the
+    # fake backend and tests.
+    data_source: DataSourceConfig | None = None
 
     @model_validator(mode="after")
     def _tiers(self) -> "ResearchRunConfig":

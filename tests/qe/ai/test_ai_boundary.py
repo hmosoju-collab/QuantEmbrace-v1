@@ -26,6 +26,7 @@ ALLOWED_QE = {
     "qe.data.panel",
     "qe.data.snapshot",
     "qe.data.feed",
+    "qe.data.session_calendar",  # the versioned session calendar (freshness guard + pinned data source)
     "qe.strategy.base",
     "qe.universe",
     "qe.clock",

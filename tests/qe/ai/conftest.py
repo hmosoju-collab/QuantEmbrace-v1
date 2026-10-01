@@ -81,3 +81,50 @@ def _no_network(monkeypatch):
 @pytest.fixture()
 def synthetic_lake(tmp_path, synthetic_panel) -> Path:
     return write_lake(tmp_path / "lake", synthetic_panel)
+
+
+# --- session calendar ----------------------------------------------------------------
+# run_research needs a session calendar (freshness guard). Tests run in a tmp base_dir
+# without governance/calendars, so — ONLY when the default calendar version has no file
+# there — they get a synthetic Mon-Fri calendar. A base_dir that has a real calendar file
+# (or any other version, or a tampered file) goes through the REAL loader unchanged.
+
+
+def synthetic_weekday_calendar(version: str = "v1"):
+    from datetime import date, timedelta
+
+    from qe.data.session_calendar import SessionCalendar, SessionInfo
+
+    start, end = date(2020, 1, 1), date(2030, 12, 31)
+    entries, d = [], start
+    while d <= end:
+        wk = d.weekday() < 5
+        entries.append(
+            SessionInfo(
+                d, wk, "REGULAR" if wk else "HOLIDAY", d if wk else None, "test",
+                "synthetic test calendar", version, "CONFIRMED",
+                "TEST_SESSION" if wk else "TEST_WEEKEND",
+            )
+        )  # fmt: skip
+        d += timedelta(days=1)
+    return SessionCalendar(version, (start, end), entries, {"synthetic": True})
+
+
+@pytest.fixture(scope="session")
+def _synthetic_calendar():
+    return synthetic_weekday_calendar()
+
+
+@pytest.fixture(autouse=True)
+def _default_session_calendar(monkeypatch, _synthetic_calendar):
+    from qe.ai.orchestration import graph
+    from qe.data.session_calendar import calendar_path
+
+    real = graph.load_session_calendar
+
+    def loader(version, base_dir):
+        if version == graph.DEFAULT_CALENDAR_VERSION and not calendar_path(version, base_dir).exists():
+            return _synthetic_calendar
+        return real(version, base_dir)
+
+    monkeypatch.setattr(graph, "load_session_calendar", loader)

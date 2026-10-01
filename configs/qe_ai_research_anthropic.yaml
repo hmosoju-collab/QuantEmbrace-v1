@@ -32,3 +32,11 @@ max_symbols: 3
 mask_identifiers: true
 seed: 0
 use_cache: true
+
+# Pinned corrected price artifact (calendar-validated lake; docs/architecture/research-calendar-integration-2026.md).
+# Verified read-only before every run; a mismatch refuses the run — there is NO fallback to backtest-data/lake.
+data_source:
+  dataset: nse-cal-v1
+  lake_root: backtest-data/lake_v2/nse-cal-v1
+  snapshot_id: ds-55f743b2f32a4243
+  calendar_version: v1            # governance/calendars/nse-session-v1.json (calendar id nse-session-v1)

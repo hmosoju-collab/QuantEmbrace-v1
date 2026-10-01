@@ -27,6 +27,7 @@ from qe.ai.tools import (
     load_research_data,
     regime,
 )
+from qe.ai.tools.datasource import DataSourceRefused, load_calendar_or_refuse
 from qe.config import RunConfig
 from qe.journal import read_header, read_journal
 
@@ -91,7 +92,14 @@ def run_fusion(
     book = book or RunConfig.from_yaml(base_dir / ai_cfg.book_config)
     as_of = date.fromisoformat(view.manifest["as_of"])
     if data is None:
-        data = load_research_data(book, as_of, base_dir)
+        src = ai_cfg.data_source  # the same pinned artifact the research run used; no fallback
+        try:
+            calendar = (
+                load_calendar_or_refuse(src.calendar_version, base_dir) if src is not None else None
+            )
+            data = load_research_data(book, as_of, base_dir, source=src, calendar=calendar)
+        except DataSourceRefused as exc:
+            raise FusionRefused(str(exc)) from exc
     if data.snapshot_id != view.header.get("data_snapshot_id"):
         raise FusionRefused(
             f"lake changed since the research run: snapshot {data.snapshot_id} != "

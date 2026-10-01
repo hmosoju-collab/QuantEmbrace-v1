@@ -22,9 +22,24 @@
 | Curated corpus line tampered or no longer passes the screen | Dropped on load and counted (`dropped_on_load`) | — | `test_ai_corpus.py::test_store_visibility_is_point_in_time_and_screens_tampered_lines` |
 | Post-trade: trade dates not in the panel | Skipped and counted; the run continues | `skipped` in `SESSION_END` | `test_ai_post_trade.py` |
 | Paid backend without `--allow-llm-spend` | Refused before any journal or file is written. Exit code 2. | — | `test_ai_cli.py::test_paid_backend_is_refused_without_spend_flag` |
+| Research data stale for the requested `as_of`, or none at all | **Whole run refused before any LLM client is built**, whatever the spend flag says. No journal or report is written. Exit code 2. See §Data freshness guard | `ResearchRunRefused` (exit 2) | `test_ai_freshness_guard.py` |
 | Lake changed between research and fusion | Fusion refused. Re-run research first. | `REFUSED` (exit 2) | `test_ai_fusion_parity.py::test_fusion_view_annotates_the_engine_record` |
 | Weighted fusion requested outside `study` | Refused | `REFUSED` (exit 2) | `test_ai_fusion.py::test_weighted_modes_refused_outside_study` |
 | AI signal missing, unavailable or contaminated | Fusion falls back to the quant score (`S = q`, weight 0) | row `ai_usable=false` with a reason | `test_ai_fusion.py::test_unavailable_ai_falls_back_to_quant` |
+
+## Data freshness guard (added 2026-10-01)
+
+**Why.** `ResearchDataAPI.at` returns the last row *knowable* at `as_of`. With a lake that ends on 2026-07-14, a request for 2026-09-30 therefore ran on 2026-07-14 data, marked every signal contaminated, and would have paid an LLM for it. Found in the first real-run attempt ([first-real-ai-run.md §8.1](../architecture/first-real-ai-run.md)).
+
+**Rule (updated 2026-10-01, session calendar).** `run_research` loads the data, resolves the decision row it would actually use, and counts the **confirmed trading sessions** in `(actual, as_of]` from the versioned NSE calendar (`governance/calendars/nse-session-v1.json`). More than `MAX_RESEARCH_DATA_STALENESS_TRADING_DAYS = 5` behind raises `ResearchRunRefused` (the CLI exits 2); exactly 5 is allowed. Weekdays are never counted. The guard also refuses when the calendar cannot settle a date in the window (UNVERIFIED, UNKNOWN, outside coverage), when the data's own date is not a confirmed session, or when the calendar file is missing or fails its digest check. Full detail: [research-calendar-integration-2026.md](../architecture/research-calendar-integration-2026.md).
+
+**Fail-closed ordering.** The spend flag, the session calendar, the pinned data source and the guard all run in `run_research` *before* `build_client`, the journal and the budget. A refusal creates no LLM client, makes no request, spends nothing, and writes no journal or report. The one thing it can leave behind is the data-snapshot manifest (`<lake>/_snapshots/ds-*.json`) that loading the data pins: the guard needs the loaded panel to know which date a run would use, so it cannot run before that. The manifest is content-addressed and idempotent (re-running adds nothing), and is existing behavior, not new. `--allow-llm-spend` authorizes spending; it does not authorize stale research.
+
+**Notes.**
+- The threshold is a module constant in `qe/ai/orchestration/graph.py`, not a config field. A field on `ResearchRunConfig` would move the research config hash the shadow gate binds to (ADR-042), and a freshness floor should not be relaxable from YAML.
+- Superseded: the first version counted Mon-Fri and over-counted holidays. Holidays and weekends are now not sessions (calendar v1 confirms 11 holidays in 2026); a special weekend session counts once the calendar confirms it.
+- A fresh run records `data_freshness` (staleness and the maximum) in its `RUN_MANIFEST`.
+- **This is data freshness, not look-ahead protection.** Whether each piece of evidence was knowable by the cutoff is a separate control (`ResearchDataAPI`, `Evidence.knowledge_ts`, the `ResearchSignal` validator). Passing one proves nothing about the other.
 
 ## Operational note: iCloud-evicted lake files
 

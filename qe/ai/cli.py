@@ -88,7 +88,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.cmd == "research":
         from qe.ai.config import ResearchRunConfig
         from qe.ai.llm import SpendNotAllowed
-        from qe.ai.orchestration import run_research
+        from qe.ai.orchestration import ResearchRunRefused, run_research
         from qe.ai.reporting import write_research_report
 
         cfg = ResearchRunConfig.from_yaml(base / args.config)
@@ -101,7 +101,7 @@ def main(argv: list[str] | None = None) -> int:
                 allow_spend=args.allow_llm_spend,
                 extra_symbols=extra,
             )
-        except SpendNotAllowed as exc:
+        except (SpendNotAllowed, ResearchRunRefused) as exc:
             print(f"REFUSED: {exc}", file=sys.stderr)
             return 2
         out = write_research_report(result.journal_path, base)

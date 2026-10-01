@@ -14,17 +14,22 @@ class SpendNotAllowed(RuntimeError):
     pass
 
 
+def require_spend_allowed(cfg: ResearchRunConfig, allow_spend: bool) -> None:
+    """A paid backend needs the operator's explicit ``--allow-llm-spend``."""
+    if cfg.backend != "fake" and not allow_spend:
+        raise SpendNotAllowed(
+            f"backend={cfg.backend} makes paid LLM calls; re-run with --allow-llm-spend"
+        )
+
+
 def build_client(
     cfg: ResearchRunConfig, *, allow_spend: bool, runtime_client: object | None = None
 ) -> LLMClient:
     """The fake backend is free; any real backend requires the operator's
     explicit ``--allow-llm-spend`` (zero-spend default, ADR-043 §7)."""
+    require_spend_allowed(cfg, allow_spend)
     if cfg.backend == "fake":
         return FakeLLM(seed=cfg.seed)
-    if not allow_spend:
-        raise SpendNotAllowed(
-            f"backend={cfg.backend} makes paid LLM calls; re-run with --allow-llm-spend"
-        )
     if cfg.backend == "anthropic":
         return AnthropicLLM(timeout_s=cfg.budget.timeout_s, runtime_client=runtime_client)
     return BedrockLLM(
@@ -50,4 +55,5 @@ __all__ = [
     "SpendNotAllowed",
     "build_client",
     "cache_key",
+    "require_spend_allowed",
 ]

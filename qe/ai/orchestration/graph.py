@@ -1,6 +1,7 @@
 """The research graph — an explicit DAG, deterministic given its inputs.
 
-    load (PIT panel + snapshot) → regime tool → regime analyst      (once per run)
+    session calendar → pinned data source (verified) → data freshness guard → LLM client
+                 → regime tool → regime analyst                     (once per run)
     per symbol:  tools → analysts → [bull <-> bear] x rounds → critic → synthesizer
                  → ResearchSignal v1 (evidence attached + validated by code)
 
@@ -8,11 +9,19 @@ Every step is journaled to ``journals/ai/<run_id>.jsonl``. A symbol that fails
 (including a point-in-time violation, which invalidates its signal) is
 journaled as SYMBOL_FAILED and the run continues; an LLM failure never raises —
 it becomes a component status. Nothing here touches the trading engine.
+
+The freshness guard and the point-in-time checks are different controls. The
+guard asks "is the data this run would use recent enough for the requested
+date?" and refuses the whole run before any LLM client exists. The PIT checks
+(ResearchDataAPI, Evidence.knowledge_ts, the ResearchSignal validator) ask "was
+each piece of evidence knowable by the cutoff?". Passing one says nothing about
+the other.
 """
 
 from dataclasses import dataclass
 from datetime import UTC, date, datetime
 from pathlib import Path
+from typing import NoReturn
 import uuid
 
 from qe.ai.agents import ANALYSTS, DEBATERS, AgentContext, run_agent, run_analyst
@@ -25,6 +34,7 @@ from qe.ai.llm import (
     ResponseCache,
     RunBudget,
     build_client,
+    require_spend_allowed,
 )
 from qe.ai.models import (
     DIRECTIONAL,
@@ -38,6 +48,7 @@ from qe.ai.models import (
     is_contaminated,
 )
 from qe.ai.orchestration.debate import debate_status, run_debate
+from qe.ai.orchestration.information_set import build_information_set
 from qe.ai.orchestration.journal import ResearchJournal
 from qe.ai.orchestration.modes import MODES, SYMBOL_ANALYSTS, ModeSpec
 from qe.ai.orchestration.state import DebateTurn, SymbolState, observation_block, ok
@@ -60,10 +71,26 @@ from qe.ai.tools import (
     sentiment,
     technical,
 )
+from qe.ai.tools.datasource import DataSourceRefused, load_calendar_or_refuse
 from qe.config import RunConfig
+from qe.data.session_calendar import CalendarUnknown, SessionCalendar
 from qe.version import code_version
 
 SKIPPED = ComponentStatus.SKIPPED
+
+# Orchestration safety invariants, deliberately NOT configuration: a field on
+# ResearchRunConfig would move the research config hash the shadow gate binds to
+# (the ADR-042 lesson), and a freshness floor is not something a YAML file
+# should be able to relax.
+MAX_RESEARCH_DATA_STALENESS_TRADING_DAYS = 5
+# The session calendar used when a config pins none: governance/calendars/nse-session-v1.json
+# (calendar id "nse-session-v1", internal version "v1"). A real backend must pin its own
+# data_source (and so its calendar) explicitly.
+DEFAULT_CALENDAR_VERSION = "v1"
+
+
+class ResearchRunRefused(RuntimeError):
+    """The run was refused before any LLM client existed: nothing was sent or spent."""
 
 
 @dataclass(frozen=True)
@@ -71,6 +98,113 @@ class ResearchRunResult:
     run_id: str
     journal_path: Path
     report: ResearchReport
+
+
+def _refuse(requested: date, actual: date | None, behind: int | None, reason: str, cal: str) -> NoReturn:
+    stale = "unknown" if behind is None else f"{behind} (confirmed sessions, calendar {cal})"
+    raise ResearchRunRefused(
+        "\n".join(
+            (
+                "research run refused (data freshness guard)",
+                f"requested_as_of={requested.isoformat()}",
+                f"actual_data_date={actual.isoformat() if actual else 'none'}",
+                f"staleness_trading_days={stale}",
+                f"maximum_allowed_staleness_trading_days={MAX_RESEARCH_DATA_STALENESS_TRADING_DAYS}",
+                f"calendar_version={cal}",
+                f"reason: {reason}",
+                "No LLM client was created. No LLM request was made. No cost was incurred.",
+            )
+        )
+    )
+
+
+def load_session_calendar(version: str, base_dir: str | Path) -> SessionCalendar:
+    """The versioned session calendar, digest-checked; a missing or edited calendar is a refusal."""
+    try:
+        return load_calendar_or_refuse(version, base_dir)
+    except DataSourceRefused as exc:
+        raise ResearchRunRefused(str(exc)) from exc
+
+
+def check_data_freshness(
+    requested_as_of: date, actual_data_date: date | None, calendar: SessionCalendar
+) -> int:
+    """Fail closed unless the data a run would use is at most
+    MAX_RESEARCH_DATA_STALENESS_TRADING_DAYS confirmed SESSIONS behind the requested
+    date; returns the staleness. Sessions come from the versioned calendar — weekdays
+    are never counted, and a date the calendar cannot settle (UNVERIFIED, UNKNOWN,
+    outside coverage) refuses rather than being guessed. Data freshness only, NOT a
+    look-ahead check."""
+    cal = calendar.version
+    if actual_data_date is None:
+        _refuse(requested_as_of, None, None, "no usable market data at or before requested_as_of", cal)
+    try:
+        if not calendar.is_session(actual_data_date):
+            info = calendar.session_info(actual_data_date)
+            _refuse(
+                requested_as_of,
+                actual_data_date,
+                None,
+                f"the data's own date is not a trading session ({info.reason_code}): "
+                "the price data was not built against this calendar",
+                cal,
+            )
+        behind = calendar.sessions_after(actual_data_date, requested_as_of)
+    except CalendarUnknown as exc:
+        _refuse(requested_as_of, actual_data_date, None, f"the calendar cannot settle: {exc}", cal)
+    if behind > MAX_RESEARCH_DATA_STALENESS_TRADING_DAYS:
+        _refuse(
+            requested_as_of,
+            actual_data_date,
+            behind,
+            "available research data is materially stale relative to requested_as_of",
+            cal,
+        )
+    return behind
+
+
+def resolve_research_data(
+    cfg: ResearchRunConfig,
+    book: RunConfig,
+    as_of: date,
+    base_dir: Path,
+    data: ResearchData | None,
+    calendar: SessionCalendar,
+) -> tuple[ResearchData, ResearchDataAPI, int]:
+    """Load the data a run at ``as_of`` would research, resolve the decision row
+    it would actually use, and apply the session-calendar freshness guard. Raises
+    ResearchRunRefused (unverifiable data source, no usable data, or stale) — always
+    before any LLM client exists, whatever the spend flag says.
+
+    A config's ``data_source`` pins the corrected artifact + snapshot + calendar and
+    is verified read-only; if it cannot be verified the run stops. There is no
+    fallback to the book's own lake, and a real backend without a ``data_source``
+    is refused."""
+    market = book.universe.market
+    if data is None:
+        src = cfg.data_source
+        if src is None and cfg.backend != "fake":
+            raise ResearchRunRefused(
+                "research run refused (no pinned data source)\n"
+                f"backend={cfg.backend} requires a data_source (dataset + snapshot + calendar) "
+                "so the original lake can never silently become a research source.\n"
+                "No LLM client was created. No LLM request was made. No cost was incurred."
+            )
+        try:
+            data = load_research_data(
+                book, as_of, base_dir, source=src, calendar=calendar if src else None
+            )
+        except DataSourceRefused as exc:
+            raise ResearchRunRefused(f"{exc}\nNo LLM client was created. No cost was incurred.") from exc
+        except FileNotFoundError:  # no panel files for the window at all
+            _refuse(as_of, None, None, "no market data files in the research window", calendar.version)
+    try:
+        api = ResearchDataAPI.at(
+            data.panel, knowledge_ts(as_of, market), market, data.index_bars, data.corpus
+        )
+    except ValueError:  # no panel row knowable at as_of
+        _refuse(as_of, None, None, "no usable market data at or before requested_as_of", calendar.version)
+    return data, api, check_data_freshness(as_of, api.decision_date, calendar)
 
 
 def research_symbols(
@@ -97,16 +231,23 @@ def run_research(
     book: RunConfig | None = None,
     data: ResearchData | None = None,
     extra_symbols: tuple[str, ...] = (),
+    calendar: SessionCalendar | None = None,
 ) -> ResearchRunResult:
-    """``client`` / ``book`` / ``data`` injection is for tests; a real run
-    builds the client under the spend guard and loads the lake + snapshot."""
+    """``client`` / ``book`` / ``data`` / ``calendar`` injection is for tests; a real
+    run builds the client under the spend guard and loads the pinned data + calendar.
+
+    Order: spend flag, session calendar, pinned data source, freshness guard, and only
+    then the LLM client. Any refusal raises before the client exists —
+    ``allow_spend`` authorizes spending, not stale or unverified research."""
     base_dir = Path(base_dir)
+    if client is None:
+        require_spend_allowed(cfg, allow_spend)
     book = book or RunConfig.from_yaml(base_dir / cfg.book_config)
     market = book.universe.market
-    data = data or load_research_data(book, as_of, base_dir)
-    api = ResearchDataAPI.at(
-        data.panel, knowledge_ts(as_of, market), market, data.index_bars, data.corpus
+    calendar = calendar or load_session_calendar(
+        cfg.data_source.calendar_version if cfg.data_source else DEFAULT_CALENDAR_VERSION, base_dir
     )
+    data, api, staleness = resolve_research_data(cfg, book, as_of, base_dir, data, calendar)
     spec = QuantSpec.from_book(book)
     view = quant_view(api, spec) if spec else None
     symbols = research_symbols(cfg, view, extra_symbols)
@@ -125,6 +266,18 @@ def run_research(
                 "as_of": as_of.isoformat(),
                 "decision_date": api.decision_date.isoformat(),
                 "information_cutoff": api.cutoff.isoformat(),
+                "data_freshness": {
+                    "staleness_trading_days": staleness,
+                    "max_staleness_trading_days": MAX_RESEARCH_DATA_STALENESS_TRADING_DAYS,
+                    "counted_in": "confirmed sessions",
+                    "calendar_version": calendar.version,
+                    "calendar_digest": calendar.digest,
+                },
+                "data_source": cfg.data_source.model_dump(mode="json") if cfg.data_source else None,
+                "data_snapshot_id": data.snapshot_id,
+                "information_set": build_information_set(
+                    cfg, api, data, calendar, staleness, symbols, mode
+                ),
                 "market": market,
                 "book_config": cfg.book_config,
                 "book_config_hash": book.config_hash(),

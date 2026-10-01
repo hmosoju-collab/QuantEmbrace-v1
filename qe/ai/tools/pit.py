@@ -13,12 +13,15 @@ from pathlib import Path
 
 import pandas as pd
 
+from qe.ai.config import DataSourceConfig
 from qe.ai.corpus import Corpus, Document, load_corpus
 from qe.ai.models import ComponentStatus, Evidence
+from qe.ai.tools.datasource import verify_pinned_source
 from qe.clock import market_close_time, market_tz
 from qe.config import RunConfig
 from qe.data.lake import LakeError, OhlcvLake
 from qe.data.panel import Panel, load_panel, resolve_panel_files
+from qe.data.session_calendar import SessionCalendar
 from qe.data.snapshot import create_snapshot
 from qe.strategy.base import Context
 
@@ -150,13 +153,30 @@ class ResearchData:
 
 
 def load_research_data(
-    book: RunConfig, as_of: date, base_dir: str | Path = ".", *, start: date | None = None
+    book: RunConfig,
+    as_of: date,
+    base_dir: str | Path = ".",
+    *,
+    start: date | None = None,
+    source: DataSourceConfig | None = None,
+    calendar: SessionCalendar | None = None,
 ) -> ResearchData:
     """Load the PIT panel for [start or as_of - 2y, as_of] exactly as the engine
     does, plus market-level index closes when the lake has them, and pin one data
-    snapshot covering every file read (provenance for the research journal)."""
+    snapshot covering every file read (provenance for the research journal).
+
+    With ``source`` (a pinned corrected artifact) the artifact is verified first
+    (``verify_pinned_source``: full re-hash, calendar digest) and read READ-ONLY:
+    no snapshot is created and the reported snapshot id is the pinned one. A failed
+    verification raises DataSourceRefused — the book's own lake is never a
+    fallback."""
     base_dir = Path(base_dir)
-    lake_root = base_dir / book.data.lake_root
+    if source is not None:
+        if calendar is None:
+            raise ValueError("a pinned data source needs its session calendar")
+        lake_root = verify_pinned_source(source, base_dir, calendar)
+    else:
+        lake_root = base_dir / book.data.lake_root
     market = book.universe.market
     start = start or as_of - timedelta(days=WARMUP_DAYS)
     files = resolve_panel_files(
@@ -181,6 +201,9 @@ def load_research_data(
         dates = pd.to_datetime(bars["timestamp"]).dt.tz_convert(str(market_tz(market))).dt.date
         index_bars[sym] = pd.Series(bars["close"].to_numpy(), index=dates).groupby(level=0).last()
         index_files.extend(sym_files)
+    panel = load_panel(files, start, as_of, tz=str(market_tz(market)))
+    if source is not None:
+        return ResearchData(panel, source.snapshot_id, index_bars, load_corpus(base_dir))
     manifest = create_snapshot(
         lake_root,
         files + index_files,
@@ -194,5 +217,4 @@ def load_research_data(
             "index_symbols": sorted(index_bars),
         },
     )
-    panel = load_panel(files, start, as_of, tz=str(market_tz(market)))
     return ResearchData(panel, manifest["snapshot_id"], index_bars, load_corpus(base_dir))
