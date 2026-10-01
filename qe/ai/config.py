@@ -73,6 +73,10 @@ class DataSourceConfig(FrozenModel):
     lake_root: str  # relative to base_dir; read-only
     snapshot_id: str = Field(pattern=r"^ds-[0-9a-f]{16}$")
     calendar_version: str  # governance/calendars/nse-session-<calendar_version>.json
+    # Corporate-action ledger version (governance/corporate_actions/nse-ca-<v>.json). Optional
+    # (None is excluded from the hash); when set, the ledger must have been detected on THIS
+    # snapshot and pass its digest check, and evidence windows spanning an action are omitted.
+    corporate_actions: str | None = None
 
 
 class ResearchRunConfig(FrozenModel):

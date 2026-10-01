@@ -90,6 +90,34 @@ def _news(api: ResearchDataAPI, symbols: list[str], mode: ModeSpec) -> dict[str,
     }
 
 
+def _actions(api: ResearchDataAPI, symbols: list[str]) -> dict[str, Any]:
+    led = api.actions
+    if led is None:
+        return {
+            "status": "NOT_PINNED",
+            "reason": "no corporate-action ledger pinned: price windows are NOT checked for "
+            "splits/bonuses and raw-price artifacts are possible",
+        }
+    anchor = api.panel.date_at(max(0, api.pos - 252))  # the longest look-back (252 rows)
+    per_symbol = {
+        s: [
+            {"ex_date": a.ex_date.isoformat(), "price_ratio": a.price_ratio, "confidence": a.confidence}
+            for a in api.actions_spanning(s, anchor)
+        ]
+        for s in symbols
+    }
+    return {
+        "status": "AVAILABLE",
+        "ledger_version": led.version,
+        "ledger_digest": led.digest,
+        "source_snapshot_id": led.source_snapshot_id,
+        "detector": "ca_detect/1 (detected from the price data; no authoritative actions feed)",
+        "per_symbol_actions_in_252_row_window": per_symbol,
+        "treatment": "metrics whose look-back spans an action are omitted, never adjusted; "
+        "each omission is declared in that symbol's corp_action evidence",
+    }
+
+
 def build_information_set(
     cfg: ResearchRunConfig,
     api: ResearchDataAPI,
@@ -115,6 +143,7 @@ def build_information_set(
             "calendar_version": calendar.version,
             "calendar_digest": calendar.digest,
         },
+        "corporate_actions": _actions(api, symbols),
         "vix": _vix(api, data),
         "news": _news(api, symbols, mode),
         "fundamentals": {

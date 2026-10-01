@@ -40,3 +40,4 @@ data_source:
   lake_root: backtest-data/lake_v2/nse-cal-v1
   snapshot_id: ds-55f743b2f32a4243
   calendar_version: v1            # governance/calendars/nse-session-v1.json (calendar id nse-session-v1)
+  corporate_actions: v1           # governance/corporate_actions/nse-ca-v1.json (detected on this snapshot)

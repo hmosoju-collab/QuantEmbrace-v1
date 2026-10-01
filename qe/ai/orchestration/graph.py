@@ -200,7 +200,7 @@ def resolve_research_data(
             _refuse(as_of, None, None, "no market data files in the research window", calendar.version)
     try:
         api = ResearchDataAPI.at(
-            data.panel, knowledge_ts(as_of, market), market, data.index_bars, data.corpus
+            data.panel, knowledge_ts(as_of, market), market, data.index_bars, data.corpus, data.actions
         )
     except ValueError:  # no panel row knowable at as_of
         _refuse(as_of, None, None, "no usable market data at or before requested_as_of", calendar.version)

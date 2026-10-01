@@ -18,6 +18,12 @@ lake (``backtest-data/lake``) is never consulted as a substitute.
 from pathlib import Path
 
 from qe.ai.config import DataSourceConfig
+from qe.ai.tools.corporate_actions import (
+    CorporateActionLedger,
+    LedgerError,
+    ledger_path,
+    read_ledger,
+)
 from qe.data.session_calendar import CalendarError, SessionCalendar, load_calendar
 from qe.data.snapshot import SnapshotError, load_manifest, verify_snapshot
 
@@ -91,3 +97,27 @@ def verify_pinned_source(
             "snapshot verification failed: " + "; ".join(problems[:3]),
         )
     return lake_root
+
+
+def load_ledger_or_refuse(
+    version: str, base_dir: str | Path, expected_snapshot: str
+) -> CorporateActionLedger:
+    """The pinned corporate-action ledger: it must exist, pass its digest check and have been
+    detected on exactly the pinned snapshot. Anything else is a refusal, never a skip."""
+    path = ledger_path(version, base_dir)
+
+    def refuse(actual: str, reason: str) -> DataSourceRefused:
+        return DataSourceRefused(f"corporate_actions:{version}", expected_snapshot, actual, reason)
+
+    if not path.exists():
+        raise refuse("missing", f"no corporate-action ledger at {path}")
+    try:
+        ledger = read_ledger(path)
+    except (LedgerError, ValueError, KeyError) as exc:
+        raise refuse("unreadable", f"ledger unusable: {exc}") from exc
+    if ledger.source_snapshot_id != expected_snapshot:
+        raise refuse(
+            f"ledger detected on {ledger.source_snapshot_id}",
+            "the ledger was not detected on the pinned snapshot",
+        )
+    return ledger

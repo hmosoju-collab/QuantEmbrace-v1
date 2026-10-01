@@ -9,6 +9,8 @@ equal-weight proxy is compared with its own 200-day average.
 from dataclasses import dataclass
 import math
 
+import pandas as pd
+
 from qe.ai.models import ComponentStatus
 from qe.ai.tools.pit import ResearchDataAPI, ToolResult, evidence, unavailable
 from qe.universe import liquid_universe
@@ -38,7 +40,16 @@ def regime(api: ResearchDataAPI) -> tuple[ToolResult, RegimeReading]:
     members = liquid_universe(ctx.close, ctx.turnover, i, PROXY_N)
     if len(members) < 10:
         return unavailable(TOOL, None, "too few liquid names for a market proxy"), UNKNOWN
-    rets = ctx.close[members].iloc[i - WINDOW + 1 : i + 1].pct_change().mean(axis=1).fillna(0.0)
+    member_rets = ctx.close[members].iloc[i - WINDOW + 1 : i + 1].pct_change()
+    masked = 0
+    if api.actions is not None:  # a split day is not a market move: drop that member's return
+        dates = {pd.Timestamp(t).date(): t for t in member_rets.index}
+        for a in api.actions.entries:
+            t = dates.get(a.ex_date)
+            if t is not None and a.symbol in member_rets.columns:
+                member_rets.loc[t, a.symbol] = float("nan")
+                masked += 1
+    rets = member_rets.mean(axis=1).fillna(0.0)
     idx = (1.0 + rets).cumprod()
     sma = idx.rolling(SMA).mean().iloc[-1]
     ratio = float(idx.iloc[-1] / sma - 1.0)
@@ -52,6 +63,13 @@ def regime(api: ResearchDataAPI) -> tuple[ToolResult, RegimeReading]:
         evidence(api, TOOL, "r_value", r, "regime value R in [-1, 1]", None),
         evidence(api, TOOL, "proxy_members", len(members), "names in the PIT market proxy", None),
     ]
+    if masked:
+        ev.append(
+            evidence(
+                api, TOOL, "actions_masked", masked,
+                "member returns on detected corporate-action days excluded from the proxy", None,
+            )
+        )  # fmt: skip
     vix = api.index_series("INDIAVIX")
     if vix is not None and len(vix) >= 2:
         last = float(vix.iloc[-1])

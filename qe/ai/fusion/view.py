@@ -106,7 +106,9 @@ def run_fusion(
             f"{view.header.get('data_snapshot_id')} — re-run research first"
         )
     market = book.universe.market
-    api = ResearchDataAPI.at(data.panel, knowledge_ts(as_of, market), market, data.index_bars)
+    api = ResearchDataAPI.at(
+        data.panel, knowledge_ts(as_of, market), market, data.index_bars, None, data.actions
+    )
     spec = QuantSpec.from_book(book)
     if spec is None:
         raise FusionRefused("the annotated book has no cross-sectional factor to fuse with")

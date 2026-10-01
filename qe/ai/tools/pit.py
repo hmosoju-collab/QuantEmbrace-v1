@@ -16,7 +16,8 @@ import pandas as pd
 from qe.ai.config import DataSourceConfig
 from qe.ai.corpus import Corpus, Document, load_corpus
 from qe.ai.models import ComponentStatus, Evidence
-from qe.ai.tools.datasource import verify_pinned_source
+from qe.ai.tools.corporate_actions import CorporateAction, CorporateActionLedger
+from qe.ai.tools.datasource import load_ledger_or_refuse, verify_pinned_source
 from qe.clock import market_close_time, market_tz
 from qe.config import RunConfig
 from qe.data.lake import LakeError, OhlcvLake
@@ -25,7 +26,7 @@ from qe.data.session_calendar import SessionCalendar
 from qe.data.snapshot import create_snapshot
 from qe.strategy.base import Context
 
-TOOLS_VERSION = "qe_ai_tools/2"
+TOOLS_VERSION = "qe_ai_tools/3"  # /3: windows spanning a corporate action are omitted, with a declaration
 INDEX_SYMBOLS = {"NSE": ("INDIAVIX",)}
 WARMUP_DAYS = 730  # 2y: covers 252d momentum + SMA200 regime proxy
 
@@ -45,6 +46,9 @@ class ResearchDataAPI:
     # Curated announcement corpus (P9). Read through ``documents_for`` only, which
     # returns documents whose knowledge_ts <= the decision cutoff.
     corpus: Corpus = field(default_factory=Corpus)
+    # Detected corporate actions (a pinned ledger). None = no ledger pinned: no window is
+    # omitted and the run's information_set says so.
+    actions: CorporateActionLedger | None = None
 
     @classmethod
     def at(
@@ -54,6 +58,7 @@ class ResearchDataAPI:
         market: str,
         index_bars: dict[str, pd.Series] | None = None,
         corpus: Corpus | None = None,
+        actions: CorporateActionLedger | None = None,
     ) -> "ResearchDataAPI":
         """Last row knowable at ``as_of``: a request before today's close sees
         yesterday — the same-day bar is not knowable until the close."""
@@ -65,7 +70,7 @@ class ResearchDataAPI:
                 pos = i
         if pos is None:
             raise ValueError(f"no panel row is knowable at {as_of.isoformat()}")
-        return cls(panel, pos, market, dict(index_bars or {}), corpus or Corpus())
+        return cls(panel, pos, market, dict(index_bars or {}), corpus or Corpus(), actions)
 
     @property
     def decision_date(self) -> date:
@@ -87,6 +92,12 @@ class ResearchDataAPI:
             for d in self.corpus.documents.get(symbol, ())
             if floor < d.knowledge_ts <= self.cutoff
         )
+
+    def actions_spanning(self, symbol: str, anchor: date) -> list[CorporateAction]:
+        """Detected actions that a look-back starting at row-date ``anchor`` crosses."""
+        if self.actions is None:
+            return []
+        return self.actions.spanning(symbol, anchor, self.decision_date)
 
     def index_series(self, name: str) -> pd.Series | None:
         """PIT series ending exactly at the decision date, else None — a stale
@@ -150,6 +161,7 @@ class ResearchData:
     snapshot_id: str
     index_bars: dict[str, pd.Series]
     corpus: Corpus = field(default_factory=Corpus)
+    actions: CorporateActionLedger | None = None
 
 
 def load_research_data(
@@ -203,7 +215,12 @@ def load_research_data(
         index_files.extend(sym_files)
     panel = load_panel(files, start, as_of, tz=str(market_tz(market)))
     if source is not None:
-        return ResearchData(panel, source.snapshot_id, index_bars, load_corpus(base_dir))
+        ledger = (
+            load_ledger_or_refuse(source.corporate_actions, base_dir, source.snapshot_id)
+            if source.corporate_actions
+            else None
+        )
+        return ResearchData(panel, source.snapshot_id, index_bars, load_corpus(base_dir), ledger)
     manifest = create_snapshot(
         lake_root,
         files + index_files,
