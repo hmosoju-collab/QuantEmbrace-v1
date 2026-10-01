@@ -1,98 +1,104 @@
 # First Real FAST Research Run — 2026-09-30 (Phase 2B)
 
-> **Decision: STOP — CREDENTIAL_MISSING.** The run was **not executed**. No request was made to any provider, no LLM client was created, $0 spent, and nothing was written (no journal, report, cache entry, snapshot or config change).
-> The rotated Anthropic key is not available to this session (`ANTHROPIC_API_KEY` / `ANTHROPIC_AUTH_TOKEN` unset, no `ant` login). Presence was checked only; no value was read, `.env` was not opened, and no AWS or Zerodha credential was used or substituted.
-> Everything that could be verified offline was verified, and four items need a decision before the run (§K).
+> **Decision: PASS — READY FOR REVIEW** (one precondition exception and one data finding, both below).
+> Run `ai-delivery-book-ai-research-anthropic-20261001T232846561328Z-a52bed-23fda557a65f`, executed by the operator in their own terminal on 2026-10-01 (the assistant never held the key). Research only: nothing downstream was activated.
+> History: the first attempt stopped with `CREDENTIAL_MISSING`; the operator then approved four pre-run items (single bounded retry accepted, `information_set` manifest block added, `SKIPPED` vs `UNAVAILABLE` accepted, work committed as `8abb57a`), and ran the command.
 
 ## A. Preconditions
 
 | Gate | Result |
 |---|---|
-| Rotated dedicated Anthropic key available | **FAIL** — not present in this session (CREDENTIAL_MISSING) |
-| Provider / model | PASS (offline): Anthropic first-party, `claude-opus-5-5` (`configs/qe_ai_research_anthropic.yaml`); no fallback exists in the backend |
-| `--allow-llm-spend` required | PASS: enforced by `require_spend_allowed` before any data or client work |
-| Pinned dataset verified | PASS: `nse-cal-v1` resolved read-only; snapshot `ds-55f743b2f32a4243` re-verified (full re-hash) |
-| Calendar | PASS: `nse-session-v1` (version `v1`), digest `6c8f9f4e99c6d8e4…` matches the snapshot's recorded digest |
-| Decision date / cutoff | PASS: `actual_price_date` 2026-09-30, cutoff 2026-09-30 15:30 IST, staleness 0 sessions |
-| No fallback to the old lake | PASS: configured `data_source` makes any pin failure a refusal; a real backend without one is refused |
-| Universe exactly the approved three | PASS: the resolver yields `BHARTIARTL, KOTAKBANK, BAJFINANCE` (engine basket top 3, `max_symbols 3`, no extra symbols) |
-| Budget and call bound | PASS (see §C): 7 expected calls, run cap 60,000 tokens, per-call cap 4,096 |
-| No automatic retry | **CONFLICT** — see §K.1 |
-| Explicit missing-source declarations in the journal | **PARTIAL** — see §K.2 |
+| Dedicated, **newly rotated** Anthropic key | **EXCEPTION**: a key was used and the run authenticated, but the string pasted back to the assistant is **identical to the one exposed in chat earlier**, so it does not appear to have been rotated. It should be revoked now (see §K) |
+| Key never printed/persisted/committed | PASS for all artifacts: no `sk-ant-usr-` prefix and no key-shaped string exists in any journal, report, cache, doc, config or source file (the only "sk-ant" hits are docs describing the secret scan). The key is in the chat transcript because it was pasted there |
+| Provider / model / no AWS or Zerodha credential | PASS: Anthropic first-party, `claude-opus-5-5`, the command unset the AWS variables; no fallback exists |
+| `--allow-llm-spend` | PASS (passed explicitly) |
+| Pinned artifact | PASS: `nse-cal-v1`, snapshot `ds-55f743b2f32a4243` re-verified (0 problems, before and after the run), calendar `v1` digest `6c8f9f4e…` |
+| Universe exactly the approved three | PASS: BHARTIARTL, KOTAKBANK, BAJFINANCE |
+| No fallback / no new data / no VIX or news fetch | PASS: no fetch occurred; original lake, raw files, archive and corpus untouched |
+| Budget | PASS: 10,719 tokens used of the 60,000 run cap; per-call cap 4,096 never reached (max 845 out) |
 
-## B. Data contract (as approved)
+## B. Data contract as recorded in the run manifest (`RUN_MANIFEST.information_set`)
 
 ```
-PRICE        = AVAILABLE_PIT_SAFE   (nse-cal-v1, ds-55f743b2f32a4243)
-CALENDAR     = AVAILABLE            (nse-session-v1, version v1)
-VIX          = UNAVAILABLE_STALE    (series ends 2025-12-31; not refreshed)
-NEWS         = UNAVAILABLE_NO_PIT_COVERAGE  (no corpus coverage after 2026-07-14 for these symbols; nothing fetched)
-FUNDAMENTALS = UNAVAILABLE          (no source)
-SENTIMENT    = UNAVAILABLE          (no source)
+PRICE        = AVAILABLE_PIT_SAFE            (nse-cal-v1, ds-55f743b2f32a4243, staleness 0 sessions)
+CALENDAR     = AVAILABLE                     (nse-session-v1, version v1, digest 6c8f9f4e99c6d8e4…)
+VIX          = UNAVAILABLE_NOT_LOADED        (contract said UNAVAILABLE_STALE; see note)
+NEWS         = UNAVAILABLE_NO_PIT_COVERAGE   (corpus latest per symbol 2026-07-14 / 07-14 / 07-09; 0 in window; absence is NOT "no news")
+FUNDAMENTALS = UNAVAILABLE                   SENTIMENT = UNAVAILABLE
+analysts_not_run_in_mode = [fundamental, news, sentiment];   every source: substituted=false, never neutral
 ```
-No unavailable source may be treated as neutral. Verified in code: a missing analyst is excluded from `ai_score` (mean over OK directional analysts only), never scored as 0.
+VIX note: the pinned corrected lake holds no INDICES, so the run records "not loaded"; the original lake's VIX ends 2025-12-31 (documented in the preflight) but was deliberately not read. Both mean omitted, never neutral.
 
-## C. Run configuration (verified offline)
+## C. Run configuration
 
-| Item | Value |
-|---|---|
-| Provider / model | Anthropic first-party / `claude-opus-5-5`, `effort low`, no sampling parameters, no tools |
-| Config hash | `23fda557a65f82c2b9cae50000095994967e59897db5f827502b37ce37b97621` |
-| Mode | FAST: analysts per symbol `(technical, risk)`, 0 debate rounds, no critic, deterministic synthesis (no LLM) |
-| Expected provider calls | **7** = regime ×1 + 3 symbols × 2 analysts |
-| Budget | run cap 60,000 tokens; per-call 4,096; worst case reserved with no retry 28,672; timeout 60 s; breaker 3; cache on (`backtest-data/ai_cache`, an allowed AI path) |
-| Worst-case cost | 7 calls × 4,096 output tokens ≈ 28.7k output tokens ≈ **$0.57** at the repository's price comment ($4 / $20 per MTok, **unverified**); with one retry each, capped by the 60k run budget ≈ $1.15. A healthy run should cost cents (the probe used 21 in / 4 out tokens) |
-| Command (not run) | `python -m qe.ai research --config configs/qe_ai_research_anthropic.yaml --as-of 2026-09-30 --allow-llm-spend` (key supplied only through the environment of the operator's restricted shell) |
-| Code version | `7b166277ce72-dirty` (the working tree has uncommitted approved work; see §K.4) |
+Provider Anthropic first-party · model `claude-opus-5-5` (quick and deep) · `effort low` · config `configs/qe_ai_research_anthropic.yaml`, hash `23fda557a65f82c2…` · mode FAST · dataset `nse-cal-v1` · snapshot `ds-55f743b2f32a4243` · calendar `nse-session-v1` (`v1`) · cutoff 2026-09-30 15:30 IST · universe above · tickers masked in prompts (verified: 0 ticker strings in the 210-entry prompt/response cache) · seed 0 · code `8abb57a84e60` (clean) · tools version `qe_ai_tools/2` · corpus hash `336de7bb55a24493`.
 
 ## D. Provider execution
 
-Not executed: 0 requests, 0 tokens, $0, no latency, no stop reason, retry count n/a.
+| | |
+|---|---|
+| Requests | **7** (regime ×1, technical ×3, risk ×3) = the expected count; 0 cache hits |
+| Status / attempts / retries | all `OK`, 1 attempt each, **0 retries**, 0 failures, breaker never opened |
+| Stop reasons | all `end_turn` |
+| Tokens | **6,901 in / 3,818 out** (10,719 total) |
+| Latency | 5.2–9.3 s per call, 43.6 s summed |
+| Estimated cost | **about $0.10** (6,901 × $4/MTok + 3,818 × $20/MTok = $0.104), using the repository's price comment, which was not independently verified |
+| Prompts | `regime/1` `11cebdbe…`, `technical/1` `8be28701…`, `risk/1` `b78d0933…` (hashes recorded in the manifest) |
 
-## E–F. Analyst results and ResearchSignal validation
+## E. Analyst results
 
-Not produced. Expected shape from the code: technical, risk and the market-level regime analyst run; news, fundamental and sentiment are `SKIPPED` in FAST (their tool lookups are journaled as `UNAVAILABLE`); `ai_score` = technical score alone.
+| Analyst | Ran? | Notes |
+|---|---|---|
+| regime (market level) | yes | score 0.55, confidence 0.45, label RISK_ON (R = 0.81). **It stated "No volatility evidence was supplied, despite the task requesting it"**, i.e. it acknowledged the missing VIX instead of inventing one |
+| technical ×3 | yes | BHARTIARTL −0.20 (conf 0.45), KOTAKBANK 0.00 (0.30), BAJFINANCE −0.15 (0.45) |
+| risk ×3 | yes | risk scores 0.35 / 0.60 / 0.50 (advisory; the authoritative veto is the deterministic one) |
+| fundamental, news, sentiment | **no** (`SKIPPED` in FAST); their tool lookups are journaled `UNAVAILABLE` with reasons | no neutral value was invented: `ai_score` = the technical score alone |
+| debate, synthesis | no (`SKIPPED`; FAST synthesizes deterministically, 0 LLM calls) | |
+
+Content checks against the journaled evidence: the numbers quoted by the models match the supplied evidence values (for example BHARTIARTL 21d −3.0%, SMA50 gap −7.0%; BAJFINANCE RSI 34.3). Minor: some quoted values (e.g. BHARTIARTL `ret_21d`, `vol_63d`) were used in the text but not listed in `evidence_ids` (incomplete citation, not invention).
+
+## F. ResearchSignal validation
+
+| | |
+|---|---|
+| Produced | 3, all `research_signal/1`, re-validated from the journal with the full model validator (recomputed `ai_score`, contamination, point-in-time) |
+| PIT | `information_cutoff` = `timestamp` = 2026-09-30 15:30 IST; 8 evidence items per signal, latest `knowledge_ts` = the cutoff, **none after it** |
+| Contamination | 0/3 (decision date 2026-09-30 vs model cutoff 2026-06-30 + 90 d = 2026-09-28: a margin of two days) |
+| Provenance | model version, prompt versions, data sources (`quant, risk, tech, tools:qe_ai_tools/2`), knowledge cutoffs recorded |
+| Missing-source declaration | in the manifest (§B); per signal `fundamental/news/sentiment = SKIPPED` and their scores `None` |
+| Execution-like fields | none: no order, quantity, side, broker, position or weight field exists on the schema |
 
 ## G. Security
 
-No run occurred, so no runtime evidence. Static state is unchanged: the model has no tool surface; `qe.ai` cannot import broker, engine, risk, execution, AWS, shell or network modules (449 boundary cases pass; the one failure is the known iCloud duplicate); writes are confined to `journals/ai`, `reports/qe-ai`, `backtest-data/ai_cache`, `backtest-data/ai_corpus`.
+No broker, risk, execution, AWS, shell, filesystem or tool access is possible from the model: no `tools` parameter is sent, and the AST boundary test (452 passing cases; the one failure is the known iCloud duplicate) is unchanged apart from the earlier approved calendar line. The only network destination was `api.anthropic.com`. Writes were confined to `journals/ai`, `reports/qe-ai`, `backtest-data/ai_cache`. No secret appears in any output (§A).
 
 ## H. Side effects
 
-None: `journals/ai` still holds 6 files; the pinned artifact, calendar, snapshots, original lake and configs are unchanged; no production, paper or lifecycle state was touched.
+| | |
+|---|---|
+| Journals | +1 (`journals/ai` 6 → 7); +1 report directory (`signals.jsonl`, `summary.md`); prompt/response cache entries |
+| Snapshots | none created; `ds-55f743b2f32a4243` re-verified (0 problems; manifest SHA-256 unchanged) |
+| Datasets / calendar / configs | unchanged (no file in the corrected lake, original lake, raw, archive, corpus, `governance/calendars` or `configs` is newer than the run); git tree clean at `8abb57a` |
+| Production / paper / lifecycle state | untouched; AI weight remains 0; no Fusion, risk, paper, live or broker activity |
 
-## I. Tests
+## I. Test results (after the run)
 
-Not re-run for this task (no code changed). Last results: full `tests/qe` 892 passed, 1 failed — the known iCloud duplicate `qe/ai/llm/bedrock 2.py` (unchanged, not "fixed"); no new failures.
+| | |
+|---|---|
+| Existing known failure | `test_ai_boundary.py::…[qe/ai/llm/bedrock 2.py]` (iCloud duplicate, left as is) |
+| New failures | **none** |
+| Passed | full `tests/qe`: **906 passed, 1 failed, 0 skipped**; information-set 11, freshness 28, pinned source 16, agents 18, LLM 29, orchestration 15, schemas 14, fusion 22, engine-untouched 5; ruff clean |
 
 ## J. Decision
 
-**STOP — CREDENTIAL_MISSING**
+**PASS — READY FOR REVIEW**
 
-## K. Decisions needed before the run
+## K. Findings for the reviewer
 
-1. **Retries.** The existing config has `budget.max_retries: 1` (one retry per agent on timeout or malformed output, plus provider retries through the gateway), so "no automatic retry" is not true as configured. Setting it to 0 changes the config hash and was forbidden here. Options: (a) accept the existing single bounded retry and report the retry count, or (b) approve a separate config with `max_retries: 0`. Cost stays bounded by the 60k cap either way.
-2. **Missing-source declarations.** The journal already records news, fundamentals and sentiment as `UNAVAILABLE` (per-symbol `TOOL_CALL` events with reasons) and records the pin, snapshot, calendar version and digest in `RUN_MANIFEST`. It does **not** record VIX at all (the regime tool silently omits it), and the news reason reads "no announcements in the window", not `UNAVAILABLE_NO_PIT_COVERAGE`. Satisfying "the manifest must explicitly preserve the unavailable status and reason" needs a small additive code change (an `information_set` block in the manifest); you also said not to change FAST semantics. Options: (a) approve that additive manifest change, or (b) run as implemented and carry the declarations in this report only.
-3. **`SKIPPED` versus `UNAVAILABLE`.** Excluded analysts are recorded as `SKIPPED` (not part of FAST), while the sources are `UNAVAILABLE`; both are non-neutral and exclude the analyst from `ai_score`. Please confirm that distinction is acceptable.
-4. **Reproducibility stamp.** The run would be stamped `-dirty`. Committing the approved work first (your decision; nothing was committed) would give a clean, reproducible `code_sha`.
+1. **Revoke the key.** The same key string was reused after being exposed in chat. Create a new one in a dedicated workspace with a spend limit and revoke this one before any further run.
+2. **The price lake is unadjusted for corporate actions.** KOTAKBANK fell 80% in one day on 2026-01-14 (a split), BAJFINANCE 90% on 2025-06-16. The KOTAKBANK split is inside the 252-session window, so its `ret_252d` (−79%), `dd_252d`, `sma200_gap` and `max_dd_252d` evidence are artifacts, and the model flagged this ("a split … cannot be ruled out") but still produced a score of 0.00. KOTAKBANK's signal should not be read as research on the stock's trend. The BAJFINANCE split is outside every window used here. This predates the corrected lake (both lakes use raw Bhavcopy closes) and needs its own decision (adjustment source, or flagging).
+3. The technical analyst is shown the book's own factor rank (`quant.q_score`, "in basket") and cites it, so part of its "opinion" restates the engine's factor (the known factor-parroting concern, ADR-043).
+4. `summary.md` shows "Non-OK components: —" even though news/fundamental/sentiment are `SKIPPED`; the manifest, not that table, carries the declaration.
+5. News coverage gap (no PIT news after 2026-07-14 for these symbols) and VIX remain open, as in the preflight.
 
-**Next action (operator):** decide §K.1–K.4, then run the §C command once in a restricted shell holding only the rotated key (or start Claude Code from a shell where it is exported, so it can run the command without seeing the key). Nothing further was started: no Fusion, risk, paper, live or broker activity.
-
-## L. Operator approvals and pre-run changes (2026-10-01, after the STOP above)
-
-The operator approved all four §K items (read as the proposed options). Status:
-
-| § | Approval | Done |
-|---|---|---|
-| K.1 retries | accept the existing `max_retries: 1`; the retry count is reported after the run | yes (no config change) |
-| K.2 declarations | additive `information_set` block in `RUN_MANIFEST` | **implemented**: `qe/ai/orchestration/information_set.py` (+ one call in `graph.py`); descriptive only: no analyst, prompt, score or evidence changed; 11 new tests; FAST semantics unchanged (component statuses and `ai_score` asserted) |
-| K.3 SKIPPED vs UNAVAILABLE | acceptable | recorded: the manifest lists `analysts_not_run_in_mode` and each source's `consumed_by_mode` |
-| K.4 clean stamp | commit the approved work first | see the commit note below |
-
-Offline preview of the declaration on the real pinned data (no client, no journal): price `AVAILABLE_PIT_SAFE` (`nse-cal-v1`, `ds-55f743b2f32a4243`), calendar `AVAILABLE` (`v1`), news `UNAVAILABLE_NO_PIT_COVERAGE` with per-symbol latest document dates (2026-07-14 / 07-14 / 07-09, 0 in the window) and the note that absence is not evidence of no news, fundamentals and sentiment `UNAVAILABLE`, all `substituted: false`.
-
-**One honest difference from the contract:** VIX is declared `UNAVAILABLE_NOT_LOADED`, not `UNAVAILABLE_STALE`. The pinned corrected lake holds no INDICES, so the run cannot see that the original lake's VIX ends 2025-12-31, and it will not read the original lake to find out. Both are "unavailable, omitted, never neutral"; the 2025-12-31 end date is documented in `research-information-set-preflight-2026-09-30.md`.
-
-Tests after the change: full `tests/qe` **906 passed, 1 failed** (the known iCloud duplicate `qe/ai/llm/bedrock 2.py`, unchanged); ruff clean.
-
-**Still blocking the run: the Anthropic key is not available to this session** (CREDENTIAL_MISSING). Decision remains **STOP — CREDENTIAL_MISSING** until the run is executed with the key in the environment.
+This run does not promote anything to Fusion, risk, paper or live. Stopped for human review.
