@@ -92,18 +92,21 @@ def render_summary(view: ResearchJournalView) -> str:
         lines += [
             "## Signals",
             "",
-            "| Symbol | AI score | AI conf | Technical | Risk score | Non-OK components | Contaminated |",
-            "|---|---|---|---|---|---|---|",
+            "| Symbol | AI score | AI conf | Technical | Risk score | Non-OK components | Not run (mode) | Contaminated |",
+            "|---|---|---|---|---|---|---|---|",
         ]
         for s in sigs:
             bad = ", ".join(
                 f"{k}={v}" for k, v in sorted(s.component_status.items())
                 if v not in (ComponentStatus.OK, ComponentStatus.SKIPPED)
             )  # fmt: skip
+            skipped = ", ".join(
+                k for k, v in sorted(s.component_status.items()) if v is ComponentStatus.SKIPPED
+            )
             lines.append(
                 f"| {s.symbol} | {_fmt(s.ai_score)} | {_fmt(s.ai_confidence, False)} | "
                 f"{_fmt(s.technical_score)} | {_fmt(s.risk_score, False)} | {bad or '—'} | "
-                f"{'yes' if s.contamination_risk else 'no'} |"
+                f"{skipped or '—'} | {'yes' if s.contamination_risk else 'no'} |"
             )
         lines.append("")
         for s in sigs:
@@ -123,6 +126,22 @@ def render_summary(view: ResearchJournalView) -> str:
             if cited:
                 lines.append(f"- **Evidence cited:** {', '.join(cited)}")
             lines.append("")
+    info = view.manifest.get("information_set")
+    if info:
+        lines += [
+            "## Declared information set",
+            "",
+            "Unavailable sources are excluded, never treated as neutral evidence.",
+            "",
+            "| Source | Status | Detail |",
+            "|---|---|---|",
+        ]
+        for key in ("price", "calendar", "corporate_actions", "vix", "news", "fundamentals", "sentiment"):
+            d = info.get(key)
+            if isinstance(d, dict):
+                detail = d.get("reason") or d.get("dataset") or d.get("calendar_version") or d.get("ledger_version") or ""
+                lines.append(f"| {key} | {d.get('status', '?')} | {str(detail)[:140]} |")
+        lines += ["", f"Analysts not run in this mode: {', '.join(info.get('analysts_not_run_in_mode', [])) or 'none'}", ""]
     end = view.end
     lines += [
         "## Run",

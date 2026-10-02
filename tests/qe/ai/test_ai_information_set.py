@@ -173,3 +173,17 @@ def test_pinned_run_declares_price_as_pit_safe(tmp_path, synthetic_lake, synthet
     p = man["information_set"]["price"]
     assert p["status"] == "AVAILABLE_PIT_SAFE" and p["dataset"] == "lake" and p["snapshot_id"] == src["snapshot_id"]
     assert man["information_set"]["calendar"]["status"] == "AVAILABLE"
+
+
+def test_summary_states_skipped_components_and_the_declared_information_set(tmp_path, synthetic_panel):
+    from qe.ai.reporting import load_research_journal, render_summary
+
+    data = ResearchData(synthetic_panel, "ds-test", {})
+    res = run_research(
+        _cfg(), as_of=synthetic_panel.date_at(POS), base_dir=tmp_path, book=BOOK, data=data, client=FakeLLM()
+    )
+    md = render_summary(load_research_journal(res.journal_path))
+    assert "Not run (mode)" in md and "fundamental, news, sentiment" in md
+    assert "## Declared information set" in md and "never treated as neutral" in md
+    assert "| vix | UNAVAILABLE_NOT_LOADED |" in md and "| news | UNAVAILABLE_NO_PIT_COVERAGE |" in md
+    assert "| corporate_actions | NOT_PINNED |" in md
