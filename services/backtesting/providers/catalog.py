@@ -34,7 +34,7 @@ _ALLOWED_KEYS = frozenset({
     "path", "markets", "scope", "params", "paging", "row_cap", "page_size", "page_param",
     "limit_param", "max_pages", "from_param", "to_param", "date_field", "history_start",
     "required_fields", "field_types", "content_type", "cap_bytes", "evidence", "est_bytes", "est_requests",
-    "end_of_list_status", "end_of_list_text",
+    "end_of_list_status", "end_of_list_text", "min_interval_s",
 })
 # Value types a field may be declared as (checked by ``validate``; story E09-S5).
 FIELD_TYPES = ("string", "number", "integer", "date", "datetime", "boolean")
@@ -72,6 +72,9 @@ class DatasetSpec:
     evidence: str = ""  # where the cap/paging facts come from
     est_bytes: int | None = None  # typical decoded bytes of ONE response (for planning)
     est_requests: int = 1  # typical requests per scope item (more than 1 when paged)
+    # Least seconds between two requests of this dataset (on top of the adapter's pace): endpoints the
+    # provider rate-limits separately, e.g. FMP bulk files (HTTP 429 "Limit Reach" after one call, 2026-12-22).
+    min_interval_s: float = 0.0
 
     def request(self, scope: Mapping[str, Any], extra: Mapping[str, Any] | None = None) -> FetchRequest:
         """Build one request: fixed params, then the required scope keys, then paging params."""
@@ -109,6 +112,9 @@ def _spec_from_table(name: str, table: Mapping[str, Any]) -> DatasetSpec:
         value = table.get(key)
         if value is not None and (not isinstance(value, int) or isinstance(value, bool) or value <= 0):
             raise bad(f"{key} must be a positive integer")
+    min_interval = table.get("min_interval_s", 0)
+    if isinstance(min_interval, bool) or not isinstance(min_interval, (int, float)) or not 0 <= min_interval <= 3600:
+        raise bad("min_interval_s must be a number of seconds from 0 to 3600")
     history_start = table.get("history_start")
     if history_start is not None and not isinstance(history_start, date):
         raise bad("history_start must be a TOML date (YYYY-MM-DD, unquoted)")
@@ -180,6 +186,7 @@ def _spec_from_table(name: str, table: Mapping[str, Any]) -> DatasetSpec:
         "field_types": dict(field_types),
         "content_type": content_type,
         "evidence": str(table.get("evidence", "")),
+        "min_interval_s": float(min_interval),
     }
     for key in ("page_param", "max_pages", "from_param", "to_param", "date_field", "cap_bytes", "est_bytes", "est_requests",
                 "end_of_list_status", "end_of_list_text"):

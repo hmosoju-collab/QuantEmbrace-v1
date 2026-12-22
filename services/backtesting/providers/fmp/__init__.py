@@ -250,7 +250,7 @@ class FmpAdapter:
                 raise ProviderConfigError("an injected transport needs secret_for_redaction")
             budget = JobBudget(plan.max_calls, plan.max_decoded_bytes)
             fetcher = MeteredFetcher(
-                _Paced(transport, self._pace_s, self._sleep),
+                _Paced(transport, max(self._pace_s, spec.min_interval_s), self._sleep),
                 budget=budget, ledger=self.ledger, job_id=job_id, sleep=self._sleep,
             )
             job = IngestJob(spec, ingest_dir, fetcher, Redactor(secret), ingest_date=ingest_date)

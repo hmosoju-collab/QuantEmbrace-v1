@@ -161,3 +161,41 @@ def test_streaming_and_holding_give_the_same_files(env, tmp_path):
     assert [f["rows"] for f in held["files"]] == [f["rows"] for f in streamed["files"]]
     assert held["build_id"] == env.adapter().promote("profile", ingest_dir)["build_id"]
     assert PROFILE.streaming is False
+
+
+# ── bulk pacing (min_interval_s) ─────────────────────────────────────────────
+def test_bulk_datasets_declare_a_five_minute_interval_and_others_none():
+    cat = fmp.load_fmp_catalog()
+    assert cat["eod_bulk"].min_interval_s == 300 and cat["income_statement_bulk"].min_interval_s == 300
+    assert cat["splits"].min_interval_s == 0
+
+
+@pytest.mark.parametrize("value", [-1, 3601, "300", True])
+def test_min_interval_must_be_a_sane_number_of_seconds(tmp_path, value):
+    from backtesting.providers.catalog import CatalogError, load_catalog
+
+    rendered = f'"{value}"' if isinstance(value, str) else ("true" if value is True else value)
+    p = tmp_path / "c.toml"
+    p.write_text(f'schema_version = 1\nprovider = "x"\n[datasets.d]\npath = "d"\nmarkets = ["US"]\n'
+                 f"min_interval_s = {rendered}\n", encoding="utf-8")
+    with pytest.raises(CatalogError, match="min_interval_s"):
+        load_catalog(p)
+
+
+def test_the_adapter_paces_a_dataset_at_its_declared_interval(env, monkeypatch):
+    """fetch wraps the transport in _Paced at max(adapter pace, dataset min_interval_s)."""
+    seen = []
+
+    class Spy(fmp._Paced):
+        def __init__(self, transport, interval_s, sleep):
+            seen.append(interval_s)
+            super().__init__(transport, interval_s, sleep)
+
+    monkeypatch.setattr(fmp, "_Paced", Spy)
+    env.validated()  # fetches 'profile' (no declared interval)
+    assert seen == [0.0]
+    sleeps = []
+    paced = fmp._Paced(type("T", (), {"get": lambda self, *a: None})(), 300.0, sleeps.append)
+    paced.get("p", {}, 1)
+    paced.get("p", {}, 1)
+    assert len(sleeps) == 1 and 299 < sleeps[0] <= 300  # the first call waits for nothing, the second ~300 s

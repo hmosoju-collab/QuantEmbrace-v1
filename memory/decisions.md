@@ -3294,3 +3294,16 @@ MEDIUM are fixed with tests:
   `include_unknown_start` explicitly; rehearsal/preview builds and instruments built from such evidence need an
   explicit opt-in in the `qe` loaders. **Open:** FMP may serve restated values under the original filing date
   (FILED revision 0 could be a lookahead) — US statements are proposed not backtest-eligible until checked.
+
+### ADR-055 addendum 2 — operator decisions of 2026-12-22 (evening)
+
+- **Engine-wide snapshot-id check (approved).** `qe.data.snapshot.load_manifest` now recomputes the id from the
+  manifest's file entries (`snapshot_id_for`, shared with `create_snapshot`) and refuses a manifest that does not
+  hash to its id or records another id. Before the change all 36 manifests on disk recomputed correctly, and both
+  config-pinned snapshots (`ds-55f743b2f32a4243`, `ds-489a0e7d52277b1c`) load and verify; tests/qe green.
+- **Bulk pacing (approved).** Catalog key `min_interval_s` (0–3600 s): the adapter spaces a dataset's requests at
+  `max(pace, min_interval_s)`. `eod_bulk` and `income_statement_bulk` are set to 300 s. A 429 still stops the job.
+- **Also approved:** NSE calendar v2 (conservative option; the FMP-located sessions stay UNVERIFIED — the full
+  option is a governance change), corporate-actions ledger v2 (NSE primary, FMP corroboration only), an SEC EDGAR
+  restatement check of FMP's US statements, and restoring the 2026 SPY/TLT/GLD bars. None of these switches a
+  consumer (`qe` configs, the corrected-lake build) to a new version; that stays a separate decision.

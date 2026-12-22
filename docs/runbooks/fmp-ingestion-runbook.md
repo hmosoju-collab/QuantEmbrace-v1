@@ -324,6 +324,14 @@ git commit -m "chore(fmp): usage ledger through <what was fetched>"
 | 4 | US daily prices, 1,500 symbols, up to three windows each | Up to 9,000 calls, up to 9.9 GB |
 | 1 to 6 | Everything | About 33,000 calls, about 13 GB (9% of the allowance) |
 
+### Rate-limited endpoints (`min_interval_s`)
+
+FMP limits its bulk endpoints separately from the per-minute allowance: on 2026-12-22 `eod-bulk` answered the
+second call (0.2 s after the first) with HTTP 429 "Limit Reach. This is a bulk endpoint …". The catalog's
+`min_interval_s` spaces a dataset's calls; `eod_bulk` and `income_statement_bulk` are at 300 s (one call per
+5 minutes), so a 20-date `eod_bulk` job takes about 95 minutes. Leave at least that gap between two bulk jobs.
+A 429 still stops the job; wait and resume by hand.
+
 ## 7. Troubleshooting
 
 A line starting with `REFUSED` means nothing was sent or written. A Python traceback instead of a `REFUSED` line is a defect, not an operating condition: keep the output and do not retry in a loop.

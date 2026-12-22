@@ -281,7 +281,7 @@ def test_a_consistent_edit_of_a_snapshot_is_refused(tmp_path, edit_data_file):
     manifest["scope"] |= {"trust_state": "PROMOTED", "backtest_eligible": True}
     manifest_path.write_text(json.dumps(manifest))
     assert verify_snapshot(lake, manifest) == []  # every file matches the edited manifest
-    with pytest.raises(PinnedBuildError, match=f"hash to ds-[0-9a-f]{{16}}, not {snap}"):
+    with pytest.raises(PinnedBuildError, match=f"(hash to ds-[0-9a-f]{{16}}, not {snap}|{snap}: manifest .* does not match its id)"):
         qf.Fundamentals(lake, [snap])
     with pytest.raises(PinnedBuildError, match="hash to"):
         qf.Fundamentals(lake, [snap], opt_in=qf.FundamentalsOptIn(research_only=True, reason="x"), verify=False)
