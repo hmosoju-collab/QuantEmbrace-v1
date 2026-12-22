@@ -46,3 +46,155 @@ gate_report_sha256 = "7584dec722c8c1b1271ee08796c9b11e8a4560a13e37950c0a4d4f491c
 approved_by = "Hari Mosoju"
 approved_on = 2026-12-22
 notes = "Written by Claude at the operator's instruction (2026-12-22); the operator reviewed the gate report and the E12-S1 enrichment preview."
+
+# ── Waves 2–6, approved 2026-12-22 (gate reports pinned by path + SHA-256) ──
+
+[datasets.delisted_companies]
+trust_state = "PROMOTED"
+backtest_eligible = false
+eligibility_note = "Reference evidence for the US instrument extension; 95.8% of rows dated 2020+ (cannot alone fix pre-2020 survivorship)."
+gate_report = "quarantine/fmp/dataset=delisted_companies/ingest_date=2026-12-21/_gate_report.json"
+gate_report_sha256 = "ac143c50c1403449e2d3216c986ccc8dcb3f9eff1d165e8c16783a4742a94f79"
+approved_by = "Hari Mosoju"
+approved_on = 2026-12-22
+notes = "Written by Claude at the operator's explicit instruction (2026-12-22), from docs/fmp/evidence/approval-sheet-2026-12-22.md as proposed; the operator's own save did not reach this Mac."
+
+[datasets.symbol_changes]
+trust_state = "PROMOTED"
+backtest_eligible = false
+eligibility_note = "Reference evidence for the US instrument extension; Indian changes only from 2026-02."
+gate_report = "quarantine/fmp/dataset=symbol_changes/ingest_date=2026-12-21/_gate_report.json"
+gate_report_sha256 = "71e2748b481640523f5feaa1e4cad414b84e42d6a437bf55376835e9d01f5a00"
+approved_by = "Hari Mosoju"
+approved_on = 2026-12-22
+notes = "Written by Claude at the operator's explicit instruction (2026-12-22), from docs/fmp/evidence/approval-sheet-2026-12-22.md as proposed; the operator's own save did not reach this Mac."
+
+[datasets.sp500_constituent]
+trust_state = "PROMOTED"
+backtest_eligible = false
+eligibility_note = "Current constituent list; reference only."
+gate_report = "quarantine/fmp/dataset=sp500_constituent/ingest_date=2026-12-21/_gate_report.json"
+gate_report_sha256 = "66ab3a485506e5df54ef00317de32e6aba03ebe5dd1fbc3521954c7da8c55ce9"
+approved_by = "Hari Mosoju"
+approved_on = 2026-12-22
+notes = "Written by Claude at the operator's explicit instruction (2026-12-22), from docs/fmp/evidence/approval-sheet-2026-12-22.md as proposed; the operator's own save did not reach this Mac."
+
+[datasets.sp500_constituent_history]
+trust_state = "PROMOTED"
+backtest_eligible = false
+eligibility_note = "Membership spells; 73.7% of spells carry an id; unknown starts must be chosen explicitly by every reader."
+gate_report = "quarantine/fmp/dataset=sp500_constituent_history/ingest_date=2026-12-21/_gate_report.json"
+gate_report_sha256 = "d02a6ace1069cb0fce07b68023a7869853c88d4680ad4e8d20e008ca3be2c095"
+approved_by = "Hari Mosoju"
+approved_on = 2026-12-22
+notes = "Written by Claude at the operator's explicit instruction (2026-12-22), from docs/fmp/evidence/approval-sheet-2026-12-22.md as proposed; the operator's own save did not reach this Mac."
+
+[datasets.dividends]
+trust_state = "PROMOTED"
+backtest_eligible = false
+eligibility_note = "Declared cash amounts (not split-restated); US symbols outside the instrument master are counted, not stored."
+gate_report = "quarantine/fmp/dataset=dividends/ingest_date=2026-12-22/_gate_report.json"
+gate_report_sha256 = "8fda4dcf84a62515dc1f404d46dfa3b9fb10671a202579d5abda5ffc9644f5d7"
+approved_by = "Hari Mosoju"
+approved_on = 2026-12-22
+notes = "Written by Claude at the operator's explicit instruction (2026-12-22), from docs/fmp/evidence/approval-sheet-2026-12-22.md as proposed; the operator's own save did not reach this Mac."
+
+[datasets.dividends_in]
+trust_state = "RESEARCH_ONLY"
+backtest_eligible = false
+eligibility_note = "Indian actions: secondary to NSE; E12-S3 reconciliation FAIL (87.8% vs 90%)."
+gate_report = "quarantine/fmp/dataset=dividends_in/ingest_date=2026-12-22/_gate_report.json"
+gate_report_sha256 = "bf2f4156623f4d2816004b15bfd942384fe8ce7c898256245f5a64125b74ffcd"
+approved_by = "Hari Mosoju"
+approved_on = 2026-12-22
+notes = "Written by Claude at the operator's explicit instruction (2026-12-22), from docs/fmp/evidence/approval-sheet-2026-12-22.md as proposed; the operator's own save did not reach this Mac."
+
+[datasets.earnings]
+trust_state = "PROMOTED"
+backtest_eligible = false
+eligibility_note = "EPS is split-adjusted as FMP serves it; future-dated rows are claims as of retrieval."
+gate_report = "quarantine/fmp/dataset=earnings/ingest_date=2026-12-22/_gate_report.json"
+gate_report_sha256 = "964e6933297db806d03a19df92fe8c17e157645aedbbced3fae060e1bc10d443"
+approved_by = "Hari Mosoju"
+approved_on = 2026-12-22
+notes = "Written by Claude at the operator's explicit instruction (2026-12-22), from docs/fmp/evidence/approval-sheet-2026-12-22.md as proposed; the operator's own save did not reach this Mac."
+
+[datasets.splits]
+trust_state = "PROMOTED"
+backtest_eligible = false
+eligibility_note = "FMP splitType decides the action type (ADR-054); questionable factors listed in E12-S2 evidence."
+gate_report = "quarantine/fmp/dataset=splits/ingest_date=2026-12-22/_gate_report.json"
+gate_report_sha256 = "7b267fc1ceaa475d2cf6068803d9803ff7e465f713ee2c8ba12a2447609ee646"
+approved_by = "Hari Mosoju"
+approved_on = 2026-12-22
+notes = "Written by Claude at the operator's explicit instruction (2026-12-22), from docs/fmp/evidence/approval-sheet-2026-12-22.md as proposed; the operator's own save did not reach this Mac."
+
+[datasets.splits_in]
+trust_state = "RESEARCH_ONLY"
+backtest_eligible = false
+eligibility_note = "Indian actions: secondary to NSE; E12-S3 reconciliation FAIL (87.8% vs 90%)."
+gate_report = "quarantine/fmp/dataset=splits_in/ingest_date=2026-12-22/_gate_report.json"
+gate_report_sha256 = "81540d5652d3e02998c0e6e2047660479e7f3ce198aa464972efceb878c03888"
+approved_by = "Hari Mosoju"
+approved_on = 2026-12-22
+notes = "Written by Claude at the operator's explicit instruction (2026-12-22), from docs/fmp/evidence/approval-sheet-2026-12-22.md as proposed; the operator's own save did not reach this Mac."
+
+[datasets.balance_sheet_statement]
+trust_state = "PROMOTED"
+backtest_eligible = false
+eligibility_note = "As income_statement."
+gate_report = "quarantine/fmp/dataset=balance_sheet_statement/ingest_date=2026-12-22/_gate_report.json"
+gate_report_sha256 = "84a96c355b45b49d0f5f5abcc2ea5cfb6914c92b1a57e5bc9194e3c41d74896e"
+approved_by = "Hari Mosoju"
+approved_on = 2026-12-22
+notes = "Written by Claude at the operator's explicit instruction (2026-12-22), from docs/fmp/evidence/approval-sheet-2026-12-22.md as proposed; the operator's own save did not reach this Mac."
+
+[datasets.balance_sheet_statement_in]
+trust_state = "RESEARCH_ONLY"
+backtest_eligible = false
+eligibility_note = "As income_statement_in."
+gate_report = "quarantine/fmp/dataset=balance_sheet_statement_in/ingest_date=2026-12-22/_gate_report.json"
+gate_report_sha256 = "952d0783711d96472ec12e21911b9272d8560808242c3a97b1b04fb46ad3f3d1"
+approved_by = "Hari Mosoju"
+approved_on = 2026-12-22
+notes = "Written by Claude at the operator's explicit instruction (2026-12-22), from docs/fmp/evidence/approval-sheet-2026-12-22.md as proposed; the operator's own save did not reach this Mac."
+
+[datasets.cash_flow_statement]
+trust_state = "PROMOTED"
+backtest_eligible = false
+eligibility_note = "As income_statement."
+gate_report = "quarantine/fmp/dataset=cash_flow_statement/ingest_date=2026-12-22/_gate_report.json"
+gate_report_sha256 = "8fe938b53bf89de15a51616d7d53a8cb71d55e8c81473993829aa8dee7731f2f"
+approved_by = "Hari Mosoju"
+approved_on = 2026-12-22
+notes = "Written by Claude at the operator's explicit instruction (2026-12-22), from docs/fmp/evidence/approval-sheet-2026-12-22.md as proposed; the operator's own save did not reach this Mac."
+
+[datasets.cash_flow_statement_in]
+trust_state = "RESEARCH_ONLY"
+backtest_eligible = false
+eligibility_note = "As income_statement_in."
+gate_report = "quarantine/fmp/dataset=cash_flow_statement_in/ingest_date=2026-12-22/_gate_report.json"
+gate_report_sha256 = "737de8773e7a90984cdaa347b2c15b3e5a4daafaedd93a7a1ce752c872a90eab"
+approved_by = "Hari Mosoju"
+approved_on = 2026-12-22
+notes = "Written by Claude at the operator's explicit instruction (2026-12-22), from docs/fmp/evidence/approval-sheet-2026-12-22.md as proposed; the operator's own save did not reach this Mac."
+
+[datasets.income_statement]
+trust_state = "PROMOTED"
+backtest_eligible = false
+eligibility_note = "FILED available_at from filing dates; restated values may sit under original filing dates (review finding #8) \u2014 not backtest-eligible until checked against SEC originals."
+gate_report = "quarantine/fmp/dataset=income_statement/ingest_date=2026-12-22/_gate_report.json"
+gate_report_sha256 = "a367d8b1549df8cabd1f202d5db262ca012c3757088d2c20fdfd6b1d7d91a679"
+approved_by = "Hari Mosoju"
+approved_on = 2026-12-22
+notes = "Written by Claude at the operator's explicit instruction (2026-12-22), from docs/fmp/evidence/approval-sheet-2026-12-22.md as proposed; the operator's own save did not reach this Mac."
+
+[datasets.income_statement_in]
+trust_state = "RESEARCH_ONLY"
+backtest_eligible = false
+eligibility_note = "Indian statements have no usable publication date (ADR-046); ANNOUNCED only via the NSE join."
+gate_report = "quarantine/fmp/dataset=income_statement_in/ingest_date=2026-12-22/_gate_report.json"
+gate_report_sha256 = "90121d4e450e3d4f68517994e2fe1924186a605cbd6b2a530323774be7f2da2d"
+approved_by = "Hari Mosoju"
+approved_on = 2026-12-22
+notes = "Written by Claude at the operator's explicit instruction (2026-12-22), from docs/fmp/evidence/approval-sheet-2026-12-22.md as proposed; the operator's own save did not reach this Mac."
