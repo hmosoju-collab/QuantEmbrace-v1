@@ -38,6 +38,11 @@ Output: ``lake/reference/instruments/build=<id>/part-0.parquet`` plus ``_build.j
 written with the same new-directory-only rule as provider builds. No existing lake file
 is opened for writing, modified or removed.
 
+US extension (story E12-S2): ``instrument_us.py`` builds a NEW build on top of one of these,
+adding a row for every S&P 500 ticker past and present from FMP reference evidence, at schema
+version 2 (``COLUMNS_V2``: same columns, four of them nullable). ``read_instruments`` reads both
+versions; builds made here are still version 1, so their ids do not change.
+
 Standard library only, except that writing and reading Parquet import pyarrow lazily.
 """
 
@@ -105,6 +110,22 @@ COLUMNS: tuple[Column, ...] = (
     Column("schema_version", "int64", nullable=False),
 )
 COLUMN_NAMES = tuple(c.name for c in COLUMNS)
+
+# Schema version 2 (story E12-S2, US extension, ``instrument_us.py``): the same columns in the
+# same order; four become nullable, because a US row added from FMP reference evidence may have
+# no bars in our lake and no known start. Own-evidence builds (with or without the E12-S1
+# enrichment) are still written at version 1, so their build ids do not change.
+#   valid_from         null = start unknown (unbounded for the resolver)
+#   first_lake_year, last_lake_year, has_year_gap   null = no bars for this row in our lake
+# ``validity_precision`` gains DAY (dates from identity evidence, enforced by the resolver) and
+# NONE (no dated evidence at all).
+US_EXTENSION_SCHEMA_VERSION = 2
+_V2_NULLABLE = frozenset({"valid_from", "first_lake_year", "last_lake_year", "has_year_gap"})
+COLUMNS_V2: tuple[Column, ...] = tuple(Column(c.name, c.type, c.nullable or c.name in _V2_NULLABLE) for c in COLUMNS)
+
+
+def readable_schema_versions() -> tuple[int, ...]:
+    return tuple(sorted({SCHEMA_VERSION, US_EXTENSION_SCHEMA_VERSION}))
 
 _ISIN_RE = re.compile(r"^[A-Z]{2}[A-Z0-9]{9}[0-9]$")
 _YEAR_RE = re.compile(r"^year=(\d{4})$")
@@ -708,7 +729,7 @@ def _choose(data_root: Path, build_id: str | None) -> dict[str, Any]:
 
 def read_instruments(build_dir: Path) -> Any:
     """Load one build as a pyarrow Table. Fails on a modified build, a schema version this
-    code does not know, or a column set other than the declared one."""
+    code does not know (it reads 1 and 2), or a column set other than the declared one."""
     build_dir = Path(build_dir)
     problems = verify_build(build_dir)
     if problems:
@@ -717,9 +738,10 @@ def read_instruments(build_dir: Path) -> Any:
 
     table = pq.read_table(build_dir / DATA_FILE, partitioning=None)
     version = (table.schema.metadata or {}).get(b"schema_version", b"").decode()
-    if version != str(SCHEMA_VERSION):
+    readable = readable_schema_versions()
+    if version not in {str(v) for v in readable}:
         raise InstrumentMasterError(f"{build_dir}: schema_version {version or 'missing'!r}, this code reads "
-                                    f"{SCHEMA_VERSION}")
+                                    f"{' and '.join(str(v) for v in readable)}")
     names = tuple(table.column_names)
     if names != COLUMN_NAMES:
         unknown, missing = sorted(set(names) - set(COLUMN_NAMES)), sorted(set(COLUMN_NAMES) - set(names))

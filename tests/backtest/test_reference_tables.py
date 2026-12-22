@@ -1,4 +1,5 @@
-"""Tests for the corporate-actions, index-membership and fundamentals schemas (story E08-S2).
+"""Tests for the corporate-actions, earnings-events, index-membership and fundamentals schemas
+(story E08-S2; corporate actions version 2 with ``action_seq`` and earnings events added in E12-S2, ADR-054).
 
 Acceptance (docs/fmp/08-canonical-data-model.md §9): every new table has a written schema
 with `schema_version`, and a loader test that fails on an unknown column.
@@ -50,7 +51,8 @@ def _row(spec: rt.TableSpec, **values) -> dict:
 
 
 def _action(**values) -> dict:
-    base = {"instrument_id": AAPL, "action_type": "SPLIT", "ex_date": date(2020, 8, 31), "ratio_numerator": 4.0,
+    base = {"instrument_id": AAPL, "action_type": "SPLIT", "ex_date": date(2020, 8, 31), "action_seq": 0,
+            "ratio_numerator": 4.0,
             "ratio_denominator": 1.0, "price_factor": 0.25, "corroboration": "SINGLE_SOURCE"}
     return _row(rt.CORPORATE_ACTIONS, **(base | values))
 
@@ -61,6 +63,13 @@ def _dividend(**values) -> dict:
             "ratio_denominator": None, "price_factor": None, "cash_amount": 0.24, "currency": "USD",
             "corroboration": "CONFIRMED_BY:nse"}
     return _action(**(base | values))
+
+
+def _earnings(**values) -> dict:
+    base = {"instrument_id": AAPL, "symbol": "AAPL", "event_date": date(2026, 10, 30), "eps_actual": 1.85,
+            "eps_estimated": 1.77, "revenue_actual": 102_466_000_000.0, "revenue_estimated": 101_700_000_000.0,
+            "currency": "USD", "provider_last_updated": date(2026, 12, 14)}
+    return _row(rt.EARNINGS_EVENTS, **(base | values))
 
 
 def _member(**values) -> dict:
@@ -84,11 +93,19 @@ VALID = {
         _action(),
         _dividend(),
         _dividend(action_type="SPECIAL_DIVIDEND", cash_amount=0, corroboration="CONFLICT:fmp 0.24 vs nse 0.25"),
+        _dividend(action_seq=1, cash_amount=0.10),  # a second, distinct dividend of the same type that day
         _action(action_type="CONSOLIDATION", instrument_id=MSFT, ratio_numerator=1, ratio_denominator=10),
         _action(action_type="DEMERGER", instrument_id=MSFT, ratio_numerator=None, ratio_denominator=None,
                 price_factor=None),
         _action(action_type="RIGHTS", instrument_id=MSFT, ratio_numerator=1.0, ratio_denominator=5.0,
                 cash_amount=120.0, currency="USD", price_factor=None),
+    ],
+    "earnings_events": [
+        _earnings(),
+        _earnings(event_date=date(2027, 1, 29), eps_actual=None, revenue_actual=None),  # scheduled
+        _earnings(event_date=date(1985, 12, 31), eps_actual=None, eps_estimated=None, revenue_actual=None,
+                  revenue_estimated=None, currency=None, provider_last_updated=None),  # a date and nothing else
+        _earnings(instrument_id=MSFT, symbol="MSFT", eps_actual=0.0, currency="USD"),
     ],
     "index_membership": [
         _member(),
@@ -138,6 +155,26 @@ BROKEN = {
         ({"cash_amount": float("nan"), "currency": "USD"}, "cash_amount=nan is not a finite number"),
         ({"price_factor": float("inf")}, "price_factor=inf is not a finite number"),
         ({"instrument_id": "  "}, "instrument_id is required and is blank"),
+        ({"schema_version": 1}, "schema_version=1, this table is at 2"),
+        ({"action_seq": None}, "action_seq is required and is empty"),
+        ({"action_seq": "0"}, "action_seq='0' is not a int64"),
+        ({"action_seq": 0.0}, "action_seq=0.0 is not a int64"),
+        ({"action_seq": True}, "action_seq=True is not a int64"),
+        ({"action_seq": -1}, "action_seq=-1 must be >= 0"),
+    ],
+    "earnings_events": [
+        ({"surprise": 1}, r"columns \['surprise'\] are not in the declared schema"),
+        ({"instrument_id": None}, "instrument_id is required and is empty"),
+        ({"symbol": None}, "symbol is required and is empty"),
+        ({"event_date": None}, "event_date is required and is empty"),
+        ({"event_date": "2026-10-30"}, "is not a date"),
+        ({"event_date": datetime(2026, 10, 30, tzinfo=UTC)}, "is not a date"),
+        ({"eps_actual": "1.85"}, "eps_actual='1.85' is not a float64"),
+        ({"provider_last_updated": "2026-12-14"}, "is not a date"),
+        ({"currency": None}, "eps_actual needs a currency"),
+        ({"currency": " ", "eps_actual": None}, "eps_estimated needs a currency"),
+        ({"revenue_actual": float("nan")}, "revenue_actual=nan is not a finite number"),
+        ({"symbol": ""}, "symbol is required and is blank"),
         ({"schema_version": 2}, "schema_version=2, this table is at 1"),
     ],
     "index_membership": [
@@ -181,28 +218,36 @@ BROKEN = {
 }
 # per key column, a value that makes a copy of the SECOND valid row a different row
 DISTINCT = {
-    "corporate_actions": {"instrument_id": MSFT, "action_type": "RIGHTS", "ex_date": date(2024, 5, 10)},
+    "corporate_actions": {"instrument_id": MSFT, "action_type": "RIGHTS", "ex_date": date(2024, 5, 10), "action_seq": 3},
+    "earnings_events": {"instrument_id": MSFT, "event_date": date(2024, 5, 2)},
     "index_membership": {"index_id": "NDX100", "member_symbol_raw": "OTHERCO", "effective_from": date(1991, 1, 2)},
     "fundamentals": {"instrument_id": MSFT, "symbol": "MSFT", "fiscal_year": 2023, "fiscal_period": "FY",
                      "period_end": date(2024, 9, 30), "revision": 2},
 }
 TABLES = sorted(rt.ALL_TABLES)
-FILES = {"corporate_actions": rt.DATA_FILE, "index_membership": rt.DATA_FILE,
+FILES = {"corporate_actions": rt.DATA_FILE, "earnings_events": rt.DATA_FILE, "index_membership": rt.DATA_FILE,
          "fundamentals": "market=US/statement=income/freq=quarter/symbol=AAPL/part-0.parquet"}
 
 
 # ── the specs ────────────────────────────────────────────────────────────────
-def test_the_three_tables_are_declared_as_doc_08_lists_them():
-    assert TABLES == ["corporate_actions", "fundamentals", "index_membership"]
+def test_the_tables_are_declared_as_doc_08_lists_them():
+    assert TABLES == ["corporate_actions", "earnings_events", "fundamentals", "index_membership"]
     assert {s.name: (s.lake, s.table, s.schema_version) for s in rt.ALL_TABLES.values()} == {
-        "corporate_actions": ("lake", "reference/corporate_actions", 1),
+        "corporate_actions": ("lake", "reference/corporate_actions", 2),  # ADR-054: action_seq
+        "earnings_events": ("lake", "reference/earnings_events", 1),
         "index_membership": ("lake", "reference/index_membership", 1),
         "fundamentals": ("lake", "fundamentals", 1)}
     provenance = ("provider", "provider_dataset", "raw_ref", "retrieved_at", "schema_version")
     assert rt.CORPORATE_ACTIONS.column_names() == (
-        "instrument_id", "action_type", "ex_date", "announcement_date", "record_date", "payment_date",
-        "ratio_numerator", "ratio_denominator", "cash_amount", "currency", "price_factor", "corroboration",
-        *provenance)
+        "instrument_id", "action_type", "ex_date", "action_seq", "announcement_date", "record_date",
+        "payment_date", "ratio_numerator", "ratio_denominator", "cash_amount", "currency", "price_factor",
+        "corroboration", *provenance)
+    assert rt.CORPORATE_ACTIONS.key == ("instrument_id", "action_type", "ex_date", "action_seq")
+    assert rt.EARNINGS_EVENTS.column_names() == (
+        "instrument_id", "symbol", "event_date", "eps_actual", "eps_estimated", "revenue_actual",
+        "revenue_estimated", "currency", "provider_last_updated", *provenance)
+    assert rt.EARNINGS_EVENTS.key == ("instrument_id", "event_date")
+    assert {c.name for c in rt.EARNINGS_EVENTS.columns if not c.nullable} == {"instrument_id", "symbol", "event_date"}
     assert rt.INDEX_MEMBERSHIP.column_names() == (
         "index_id", "instrument_id", "member_symbol_raw", "effective_from", "effective_to", "announced_date",
         "change_reason", *provenance)
@@ -349,7 +394,7 @@ def test_round_trip_through_a_build(name, tmp_path):
 def test_the_default_file_is_part_0_and_a_file_must_be_named_for_fundamentals(tmp_path):
     pytest.importorskip("pyarrow")
     actions = _build(tmp_path, rt.CORPORATE_ACTIONS, VALID["corporate_actions"])
-    assert rt.read_table(rt.CORPORATE_ACTIONS, actions).num_rows == 6
+    assert rt.read_table(rt.CORPORATE_ACTIONS, actions).num_rows == len(VALID["corporate_actions"])
     statements = _build(tmp_path, rt.FUNDAMENTALS, VALID["fundamentals"])
     with pytest.raises(rt.ReferenceTableError, match=r"has no data file 'part-0\.parquet'"):
         rt.read_table(rt.FUNDAMENTALS, statements)
@@ -365,15 +410,16 @@ def test_the_loader_refuses_another_schema_version(name, tmp_path):
     pytest.importorskip("pyarrow")
     spec, rows, file = rt.ALL_TABLES[name], VALID[name], FILES[name]
     good = _build(tmp_path, spec, rows, build_id="good")
-    newer_code = replace(spec, schema_version=2)  # code that expects a newer schema refuses an older build
-    with pytest.raises(rt.ReferenceTableError, match="schema_version '1', this code reads 2"):
+    version = spec.schema_version
+    newer_code = replace(spec, schema_version=version + 1)  # code that expects a newer schema refuses an older build
+    with pytest.raises(rt.ReferenceTableError, match=f"schema_version '{version}', this code reads {version + 1}"):
         rt.read_table(newer_code, good, file=file)
 
     newer_file = _build(tmp_path, spec, rows, build_id="v7", metadata=rt.table_metadata(spec, "v7") | {"schema_version": "7"})
-    with pytest.raises(rt.ReferenceTableError, match="schema_version '7', this code reads 1"):
+    with pytest.raises(rt.ReferenceTableError, match=f"schema_version '7', this code reads {version}"):
         rt.read_table(spec, newer_file, file=file)
     unmarked = _build(tmp_path, spec, rows, build_id="bare", metadata={"table": spec.table})
-    with pytest.raises(rt.ReferenceTableError, match="schema_version 'missing', this code reads 1"):
+    with pytest.raises(rt.ReferenceTableError, match=f"schema_version 'missing', this code reads {version}"):
         rt.read_table(spec, unmarked, file=file)
     assert rt.read_table(spec, good, file=file).num_rows == len(rows)
 

@@ -11,6 +11,15 @@ optionally enriched from FMP profiles (story E12-S1).
     python scripts/backtest/build_instrument_master.py report --enrich-with-fmp-profiles [BUILD_ID]
     python scripts/backtest/build_instrument_master.py build  --enrich-with-fmp-profiles [BUILD_ID] [--snapshot]
 
+    # US extension (story E12-S2): a new build = a base build + US rows from FMP reference tables
+    python scripts/backtest/build_instrument_master.py extend-us --base BUILD_ID [--profiles-build ID]
+        [--delisted-build ID] [--symbol-changes-build ID] [--membership-build ID] [--current-build ID]
+        [--write] [--out FILE.md]
+    # preview on a SCRATCH data root only (refused for backtest-data):
+    python scripts/backtest/build_instrument_master.py stage-preview --data-root DIR --ingest-date YYYY-MM-DD \
+        --instruments-build ID
+    python scripts/backtest/build_instrument_master.py extend-us --data-root DIR --base ID ... --allow-unapproved-preview
+
 What each command does:
     report    read the inputs, work out the table and print the coverage report. Writes nothing
               in the data folder (with --out, one markdown file where you say). Runs on any
@@ -42,6 +51,18 @@ Inputs, all read-only:
 No network, no key. Provider data is read only when one of the two FMP flags is given.
 No existing lake file is modified or removed. If iCloud has evicted a file a command needs,
 the command stops and lists it; --hydrate downloads exactly those files first.
+
+US extension (services/backtesting/instrument_us.py):
+    extend-us      reads one base build (schema 1) and one build each of lake/reference/fmp_profiles,
+                   fmp_delisted, fmp_symbol_changes, fmp_sp500_current and index_membership/
+                   dataset=sp500_constituent_history (each the only build unless named) and reports
+                   the US rows it would add. With --write it writes them as a NEW build (schema 2);
+                   the base build is untouched. Only approved (promoted) evidence builds are read,
+                   unless --allow-unapproved-preview, which is refused for the repository's data folder.
+    stage-preview  curates the quarantine ingests of that date into PREVIEW builds under a scratch
+                   --data-root (never backtest-data), so extend-us and the universe loader can be
+                   tried on real data before anything is approved. Membership is mapped with
+                   --instruments-build.
 
 Exit codes: 0 done · 1 refused (inconsistent inputs, missing file, bad arguments).
 """
@@ -128,6 +149,64 @@ def _enrichment_source(args: argparse.Namespace):
     return enr.PromotedProfiles(promoted or None)
 
 
+def _extend_us(args: argparse.Namespace, data_root: Path) -> int:
+    from backtesting import instrument_us as us
+
+    sources = us.ReferenceSources(profiles=args.profiles_build, delisted=args.delisted_build,
+                                  symbol_changes=args.symbol_changes_build, membership=args.membership_build,
+                                  current=args.current_build, allow_unapproved=args.allow_unapproved_preview)
+    planned = us.plan(data_root, args.base, sources)
+    section = planned.report["us_extension"]
+    if planned.preview:
+        print("PREVIEW — built from unapproved evidence; not for research.\n")
+    print(f"{'Preview id' if planned.preview else 'Build id':14s} {planned.build_id}  (base {args.base})")
+    print(f"Universe       {section['universe']['tickers']} tickers; rows added {section['rows_added']} "
+          f"({section['rows_added_isin_basis']} ISIN, {section['rows_added_symbol_basis']} symbol; "
+          f"{section['rows_added_no_dates']} without dates)")
+    print(f"Reuse          {section['tickers_by_reuse']}; rename-bounded starts {section['start_bounded_by_rename']}; "
+          f"ISIN collisions {len(section['isin_collisions'])}")
+    if args.out:
+        out = Path(args.out)
+        if out.resolve().is_relative_to(data_root.resolve()):
+            print("REFUSED: --out must be outside the data folder")
+            return 1
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(us.render_markdown(planned.report, build_id=planned.build_id), encoding="utf-8")
+        print(f"Report         {out}")
+    if not args.write:
+        print("\nREPORT ONLY — nothing was written in the data folder (add --write to build).")
+        return 0
+    result = us.build(data_root, args.base, sources)
+    state = "already existed — nothing was written" if result["already_existed"] else "written"
+    print(f"Build          {result['build_id']}  ({state})")
+    print(f"Directory      {result['build_dir']}")
+    return 0
+
+
+def _stage_preview(args: argparse.Namespace) -> int:
+    from backtesting import instrument_us as us
+    from backtesting.instrument_resolver import InstrumentResolver
+    from backtesting.providers.fmp import curators_reference as cr
+
+    if not args.data_root:
+        print("REFUSED: stage-preview needs --data-root (a scratch folder, never backtest-data)")
+        return 1
+    data_root = Path(args.data_root)
+    try:
+        day = date.fromisoformat(args.ingest_date)
+    except ValueError:
+        print(f"REFUSED: --ingest-date {args.ingest_date!r} is not a date (YYYY-MM-DD)")
+        return 1
+    us.refuse_real_root(data_root, "staging a preview build")  # before anything is read
+    resolver = InstrumentResolver.from_lake(data_root, args.instruments_build)
+    for dataset, curator in cr.curators(resolver).items():
+        ref = f"quarantine/fmp/dataset={dataset}/ingest_date={day.isoformat()}"
+        meta = us.stage_preview_build(data_root, curator, data_root / ref, ingest_ref=ref)
+        state = "already existed" if meta.get("already_existed") else "staged"
+        print(f"{dataset:28s} build {meta['build_id']}  {meta['rows']:6d} rows  ({state}, PREVIEW)")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     try:
         return _main(argv)
@@ -140,11 +219,27 @@ def _main(argv: list[str] | None = None) -> int:
     sub = ap.add_subparsers(dest="command", required=True)
     for name, text in (("report", "print the coverage report; write nothing in the data folder"),
                        ("build", "write the table to a new build directory"),
-                       ("snapshot", "pin a build")):
+                       ("snapshot", "pin a build"),
+                       ("extend-us", "US extension: report, or --write a new build on top of a base build"),
+                       ("stage-preview", "stage PREVIEW evidence builds from quarantine under a scratch data root")):
         p = sub.add_parser(name, help=text)
-        p.add_argument("--data-root", help=argparse.SUPPRESS)  # tests only
+        p.add_argument("--data-root", help="scratch data root (required)" if name == "stage-preview"
+                       else argparse.SUPPRESS)  # tests and previews only
         p.add_argument("--hydrate", action="store_true",
                        help="download iCloud-evicted files this command needs, instead of stopping with the list")
+        if name == "extend-us":
+            p.add_argument("--base", required=True, help="base instrument-master build id (schema 1)")
+            for flag in ("profiles", "delisted", "symbol-changes", "membership", "current"):
+                p.add_argument(f"--{flag}-build", help=f"build id of the {flag} evidence table (default: the only one)")
+            p.add_argument("--allow-unapproved-preview", action="store_true",
+                           help="also accept PREVIEW evidence builds (refused for backtest-data)")
+            p.add_argument("--write", action="store_true", help="write the new build")
+            p.add_argument("--out", help="also write the report as markdown to this file")
+            continue
+        if name == "stage-preview":
+            p.add_argument("--ingest-date", required=True, help="the quarantine ingest date, YYYY-MM-DD")
+            p.add_argument("--instruments-build", required=True, help="instruments build the membership is mapped with")
+            continue
         if name != "snapshot":
             p.add_argument("--roots", help="comma-separated lake roots under the data folder "
                                            f"(default {','.join(im.DEFAULT_ROOTS)})")
@@ -164,6 +259,10 @@ def _main(argv: list[str] | None = None) -> int:
     eviction.allow_downloads(args.hydrate)
     data_root = Path(args.data_root) if args.data_root else DATA_ROOT
     try:
+        if args.command == "extend-us":
+            return _extend_us(args, data_root)
+        if args.command == "stage-preview":
+            return _stage_preview(args)
         if args.command == "snapshot":
             manifest = im.snapshot(data_root, args.build)
             print(f"Snapshot       {manifest['snapshot_id']}  ({manifest['n_files']} files)")

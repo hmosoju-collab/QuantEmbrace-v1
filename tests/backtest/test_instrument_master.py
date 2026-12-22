@@ -910,3 +910,337 @@ def test_cli_enriches_from_a_promoted_build_for_report_and_build(world, tmp_path
     assert "REFUSED: no build 'nope'" in capsys.readouterr().out
     assert cli.main(["build", "--data-root", str(world)]) == 0  # the plain build is still there to be had
     assert len(list((world / "lake" / "reference" / "instruments").glob("build=*"))) == 2
+
+
+# ══ US extension (story E12-S2) ══════════════════════════════════════════════
+# Acceptance: a row for every US-universe symbol; each holder of a reused ticker gets its own
+# row with dates; ambiguous cases are symbol-based and reported; NSE rows and existing builds
+# unchanged (new build id only); the resolver uses the dates.
+from backtesting import instrument_us as us  # noqa: E402
+from backtesting.instrument_resolver import InstrumentResolver  # noqa: E402
+from backtesting.providers.fmp import curators_reference as cr  # noqa: E402
+
+US_RAW = "quarantine/fmp/dataset={}/ingest_date=2026-12-21#" + "cd" * 32
+
+
+def _up(symbol: str, isin: str | None, *, ipo: date | None, active: bool | None = True, exchange: str = "NYSE",
+        **fields) -> dict:
+    """A profile row as the extension reads it (our column names plus provenance)."""
+    return _p(symbol, isin, exchange=exchange, ipo_date=ipo, is_actively_trading=active, is_etf=False,
+              is_fund=False, company_name=f"{symbol} Inc", **fields) | {
+        "raw_ref": US_RAW.format("profile_bulk"), "retrieved_at": RETRIEVED}
+
+
+def _dl(symbol: str, delisted: date, ipo: date | None, exchange: str = "NYSE") -> dict:
+    return {"fmp_symbol": symbol, "company_name": f"{symbol} Old Co", "exchange": exchange, "ipo_date": ipo,
+            "delisted_date": delisted, "raw_ref": US_RAW.format("delisted_companies"), "retrieved_at": RETRIEVED}
+
+
+def _sc(day: date, old: str, new: str) -> dict:
+    return {"change_date": day, "old_symbol": old, "new_symbol": new, "company_name": None,
+            "raw_ref": US_RAW.format("symbol_changes"), "retrieved_at": RETRIEVED}
+
+
+def _member(symbol: str, start: date = date(1990, 1, 2), end: date | None = None, reason: str = "added: x") -> dict:
+    return {"index_id": "SP500", "instrument_id": None, "member_symbol_raw": symbol, "effective_from": start,
+            "effective_to": end, "announced_date": None, "change_reason": reason,
+            "raw_ref": US_RAW.format("sp500_constituent_history"), "retrieved_at": RETRIEVED}
+
+
+def _current(symbol: str) -> dict:
+    return {"fmp_symbol": symbol, "company_name": None, "date_first_added": None, "cik": None,
+            "raw_ref": US_RAW.format("sp500_constituent"), "retrieved_at": RETRIEVED}
+
+
+US_PROFILES = [
+    _up("AAPL", "US0378331005", ipo=date(1980, 12, 12), exchange="NASDAQ"),
+    _up("REUSE", "US5949181045", ipo=date(2015, 6, 1)),  # today's holder; an older company had REUSE until 2010
+    _up("MERGE", "US4592001014", ipo=date(1995, 3, 1), active=False),  # its own delisted record, same IPO date
+    _up("DOUBT", "US0640581007", ipo=date(2001, 1, 2), active=False),  # inactive; the delisted DOUBT has another IPO
+    _up("RENAMED", "US1667641005", ipo=date(1980, 1, 2)),  # the ticker was renamed away from someone in 2019
+    _up("ABC", "US03073E1055", ipo=date(1995, 4, 4), active=False),  # renamed to COR: one ISIN, two tickers
+    _up("COR", "US03073E1055", ipo=date(1995, 4, 4)),
+    _up("OTCCO", "US88579Y1010", ipo=date(1990, 1, 2), exchange="OTC"),
+]
+US_DELISTED = [
+    _dl("REUSE", date(2010, 5, 3), date(1990, 1, 2)),
+    _dl("MERGE", date(2021, 2, 1), date(1995, 3, 1)),
+    _dl("DOUBT", date(2015, 1, 5), date(1990, 1, 2)),
+    _dl("ABC", date(2023, 8, 30), date(1995, 4, 4)),
+    _dl("AAPL", date(1999, 6, 30), date(1985, 1, 2)),  # an AAPL before ours: ended before our lake starts
+    _dl("SPY", date(2010, 1, 4), date(2000, 1, 3)),  # inside our SPY lake years: reported, not added
+    _dl("GONE", date(2021, 3, 1), None),  # no profile at all
+]
+US_CHANGES = [_sc(date(2019, 3, 19), "RENAMED", "RENAMEDOLD"), _sc(date(2023, 8, 30), "ABC", "COR")]
+US_MEMBERS = ["REUSE", "MERGE", "DOUBT", "RENAMED", "ABC", "OTCCO", "GONE", "OLDTIMER", "AAPL"]
+
+
+def _refs(profiles=US_PROFILES, delisted=US_DELISTED, changes=US_CHANGES, members=US_MEMBERS, current=("COR",)):
+    return us.References(rows={"profiles": list(profiles), "delisted": list(delisted), "symbol_changes": list(changes),
+                               "membership": [_member(s) for s in members], "current": [_current(s) for s in current]},
+                         records={}, preview=False)
+
+
+def _us_rows(rows: list[dict]) -> dict[str, list[dict]]:
+    out: dict[str, list[dict]] = {}
+    for row in rows:
+        if row["market"] == "US":
+            out.setdefault(row["symbol"], []).append(row)
+    return out
+
+
+def _resolver(rows: list[dict]) -> InstrumentResolver:
+    return InstrumentResolver.from_rows(rows, build_id="ext")
+
+
+def test_us_extension_gives_each_holder_of_a_reused_ticker_its_own_dated_row(data):
+    rows, section = us.extend(im.plan(data).rows, _refs())
+    reuse = _us_rows(rows)["REUSE"]
+    assert [(r["instrument_id"], r["id_basis"], r["valid_from"], r["valid_to"], r["validity_precision"]) for r in reuse] == [
+        ("US:REUSE@1990-01-02", "SYMBOL", date(1990, 1, 2), date(2010, 5, 3), "DAY"),
+        ("US5949181045@NYSE", "ISIN", date(2015, 6, 1), None, "DAY")]
+    assert reuse[0]["delisting_date"] == date(2010, 5, 3) and reuse[0]["name"] == "REUSE Old Co"
+    assert json.loads(reuse[1]["sources"])["ticker_reuse"] == "clean"
+    assert "REUSE: past 1990-01-02..2010-05-03, current 2015-06-01..open" in section["clean_reuse_tickers"]
+    resolver = _resolver(rows)
+    assert resolver.resolve("REUSE", date(2000, 1, 3)) == "US:REUSE@1990-01-02"
+    assert resolver.resolve("REUSE", date(2020, 1, 2)) == "US5949181045@NYSE"
+    assert resolver.resolve("REUSE", date(2012, 1, 2)) is None  # between holders: nobody we know of
+    assert resolver.resolve("REUSE") is None  # two holders and no date: cannot say
+
+
+def test_us_extension_merges_renames_and_doubts_by_dated_evidence_only(data):
+    rows, section = us.extend(im.plan(data).rows, _refs())
+    by = _us_rows(rows)
+    (merge,) = by["MERGE"]  # inactive profile + its own delisted record (same IPO date): one row with the ISIN
+    assert (merge["instrument_id"], merge["valid_from"], merge["valid_to"]) == (
+        "US4592001014@NYSE", date(1995, 3, 1), date(2021, 2, 1))
+    assert json.loads(merge["sources"])["identity"] == "fmp_profile+fmp_delisted"
+    (renamed,) = by["RENAMED"]  # IPO 1980, but someone renamed RENAMED away in 2019: today's holder came after
+    assert renamed["valid_from"] == date(2019, 3, 19)
+    assert json.loads(renamed["sources"])["validity_from"] == "fmp_symbol_changes.old_symbol"
+    doubt = by["DOUBT"]  # inactive profile matching no delisted record: identity in doubt, symbol-based
+    assert all(r["id_basis"] == "SYMBOL" for r in doubt) and "DOUBT" in section["identity_in_doubt"]
+    assert any("DOUBT: " in t and "inactive profile matches no delisted record" in t
+               for t in section["ambiguous_tickers"])
+    # one ISIN under the old and the new ticker of a rename: the current listing takes it
+    assert by["COR"][0]["instrument_id"] == "US03073E1055@NYSE"
+    assert by["ABC"][0]["id_basis"] == "SYMBOL"
+    assert json.loads(by["ABC"][0]["sources"])["same_isin_as"] == "US03073E1055@NYSE"
+    assert by["OTCCO"][0]["venue"] == "US" and by["OTCCO"][0]["id_basis"] == "SYMBOL"
+    assert "OTCCO: OTC" in section["profile_exchange_not_accepted"]
+    (oldtimer,) = by["OLDTIMER"]  # a member FMP knows nothing about: one undated symbol row, counted
+    assert (oldtimer["instrument_id"], oldtimer["validity_precision"], oldtimer["valid_from"]) == (
+        "US:OLDTIMER@undated", "NONE", None)
+    assert section["universe"]["in_neither_profiles_nor_delisted"] == 1
+    (gone,) = by["GONE"]
+    assert (gone["instrument_id"], gone["valid_to"]) == ("US:GONE@to-2021-03-01", date(2021, 3, 1))
+
+
+def test_us_extension_copies_base_rows_unchanged_and_respects_our_lake_rows(data):
+    base = im.plan(data).rows
+    rows, section = us.extend(base, _refs())
+    assert len(rows) == len(base) + section["rows_added"]
+    for old, new in zip(base, rows, strict=False):
+        assert {k: v for k, v in new.items() if k != "schema_version"} == {
+            k: v for k, v in old.items() if k != "schema_version"} and new["schema_version"] == 2
+    by = _us_rows(rows)
+    # AAPL is a lake row: no second current-holder row; the AAPL that ended in 1999 is added before it
+    assert [(r["instrument_id"], r["valid_to"]) for r in by["AAPL"]] == [
+        ("US:AAPL@2005", None), ("US:AAPL@1985-01-02", date(1999, 6, 30))]
+    assert len(by["SPY"]) == 1 and section["delisted_inside_lake_years"] == [
+        "SPY: delisted 2010-01-04 (FMP record) falls inside our lake years from 2005-01-01; not added, the lake "
+        "row is kept"]
+    assert us.base_values_changed(base, rows) == []
+    tampered = [dict(r) for r in rows]
+    tampered[0]["isin"] = "XX"
+    assert us.base_values_changed(base, tampered) and section["universe"]["tickers"] == 11
+
+
+def test_membership_spells_with_leave_and_return_and_unknown_start_resolve_through_the_extension(data):
+    rows, _ = us.extend(im.plan(data).rows, _refs())
+    changes = [
+        {"date": "1995-01-03", "addedTicker": "REUSE", "removedTicker": ""},  # the old REUSE company
+        {"date": "2009-06-01", "addedTicker": "", "removedTicker": "REUSE"},
+        {"date": "2016-03-01", "addedTicker": "REUSE", "removedTicker": ""},  # the new one: leaves and returns
+        {"date": "2018-03-01", "addedTicker": "", "removedTicker": "REUSE"},
+        {"date": "2019-06-03", "addedTicker": "REUSE", "removedTicker": ""},
+        {"date": "2001-01-02", "addedTicker": "", "removedTicker": "OLDTIMER"},  # start not in the source
+        {"date": "2012-01-03", "addedTicker": "", "removedTicker": "MERGE"},  # start unknown, holder dated
+    ]
+    resp = cr.LandedResponse(request_hash="ab" * 32, params={}, retrieved_at=RETRIEVED, raw_ref=US_RAW.format("h"),
+                             records=tuple(c | {"reason": "", "dateAdded": ""} for c in changes))
+    events, count, _ = cr.history_events([resp])
+    recon = cr.reconstruct(events, rows=count)
+    got = {(r["member_symbol_raw"], r["effective_from"]): (r["effective_to"], r["instrument_id"])
+           for r in cr.membership_rows(recon, _resolver(rows))}
+    assert got == {
+        ("REUSE", date(1995, 1, 3)): (date(2009, 5, 31), "US:REUSE@1990-01-02"),
+        ("REUSE", date(2016, 3, 1)): (date(2018, 2, 28), "US5949181045@NYSE"),
+        ("REUSE", date(2019, 6, 3)): (None, "US5949181045@NYSE"),
+        ("OLDTIMER", date(1995, 1, 3)): (date(2001, 1, 1), "US:OLDTIMER@undated"),  # earliest possible start
+        ("MERGE", date(1995, 1, 3)): (date(2012, 1, 2), "US4592001014@NYSE"),
+    }
+
+
+def test_resolver_enforces_day_dates_keeps_year_rows_lenient_and_strict_enforces_all():
+    rows = [{"instrument_id": "LAKE", "provider_symbols": {"fmp": "L"}, "valid_from": date(2005, 1, 1),
+             "valid_to": None, "validity_precision": "YEAR"},
+            {"instrument_id": "DAYROW", "provider_symbols": {"fmp": "D"}, "valid_from": date(2015, 6, 1),
+             "valid_to": None, "validity_precision": "DAY"},
+            {"instrument_id": "UNDATED", "provider_symbols": {"fmp": "U"}, "valid_from": None, "valid_to": None,
+             "validity_precision": "NONE"}]
+    resolver = InstrumentResolver.from_rows(rows, build_id="t")
+    assert resolver.resolve("L", date(1990, 1, 2)) == "LAKE"  # provider history may predate our first bar
+    assert resolver.resolve("L", date(1990, 1, 2), strict=True) is None
+    assert resolver.resolve("D", date(2010, 1, 4)) is None and resolver.resolve("D", date(2016, 1, 4)) == "DAYROW"
+    assert resolver.resolve("D") == "DAYROW" and resolver.resolve("D", strict=True) is None
+    assert resolver.resolve("U", date(1960, 1, 4), strict=True) == "UNDATED"
+
+
+def test_resolver_reaches_back_to_listing_for_a_renamed_in_company_only(data):
+    rows, _ = us.extend(im.plan(data).rows, _refs())
+    resolver = _resolver(rows)
+    by = _us_rows(rows)
+    (cor,) = by["COR"]  # ABC -> COR on 2023-08-30, listed 1995: the same company, history served under COR
+    assert json.loads(cor["sources"])["validity_from"] == "fmp_symbol_changes.new_symbol"
+    assert cor["valid_from"] == date(2023, 8, 30) and cor["listing_date"] == date(1995, 4, 4)
+    assert resolver.resolve("COR", date(2015, 6, 30)) == "US03073E1055@NYSE"
+    assert resolver.resolve("COR", date(1990, 1, 2)) is None  # before the company listed
+    assert resolver.resolve("COR", date(2015, 6, 30), strict=True) is None  # "who traded as COR then": nobody
+    # RENAMED's holder came after a DIFFERENT company renamed away from the ticker: still dated by the ticker
+    assert json.loads(by["RENAMED"][0]["sources"])["validity_from"] == "fmp_symbol_changes.old_symbol"
+    assert resolver.resolve("RENAMED", date(2015, 6, 30)) is None
+    assert resolver.resolve("RENAMED", date(2020, 1, 2)) == by["RENAMED"][0]["instrument_id"]
+    # the same rule through the reduced rows callers hand the resolver
+    assert InstrumentResolver.from_rows(us.resolver_rows(rows), build_id="x").resolve(
+        "COR", date(2015, 6, 30)) == "US03073E1055@NYSE"
+
+
+def test_a_renamed_in_row_never_takes_dates_another_holder_of_the_ticker_covers():
+    renamed_in = {"validity_from": "fmp_symbol_changes.new_symbol"}
+    resolver = InstrumentResolver.from_rows([
+        # an older company held T until 2012 (delisted record) ...
+        {"instrument_id": "US:T@2000-01-03", "provider_symbols": {"fmp": "T"}, "valid_from": date(2000, 1, 3),
+         "valid_to": date(2012, 5, 1), "validity_precision": "DAY"},
+        # ... and in 2018 another company, listed 1990, renamed INTO T
+        {"instrument_id": "NEW@NYSE", "provider_symbols": {"fmp": "T"}, "valid_from": date(2018, 1, 2),
+         "valid_to": None, "validity_precision": "DAY", "listing_date": date(1990, 1, 2),
+         "sources": json.dumps(renamed_in)}], build_id="t")
+    assert resolver.resolve("T", date(2005, 6, 30)) is None  # both could be meant: never the new holder alone
+    assert resolver.resolve("T", date(2015, 6, 30)) == "NEW@NYSE"  # only the renamed-in company existed
+    assert resolver.resolve("T", date(1995, 6, 30)) == "NEW@NYSE"
+    assert resolver.resolve("T", date(1985, 6, 30)) is None  # before its listing
+    assert resolver.resolve("T", date(2005, 6, 30), strict=True) == "US:T@2000-01-03"  # ticker dates unchanged
+    assert resolver.resolve("T", date(2015, 6, 30), strict=True) is None
+    # without a listing date the rename date stays the start
+    bare = InstrumentResolver.from_rows([{"instrument_id": "X", "provider_symbols": {"fmp": "X"},
+                                          "valid_from": date(2018, 1, 2), "validity_precision": "DAY",
+                                          "sources": renamed_in}], build_id="t")
+    assert bare.resolve("X", date(2015, 6, 30)) is None and bare.resolve("X", date(2019, 1, 2)) == "X"
+
+
+# ── the US extension build ───────────────────────────────────────────────────
+APPROVED = {"trust_state": "PROMOTED", "backtest_eligible": True, "eligibility_note": "", "approved_by": "Test Operator",
+            "approved_on": "2026-12-22"}
+
+
+def _evidence_build(data: Path, *, table: str, dataset: str, columns, rows: list[dict], version: str = "1",
+                    approved: bool = True, preview: bool = False, second: int = 0) -> str:
+    stamped = [r | {"provider": "fmp", "provider_dataset": dataset, "schema_version": 1} for r in rows]
+    build_id = hashlib.sha256(json.dumps([table, version, stamped], sort_keys=True, default=str).encode()).hexdigest()[:16]
+    meta = {"build_id": build_id, "provider": "fmp", "dataset": dataset, "lake": "lake", "table": table,
+            "schema_version": 1, "curator_version": version, "source": {"ingest": "quarantine/x"},
+            "gate": {"verdict": "PASS"} if approved else {"report_verdict_on_disk": "PASS"},
+            "approval": APPROVED if approved else None, "created_utc": f"2026-12-22T00:00:{second:02d}+00:00"}
+    if preview:
+        meta["preview"] = True
+    commit_build(data / "lake" / table, build_id,
+                 lambda tmp: write_parquet_files(columns, {"part-0.parquet": stamped}, tmp,
+                                                 metadata={"schema_version": "1"}),
+                 lambda files: meta | {"rows": len(stamped), "files": files})
+    return build_id
+
+
+def _us_world(data: Path, *, approved: bool = True, preview: bool = False) -> tuple[str, us.ReferenceSources]:
+    pytest.importorskip("pyarrow")
+    base = im.build(data)["build_id"]
+    refs = _refs()
+    resolver = InstrumentResolver.from_lake(data, base)
+    ids = {
+        "profiles": _evidence_build(data, table=PROFILES.table, dataset="profile_bulk", columns=PROFILES.all_columns(),
+                                    rows=[{k: v for k, v in r.items() if k in {c.name for c in PROFILES.all_columns()}}
+                                          for r in refs.rows["profiles"]], approved=True),
+        "delisted": _evidence_build(data, table=cr.DELISTED_TABLE, dataset=cr.DELISTED,
+                                    columns=cr.DELISTED_CURATOR.all_columns(), rows=refs.rows["delisted"],
+                                    approved=approved, preview=preview),
+        "symbol_changes": _evidence_build(data, table=cr.SYMBOL_CHANGES_TABLE, dataset=cr.SYMBOL_CHANGES,
+                                          columns=cr.SYMBOL_CHANGES_CURATOR.all_columns(),
+                                          rows=refs.rows["symbol_changes"], approved=approved, preview=preview),
+        "membership": _evidence_build(data, table=cr.MEMBERSHIP_TABLE, dataset=cr.SP500_HISTORY,
+                                      columns=cr.INDEX_MEMBERSHIP.all_columns(),
+                                      rows=[r | {"effective_from": date(1990, 1, 2) + (date(1990, 1, 3) - date(1990, 1, 2)) * n}
+                                            for n, r in enumerate(refs.rows["membership"])],
+                                      version=f"1+instruments={resolver.build_id}", approved=approved, preview=preview),
+        "current": _evidence_build(data, table=cr.SP500_CURRENT_TABLE, dataset=cr.SP500_CURRENT,
+                                   columns=cr.SP500_CURRENT_CURATOR.all_columns(), rows=refs.rows["current"],
+                                   approved=approved, preview=preview),
+    }
+    return base, us.ReferenceSources(**ids, allow_unapproved=preview)
+
+
+def test_us_extension_build_is_new_schema_2_leaves_the_base_untouched_and_the_resolver_reads_it(data, monkeypatch):
+    base, sources = _us_world(data)
+    base_dir = data / "lake" / "reference" / "instruments" / f"build={base}"
+    before = _tree(base_dir)
+    monkeypatch.setattr(us, "_real_data_root", lambda: data.parent / "elsewhere")
+    result = us.build(data, base, sources)
+    assert result["already_existed"] is False and result["build_id"] != base and result["schema_version"] == 2
+    assert _tree(base_dir) == before
+    assert result["source"]["kind"] == "us_extension" and result["source"]["base_build"] == base
+    assert result["preview"] is False and result["source"]["lake_roots"] == list(im.DEFAULT_ROOTS)
+    table = im.read_instruments(Path(result["build_dir"]))
+    assert tuple(table.column_names) == im.COLUMN_NAMES and table.schema.metadata[b"schema_version"] == b"2"
+    assert im.read_instruments(base_dir).schema.metadata[b"schema_version"] == b"1"  # both versions are readable
+    resolver = InstrumentResolver.from_lake(data, result["build_id"])
+    assert resolver.resolve("REUSE", date(2000, 1, 3)) == "US:REUSE@1990-01-02"
+    assert resolver.resolve("RELIANCE") is None and resolver.resolve("RELIANCE", key="nse") == "INE002A01018@NSE"
+    again = us.build(data, base, sources)
+    assert again["already_existed"] is True and again["build_id"] == result["build_id"]
+    with pytest.raises(im.InstrumentMasterError, match="schema 2"):
+        us.plan(data, result["build_id"], sources)  # an extension is not a base
+
+
+def test_us_extension_refuses_unapproved_evidence_and_previews_only_outside_the_data_folder(data, monkeypatch):
+    base, sources = _us_world(data, approved=False, preview=True)
+    strict = us.ReferenceSources(**{k: getattr(sources, k) for k in us.REF_TABLES})
+    with pytest.raises(im.InstrumentMasterError, match="no passing gate report and human approval"):
+        us.plan(data, base, strict)
+    monkeypatch.setattr(us, "_real_data_root", lambda: data)  # pretend this IS the repository's data folder
+    with pytest.raises(im.InstrumentMasterError, match="refused for the repository's data folder"):
+        us.build(data, base, sources)
+    monkeypatch.setattr(us, "_real_data_root", lambda: data.parent / "elsewhere")
+    planned = us.plan(data, base, sources)
+    assert planned.preview is True and "PREVIEW" in us.render_markdown(planned.report, build_id=planned.build_id)
+    built = us.build(data, base, sources)
+    assert built["preview"] is True and built["source"]["preview"] is True
+
+
+def test_cli_extend_us_reports_then_writes_only_when_asked(data, tmp_path, capsys, monkeypatch):
+    base, sources = _us_world(data)
+    args = ["extend-us", "--data-root", str(data), "--base", base]
+    for key in us.REF_TABLES:
+        args += [f"--{key.replace('_', '-')}-build", getattr(sources, key)]
+    before = _tree(data)
+    out = tmp_path / "us.md"
+    assert cli.main([*args, "--out", str(out)]) == 0
+    printed = capsys.readouterr().out
+    assert "REPORT ONLY" in printed and "Universe       11 tickers" in printed and _tree(data) == before
+    assert "# Instrument master — US extension (story E12-S2)" in out.read_text()
+    assert cli.main([*args, "--write"]) == 0 and "(written)" in capsys.readouterr().out
+    assert cli.main(["stage-preview", "--ingest-date", "2026-12-21", "--instruments-build", base]) == 1
+    assert "needs --data-root" in capsys.readouterr().out
+    monkeypatch.setattr(us, "_real_data_root", lambda: data)
+    assert cli.main(["stage-preview", "--data-root", str(data), "--ingest-date", "2026-12-21",
+                     "--instruments-build", base]) == 1
+    assert "refused for the repository's data folder" in capsys.readouterr().out

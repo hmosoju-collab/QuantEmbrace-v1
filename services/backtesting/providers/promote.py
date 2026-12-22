@@ -28,6 +28,7 @@ standard-library-only.
 from __future__ import annotations
 
 from collections.abc import Callable, Iterable, Mapping, Sequence
+import dataclasses
 from dataclasses import dataclass
 from datetime import UTC, date, datetime
 import hashlib
@@ -41,6 +42,7 @@ from backtesting.eviction import require_local
 from backtesting.providers.base import ProviderConfigError
 from backtesting.providers.catalog import DatasetSpec
 from backtesting.providers.registry import (
+    REHEARSAL_APPROVER,
     PromotionRefused,
     RegistryEntry,
     load_registry,
@@ -96,6 +98,7 @@ class Curator:
     version: str
     columns: tuple[Column, ...]
     curate: CurateFn
+    streaming: bool = False  # check and write one file at a time (large tables); see _write_streaming
 
     def all_columns(self) -> tuple[Column, ...]:
         return (*self.columns, *PROVENANCE_COLUMNS)
@@ -148,37 +151,92 @@ def check_row(columns: Mapping[str, Column], row: Mapping[str, Any], where: str)
             raise PromotionRefused(f"{where}: {name}={value!r} is not a {column.type}")
 
 
-def _curate_rows(curator: Curator, view: IngestView, *, provider: str) -> dict[str, list[dict[str, Any]]]:
-    """Run the curator and check every row against the declared schema. Writes nothing."""
+def _produce(curator: Curator, view: IngestView) -> Mapping[str, Sequence[Mapping[str, Any]]]:
+    """Run the curator and check every file path it names. Rows are not built or checked here."""
     curator.check()
     try:
         produced = curator.curate(view.responses())
     except IngestCorrupt as exc:
         raise PromotionRefused(f"the ingest is damaged: {exc}. Nothing was written.") from exc
-    columns = {c.name: c for c in curator.all_columns()}
-    valid_refs = {f"{view.ingest_ref}#{e.request_hash}" for e in view.entries}
-    stamped = {"provider": provider, "provider_dataset": curator.dataset, "schema_version": curator.schema_version}
-    out: dict[str, list[dict[str, Any]]] = {}
-    for rel, rows in sorted(produced.items()):
+    for rel in produced:
         path = PurePosixPath(rel)
         if (path.is_absolute() or ".." in path.parts or path.suffix != ".parquet"
                 or any(p.startswith(("_", ".")) for p in path.parts)):
             raise PromotionRefused(f"curator {curator.dataset!r} returned an unusable file path {rel!r}")
-        checked = []
-        for number, row in enumerate(rows):
-            full = {**stamped, **row}
-            where = f"{rel} row {number}"
-            check_row(columns, full, where)
-            if any(full[k] != v for k, v in stamped.items()):
-                raise PromotionRefused(f"{where}: provider, provider_dataset and schema_version are set by promote")
-            if full["raw_ref"] not in valid_refs:
-                raise PromotionRefused(f"{where}: raw_ref {full['raw_ref']!r} is not a response in this ingest")
-            checked.append({name: full.get(name) for name in columns})
+    return produced
+
+
+def _check_file(curator: Curator, view: IngestView, rel: str, rows: Sequence[Mapping[str, Any]], *,
+                provider: str) -> list[dict[str, Any]]:
+    """Check one file's rows against the declared schema and the ingest. Writes nothing."""
+    columns = {c.name: c for c in curator.all_columns()}
+    valid_refs = {f"{view.ingest_ref}#{e.request_hash}" for e in view.entries}
+    stamped = {"provider": provider, "provider_dataset": curator.dataset, "schema_version": curator.schema_version}
+    checked = []
+    for number, row in enumerate(rows):
+        full = {**stamped, **row}
+        where = f"{rel} row {number}"
+        check_row(columns, full, where)
+        if any(full[k] != v for k, v in stamped.items()):
+            raise PromotionRefused(f"{where}: provider, provider_dataset and schema_version are set by promote")
+        if full["raw_ref"] not in valid_refs:
+            raise PromotionRefused(f"{where}: raw_ref {full['raw_ref']!r} is not a response in this ingest")
+        checked.append({name: full.get(name) for name in columns})
+    return checked
+
+
+def curation_report(curator: Curator, produced: Any) -> dict[str, Any] | None:
+    """What the curator kept, dropped and why, as JSON-ready data, if it says: a ``report`` on the mapping it
+    returned, or a ``last_report`` on its curate callable (an object with ``as_dict``, a dataclass or a dict).
+    Stored in the build record so the person who approves sees the drops, not only the rows kept."""
+    rep = getattr(produced, "report", None)
+    if rep is None:
+        rep = getattr(curator.curate, "last_report", None)
+    if rep is None:
+        return None
+    if hasattr(rep, "as_dict"):
+        rep = rep.as_dict()
+    elif dataclasses.is_dataclass(rep) and not isinstance(rep, type):
+        rep = dataclasses.asdict(rep)
+    return json.loads(json.dumps(rep, default=str, sort_keys=True))
+
+
+def _curate_rows(curator: Curator, view: IngestView, *, provider: str,
+                 sink: dict[str, Any] | None = None) -> dict[str, list[dict[str, Any]]]:
+    """Run the curator and check every row against the declared schema. Writes nothing.
+    ``sink["curation"]`` receives the curator's own report, if it gives one."""
+    produced = _produce(curator, view)
+    out: dict[str, list[dict[str, Any]]] = {}
+    for rel in sorted(produced):
+        checked = _check_file(curator, view, rel, produced[rel], provider=provider)
         if checked:
             out[rel] = checked
+    if sink is not None:
+        sink["curation"] = curation_report(curator, produced)
     if not out:
         raise PromotionRefused(f"curator {curator.dataset!r} produced no rows; there is nothing to promote")
     return out
+
+
+def _write_streaming(curator: Curator, view: IngestView, out_dir: Path, *, provider: str,
+                     build_id: str, sink: dict[str, Any] | None = None) -> list[dict[str, Any]]:
+    """Check and write one file at a time, so only one file's rows are ever held as dicts.
+
+    Used for curators whose output is too large to hold at once (US daily prices). A refusal
+    part-way raises; the caller writes into a temporary directory that is then removed, so a
+    refused promotion still leaves nothing behind.
+    """
+    produced = _produce(curator, view)
+    files: list[dict[str, Any]] = []
+    for rel in sorted(produced):
+        checked = _check_file(curator, view, rel, produced[rel], provider=provider)
+        if checked:
+            files += _write_tables(curator, {rel: checked}, out_dir, build_id=build_id)
+    if sink is not None:  # after every file was built: a lazy curator's counts are complete only now
+        sink["curation"] = curation_report(curator, produced)
+    if not files:
+        raise PromotionRefused(f"curator {curator.dataset!r} produced no rows; there is nothing to promote")
+    return files
 
 
 def _require_pyarrow() -> Any:
@@ -351,7 +409,8 @@ def write_curated(curator: Curator, view: IngestView, out_dir: Path, *, provider
 
 def promote(*, provider: str, spec: DatasetSpec, ingest_dir: Path, ingest_ref: str, data_root: Path,
             registry_path: Path, curators: Mapping[str, Curator], known_datasets: Iterable[str],
-            clock: Callable[[], datetime] = lambda: datetime.now(UTC)) -> dict[str, Any]:
+            clock: Callable[[], datetime] = lambda: datetime.now(UTC),
+            allow_rehearsal: bool = False) -> dict[str, Any]:
     """Gate, then build. Returns the build's metadata plus ``already_existed``.
 
     Raises ``PromotionRefused`` (or ``RegistryError``) with nothing written if any gate fails.
@@ -370,6 +429,9 @@ def promote(*, provider: str, spec: DatasetSpec, ingest_dir: Path, ingest_ref: s
         raise PromotionRefused(f"no gate report in {ingest_dir}; run validate first, then have it approved")
     report, report_sha256 = loaded
     entry: RegistryEntry = require_approval(registry, dataset, report_ref=report_ref, report_sha256=report_sha256)
+    if entry.approved_by == REHEARSAL_APPROVER and not allow_rehearsal:
+        raise PromotionRefused(f"dataset {dataset!r} is 'approved' by a dress-rehearsal registry ({registry_path}); "
+                               "that is not an approval. Nothing was written.")
 
     # 2. the report itself
     if report.get("dataset") != dataset or report.get("ingest") != ingest_ref.rstrip("/"):
@@ -401,8 +463,10 @@ def promote(*, provider: str, spec: DatasetSpec, ingest_dir: Path, ingest_ref: s
     if already is not None:
         return already
 
-    rows = _curate_rows(curator, view, provider=provider)  # also re-verifies every response hash
     _require_pyarrow()
+    sink: dict[str, Any] = {}
+    if not curator.streaming:
+        rows = _curate_rows(curator, view, provider=provider, sink=sink)  # also re-verifies every response hash
 
     # 5. write to a temporary sibling, then rename into place
     def meta_for(files: list[dict[str, Any]]) -> dict[str, Any]:
@@ -424,9 +488,13 @@ def promote(*, provider: str, spec: DatasetSpec, ingest_dir: Path, ingest_ref: s
                          "approved_on": entry.approved_on.isoformat() if entry.approved_on else None},
             "rows": sum(f["rows"] for f in files),
             "files": files,
+            "curation": sink.get("curation"),
             "created_utc": clock().astimezone(UTC).isoformat(timespec="seconds"),
         }
 
+    if curator.streaming:
+        return commit_build(root, build_id, lambda tmp: _write_streaming(curator, view, tmp, provider=provider,
+                                                                         build_id=build_id, sink=sink), meta_for)
     return commit_build(root, build_id, lambda tmp: _write_tables(curator, rows, tmp, build_id=build_id), meta_for)
 
 

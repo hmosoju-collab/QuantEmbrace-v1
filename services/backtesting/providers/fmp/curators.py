@@ -163,4 +163,97 @@ PROFILES = Curator(
     curate=curate_profiles,
 )
 
+# Curators that need no instrument master.
 CURATORS: dict[str, Curator] = {PROFILE_BULK: PROFILES}
+
+# The other curators map FMP symbols to our instrument ids, so each is built from an
+# ``InstrumentResolver`` over one instrument-master build, and that build's id is part
+# of the curator's version (and so of every build id it writes).
+_RESOLVED_MODULES = ("curators_reference", "curators_actions", "curators_fundamentals", "curators_prices")
+
+
+def all_curators(resolver: Any, *, names_only: bool = False) -> dict[str, Curator]:
+    """Every registered FMP curator, the resolver-bound ones built over ``resolver``.
+
+    ``names_only``: the curators are built only to be listed, so the statement curators get
+    a placeholder trading calendar instead of loading the NSE one (which needs ``qe`` and
+    pandas, absent on the bare interpreter that runs plan, fetch and validate). Never use
+    such curators to curate."""
+    import importlib
+
+    out: dict[str, Curator] = dict(CURATORS)
+    for name in _RESOLVED_MODULES:
+        module = importlib.import_module(f"backtesting.providers.fmp.{name}")
+        if names_only and name == "curators_fundamentals":
+            from backtesting import pit
+
+            part = module.curators(resolver, sessions={pit.US: pit.WeekdaySessions(),
+                                                       pit.NSE: pit.WeekdaySessions()})
+        else:
+            part = module.curators(resolver)
+        clash = sorted(set(part) & set(out))
+        if clash:
+            raise ValueError(f"{name} registers curators that already exist: {clash}")
+        for dataset, curator in part.items():
+            if curator.dataset != dataset:
+                raise ValueError(f"{name} registers a curator for {curator.dataset!r} under {dataset!r}")
+        out.update(part)
+    return out
+
+
+def curator_names() -> frozenset[str]:
+    """The datasets that have a curator (no instrument master is read)."""
+    from backtesting.instrument_resolver import InstrumentResolver
+
+    return frozenset(all_curators(InstrumentResolver.from_rows([], build_id="names-only"), names_only=True))
+
+
+class LakeCurators(Mapping[str, Curator]):
+    """The curators for one data root, built on first use over the NEWEST instrument-master
+    build there (or ``instruments_build``). ``profile_bulk`` needs no instrument master.
+
+    Listing names reads nothing; looking up a resolver-bound curator reads the instrument
+    master and refuses, with nothing written, when there is none."""
+
+    def __init__(self, data_root: Any, instruments_build: str | None = None):
+        self._data_root = data_root
+        self._instruments_build = instruments_build
+        self._names: frozenset[str] | None = None
+        self._bound: dict[str, Curator] | None = None
+
+    def _all_names(self) -> frozenset[str]:
+        if self._names is None:
+            self._names = curator_names()
+        return self._names
+
+    def _load(self) -> dict[str, Curator]:
+        if self._bound is None:
+            from backtesting.instrument_master import InstrumentMasterError
+            from backtesting.instrument_resolver import InstrumentResolver
+
+            if self._data_root is None:
+                raise PromotionRefused("this adapter has no data root, so no instrument master to map symbols "
+                                       "with; only profile_bulk can be curated. Nothing was written.")
+            try:
+                resolver = InstrumentResolver.from_lake(self._data_root, self._instruments_build)
+            except InstrumentMasterError as exc:
+                raise PromotionRefused(f"cannot map symbols: {exc}. Build the instrument master first. "
+                                       "Nothing was written.") from None
+            self._bound = all_curators(resolver)
+        return self._bound
+
+    def __getitem__(self, dataset: str) -> Curator:
+        if dataset in CURATORS:
+            return CURATORS[dataset]
+        if dataset not in self._all_names():
+            raise KeyError(dataset)
+        return self._load()[dataset]
+
+    def __contains__(self, dataset: object) -> bool:
+        return dataset in self._all_names()
+
+    def __iter__(self) -> Any:
+        return iter(sorted(self._all_names()))
+
+    def __len__(self) -> int:
+        return len(self._all_names())

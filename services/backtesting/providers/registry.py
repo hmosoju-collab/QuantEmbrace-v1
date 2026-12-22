@@ -53,6 +53,12 @@ _NOT_A_PERSON = frozenset({
 })
 
 
+# The approver a dress-rehearsal registry writes (scripts/backtest/fmp_build_all.py, ADR-055). It parses like a
+# name so a rehearsal can run end to end in a scratch root, and ``promote`` refuses it unless the caller says,
+# explicitly, that this is a rehearsal (and the FMP adapter refuses that for the real data folder).
+REHEARSAL_APPROVER = "DRESS REHEARSAL - not an approval"
+
+
 class RegistryError(ProviderConfigError):
     """The registry file is missing or invalid."""
 

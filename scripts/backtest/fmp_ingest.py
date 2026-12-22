@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """FMP ingest — operator command: plan, fetch into quarantine, validate, promote, snapshot,
-and report usage (stories E09-S4, E09-S5 and E17-S1).
+report usage, and plan refreshes (stories E09-S4, E09-S5, E17-S1 and E14-S1).
 
     python scripts/backtest/fmp_ingest.py datasets
     python scripts/backtest/fmp_ingest.py plan     --dataset profile --symbols AAPL,MSFT
@@ -10,6 +10,7 @@ and report usage (stories E09-S4, E09-S5 and E17-S1).
     python scripts/backtest/fmp_ingest.py promote  --dataset profile
     python scripts/backtest/fmp_ingest.py snapshot --dataset profile
     python scripts/backtest/fmp_ingest.py usage    [--days N] [--json]
+    python scripts/backtest/fmp_ingest.py refresh-plan [--as-of DATE] [--dataset X] [--symbols-out DIR] [--json]
 
     --symbols A,B / --symbols-file FILE     values for the "symbol" scope key
     --set key=v1,v2  (repeatable)           values for any other scope key (period, exchange, from, to …)
@@ -40,6 +41,11 @@ What each command does:
               the ceiling and of the published allowance, by dataset, by day, the largest jobs, and
               non-200 and truncated responses. --json prints the same as JSON and nothing else.
               No network, no key. Reads the ledger only; writes nothing.
+    refresh-plan  read the landing area (which ingests exist, their dates, their manifests and the
+              landed calendars) and print, per dataset, whether a refresh is due under the policy in
+              services/backtesting/providers/refresh.py, with the exact fetch commands (shown without
+              --yes). No network, no key, never fetches. Writes nothing, except symbol files in the
+              directory given with --symbols-out (which must be outside backtest-data/).
 
 Guarantees (docs/fmp/09, ADR-046/048):
     * plan writes nothing. fetch and validate write ONLY under backtest-data/quarantine/fmp/ (LOW trust;
@@ -53,7 +59,8 @@ Guarantees (docs/fmp/09, ADR-046/048):
     * the key is read from FMP_PROVIDER_API_KEY (environment or .env) only when a fetch starts;
       it is never printed, logged or written
 
-Exit codes: 0 done (fetch complete · validate PASS · promoted · snapshotted · usage reported)
+Exit codes: 0 done (fetch complete · validate PASS · promoted · snapshotted · usage reported ·
+              refresh plan printed, whatever it says is due)
             2 fetch stopped or incomplete (rerun to resume) · validate FAIL
             1 refused / bad input.
 
@@ -76,7 +83,7 @@ sys.path.insert(0, str(_REPO / "services"))
 sys.path.insert(1, str(_REPO))  # snapshot imports qe.data.snapshot
 
 from backtesting import eviction  # noqa: E402
-from backtesting.providers import fmp  # noqa: E402
+from backtesting.providers import fmp, refresh  # noqa: E402
 from backtesting.providers.base import PlanEstimate, ProviderError  # noqa: E402
 from backtesting.providers.ingest import count_checkpoints  # noqa: E402
 from backtesting.providers.usage import GB, MB, format_bytes  # noqa: E402
@@ -299,6 +306,55 @@ def cmd_usage(adapter: fmp.FmpAdapter, args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_refresh_plan(adapter: fmp.FmpAdapter, args: argparse.Namespace) -> int:
+    """Print what is due for a refresh and the fetch commands. No network, no key, never fetches."""
+    as_of = date.fromisoformat(args.as_of) if args.as_of else fmp.today_utc()
+    universes = {key: _REPO / rel for key, rel in refresh.UNIVERSE_FILES.items()}
+    for key, value in (("us", args.us_universe), ("in", args.in_universe),
+                       ("in_statements", args.in_statements_universe)):
+        if value:
+            universes[key] = Path(value)
+    plan = refresh.plan_refresh(
+        adapter, as_of=as_of, repo_root=_REPO, datasets=[args.dataset] if args.dataset else None,
+        universe_files=universes, symbols_out=Path(args.symbols_out) if args.symbols_out else None,
+        forbidden_out=[fmp.DATA_ROOT, adapter.landing_root])
+    if args.json:
+        print(json.dumps(plan.to_json(), indent=2, sort_keys=True))
+        return 0
+    print(f"Refresh plan   as of {plan.as_of} (UTC). No request is made and no key is read.")
+    print(f"Landing area   {plan.landing_root}")
+    if plan.running_job:
+        print(f"Running        a fetch holds the lock (job {plan.running_job!r}); its ingest may be partial")
+    print(f"\n{'dataset':38s} {'cadence':9s} {'last ingest':11s} {'status':14s} detail")
+    for item in plan.items:
+        print(f"{item.dataset:38s} {item.cadence:9s} {item.last_ingest or '-':11s} {item.status:14s} {item.detail}")
+    resumes = [c for i in plan.items if i.status == "INCOMPLETE" for c in i.commands]
+    if resumes:
+        print("\nResume first (unfinished ingests; datasets with a scope need their original flags too):")
+        for cmd in resumes:
+            print(f"  {cmd.text}")
+    cmds = plan.due_commands
+    if cmds:
+        print("\nCommands for what is due. Each is shown WITHOUT --yes: run it to read the plan, then add --yes.")
+        for cmd in cmds:
+            print(f"\n# {cmd.dataset}: {cmd.purpose}  (est {cmd.est_calls} calls, "
+                  f"{format_bytes(cmd.est_decoded_bytes)} decoded)")
+            print(cmd.text)
+        est = sum(c.est_decoded_bytes for c in cmds)
+        trailing = adapter.ledger.trailing()
+        print(f"\nTotal          {len(cmds)} command(s), est {sum(c.est_calls for c in cmds)} calls, "
+              f"{format_bytes(est)} decoded   [ESTIMATE]")
+        print(f"Usage          trailing {trailing.window_days} days: {format_bytes(trailing.decoded_bytes)}; "
+              f"after all of these {format_bytes(trailing.decoded_bytes + est)}, ceiling "
+              f"{format_bytes(adapter.ceiling_bytes)}")
+        print("After fetching validate each new ingest. A new ingest is not approved by an earlier approval: "
+              "it needs its own gate report and its own registry entry before promote.")
+    else:
+        print("\nNothing is due.")
+    print("\nREFRESH PLAN ONLY — nothing was fetched and nothing under backtest-data was written.")
+    return 0
+
+
 def main(argv: list[str] | None = None, *,
          adapter_factory: Callable[..., fmp.FmpAdapter] = fmp.FmpAdapter) -> int:
     try:
@@ -356,6 +412,21 @@ def _main(argv: list[str] | None = None, *,
     p.add_argument("--json", action="store_true", help="print the report as JSON and nothing else")
     p.add_argument("--ceiling-gb", type=float, help="trailing-usage ceiling; default half the allowance")
     p.add_argument("--ledger", help=argparse.SUPPRESS)  # tests only
+    p = sub.add_parser("refresh-plan", help="what is due for a refresh, with the fetch commands (never fetches)")
+    p.add_argument("--as-of", help="YYYY-MM-DD; default today (UTC)")
+    p.add_argument("--dataset", help="only this dataset; default every dataset in the catalog")
+    p.add_argument("--symbols-out", metavar="DIR",
+                   help="write long symbol lists to files in DIR (outside backtest-data/) for --symbols-file")
+    p.add_argument("--us-universe", metavar="FILE", help=f"default {refresh.UNIVERSE_FILES['us']}")
+    p.add_argument("--in-universe", metavar="FILE", help=f"default {refresh.UNIVERSE_FILES['in']}")
+    p.add_argument("--in-statements-universe", metavar="FILE",
+                   help=f"default {refresh.UNIVERSE_FILES['in_statements']}")
+    p.add_argument("--json", action="store_true", help="print the plan as JSON and nothing else")
+    p.add_argument("--hydrate", action="store_true",
+                   help="download iCloud-evicted files this command needs, instead of stopping with the list")
+    p.add_argument("--ceiling-gb", type=float, help="trailing-usage ceiling; default half the allowance")
+    p.add_argument("--landing-root", help=argparse.SUPPRESS)  # tests only
+    p.add_argument("--ledger", help=argparse.SUPPRESS)  # tests only
     args = ap.parse_args(argv)
     eviction.allow_downloads(getattr(args, "hydrate", False))
 
@@ -395,6 +466,8 @@ def _main(argv: list[str] | None = None, *,
             return cmd_snapshot(adapter, args)
         if args.command == "usage":
             return cmd_usage(adapter, args)
+        if args.command == "refresh-plan":
+            return cmd_refresh_plan(adapter, args)
         return cmd_plan_or_fetch(adapter, args, do_fetch=args.command == "fetch")
     except ProviderError as exc:  # config errors, refusals, lock held, ledger unreadable, gate said no
         print(f"REFUSED: {exc}")

@@ -1,4 +1,5 @@
-"""Schemas for three curated tables: corporate actions, index membership, fundamentals (story E08-S2).
+"""Schemas for the curated reference tables (story E08-S2; earnings events and the corporate-actions
+``action_seq`` added in E12-S2).
 
 The column lists are the approved design in ``docs/fmp/08-canonical-data-model.md``
 (sections 3, 4 and 5). This module settles what that document left open — types,
@@ -7,8 +8,8 @@ writers and loaders take a table's shape from.
 
 What is here:
 
-    * ``TableSpec`` and the three specs ``CORPORATE_ACTIONS``, ``INDEX_MEMBERSHIP`` and
-      ``FUNDAMENTALS`` (also by name in ``ALL_TABLES``)
+    * ``TableSpec`` and the specs ``CORPORATE_ACTIONS``, ``EARNINGS_EVENTS``, ``INDEX_MEMBERSHIP``
+      and ``FUNDAMENTALS`` (also by name in ``ALL_TABLES``)
     * ``validate_rows`` — what a writer runs before writing a file
     * ``table_metadata`` — the Parquet schema metadata a writer attaches
     * ``read_table`` — the loader: one file of one build, refused unless it is intact
@@ -44,6 +45,7 @@ from pathlib import Path, PurePosixPath
 from types import MappingProxyType
 from typing import Any
 
+from backtesting.pit import available_after_period_end_problem
 from backtesting.providers.base import ProviderConfigError, ProviderError
 from backtesting.providers.promote import (
     COLUMN_TYPES,
@@ -54,7 +56,7 @@ from backtesting.providers.promote import (
 )
 from backtesting.providers.registry import PromotionRefused
 
-LAKE = "lake"  # the lake root all three tables are written under
+LAKE = "lake"  # the lake root every table here is written under
 DATA_FILE = "part-0.parquet"
 
 # A rule looks at one row that already fits the declared types and returns what is wrong, or None.
@@ -144,6 +146,10 @@ def _price_factor_rule(row: Mapping[str, Any]) -> str | None:
     return None
 
 
+def _action_seq_rule(row: Mapping[str, Any]) -> str | None:
+    return None if row["action_seq"] >= 0 else f"action_seq={row['action_seq']!r} must be >= 0"
+
+
 def _corroboration_rule(row: Mapping[str, Any]) -> str | None:
     value = row["corroboration"]
     if value == CORROBORATION_SINGLE:
@@ -158,12 +164,17 @@ CORPORATE_ACTIONS = TableSpec(
     name="corporate_actions",
     lake=LAKE,
     table="reference/corporate_actions",
-    schema_version=1,
+    # Version 2 (ADR-054, E12-S2): ``action_seq`` added to the columns and the key. No version-1 build
+    # was ever written, so version 2 is the first version on disk.
+    schema_version=2,
     columns=(
         # Required: an action that cannot be tied to an instrument is reported by its curator, not stored.
         Column("instrument_id", "string", nullable=False),
         Column("action_type", "string", nullable=False),  # ACTION_TYPES
         Column("ex_date", "date", nullable=False),  # effective date for prices
+        # 0 for the first action of one type on one ex-date, 1, 2 … for further DISTINCT ones (ADR-054).
+        # Exact duplicates are collapsed by the curator before numbering; the order is the curator's.
+        Column("action_seq", "int64", nullable=False),
         Column("announcement_date", "date"),  # these three: empty when the provider does not give them
         Column("record_date", "date"),
         Column("payment_date", "date"),
@@ -176,9 +187,52 @@ CORPORATE_ACTIONS = TableSpec(
         Column("price_factor", "float64"),  # multiplier for earlier prices; empty when it was not derived
         Column("corroboration", "string", nullable=False),  # SINGLE_SOURCE | CONFIRMED_BY:<provider> | CONFLICT:<detail>
     ),
-    key=("instrument_id", "action_type", "ex_date"),
+    # Two distinct dividends of one type on one ex-date are real (a regular and an extra payment the
+    # provider does not mark as special), so the key carries action_seq (ADR-054).
+    key=("instrument_id", "action_type", "ex_date", "action_seq"),
     enums=MappingProxyType({"action_type": ACTION_TYPES}),
-    rules=(_ratio_rule, _cash_rule, _price_factor_rule, _corroboration_rule),
+    rules=(_ratio_rule, _cash_rule, _price_factor_rule, _action_seq_rule, _corroboration_rule),
+)
+
+
+# ── earnings events (E12-S2) ──────────────────────────────────────────────────
+EARNINGS_MONEY_COLUMNS = ("eps_actual", "eps_estimated", "revenue_actual", "revenue_estimated")
+
+
+def _earnings_currency_rule(row: Mapping[str, Any]) -> str | None:
+    given = [name for name in EARNINGS_MONEY_COLUMNS if row.get(name) is not None]
+    if given and not (row.get("currency") or "").strip():
+        return f"{given[0]} needs a currency"  # doc 08 §1: a monetary value keeps its currency
+    return None
+
+
+EARNINGS_EVENTS = TableSpec(
+    name="earnings_events",
+    lake=LAKE,
+    table="reference/earnings_events",
+    schema_version=1,
+    columns=(
+        Column("instrument_id", "string", nullable=False),  # an unmappable event is reported, not stored
+        Column("symbol", "string", nullable=False),  # the provider symbol the row came from
+        # The date the provider gives for the results announcement. No time of day: before or after
+        # the session is unknown, so a point-in-time reader must treat it as known only after the close.
+        Column("event_date", "date", nullable=False),
+        # Empty actuals mean "not reported as of retrieved_at" (a scheduled event) or a gap at the provider.
+        # Per-share values are as the provider serves them on retrieval; FMP restates them for later
+        # splits (AAPL 2019-10-30 is 0.76, reported as 3.03 before the 2020 4:1 split), so they are
+        # not as-reported values and must not be read as known on event_date without that adjustment.
+        Column("eps_actual", "float64"),
+        Column("eps_estimated", "float64"),
+        Column("revenue_actual", "float64"),
+        Column("revenue_estimated", "float64"),
+        Column("currency", "string"),  # required beside any of the four values above
+        Column("provider_last_updated", "date"),  # the provider's own last-updated date, when given
+    ),
+    # One row per instrument and date. The provider gives no fiscal period for these rows, so the
+    # date is the only key it supports; a curator that meets two different rows for one date keeps
+    # one by a written rule and reports the other.
+    key=("instrument_id", "event_date"),
+    rules=(_earnings_currency_rule,),
 )
 
 
@@ -261,9 +315,10 @@ FUNDAMENTALS = TableSpec(
         Column("accepted_at", "timestamp"),
         Column("available_at", "timestamp"),  # empty only when the quality is NONE
         Column("available_at_quality", "string", nullable=False),  # AVAILABLE_AT_QUALITIES
-        Column("first_seen_at", "timestamp", nullable=False),  # when our own ingestion first saw this version
-        Column("revision", "int64", nullable=False),  # 0 for the first version seen
-        Column("values_hash", "string", nullable=False),  # how it is computed belongs to E15-S2
+        Column("first_seen_at", "timestamp", nullable=False),  # retrieval time of the ingest this build was made from
+        Column("revision", "int64", nullable=False),  # 0 in every build: a build is ONE observation; the loader
+                                                      # numbers revisions across pinned builds (pit.number_revisions)
+        Column("values_hash", "string", nullable=False),  # pit.values_hash: "vh1:" + SHA-256 of the numbers
         # One fixed set for all three statements; an item the statement does not hold is empty.
         *(Column(item, "float64") for item in CORE_LINE_ITEMS),
         Column("extra", "string", nullable=False),  # the remaining provider fields, as a JSON object
@@ -271,11 +326,11 @@ FUNDAMENTALS = TableSpec(
     # Unique within one file. The statement and the frequency are in the file's path, not in the row.
     key=("instrument_id", "symbol", "fiscal_year", "fiscal_period", "period_end", "revision"),
     enums=MappingProxyType({"available_at_quality": AVAILABLE_AT_QUALITIES}),
-    rules=(_available_at_rule, _revision_rule, _extra_rule),
+    rules=(_available_at_rule, _revision_rule, _extra_rule, available_after_period_end_problem),
 )
 
 ALL_TABLES: Mapping[str, TableSpec] = MappingProxyType(
-    {spec.name: spec for spec in (CORPORATE_ACTIONS, INDEX_MEMBERSHIP, FUNDAMENTALS)})
+    {spec.name: spec for spec in (CORPORATE_ACTIONS, EARNINGS_EVENTS, INDEX_MEMBERSHIP, FUNDAMENTALS)})
 
 
 def fundamentals_file(market: str, statement: str, freq: str, symbol: str) -> str:

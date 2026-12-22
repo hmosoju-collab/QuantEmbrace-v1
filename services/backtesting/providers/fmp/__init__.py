@@ -27,7 +27,10 @@ from backtesting.providers.base import PlanEstimate, ProviderConfigError, Provid
 from backtesting.providers.catalog import CatalogError, DatasetSpec, load_catalog
 from backtesting.providers.credentials import Redactor, load_secret
 from backtesting.providers.fmp.checks import DATASET_CHECKS
-from backtesting.providers.fmp.curators import CURATORS
+from backtesting.providers.fmp.curators import (  # noqa: F401  (CURATORS re-exported)
+    CURATORS,
+    LakeCurators,
+)
 from backtesting.providers.ingest import (
     LOCK_NAME,
     IngestJob,
@@ -69,6 +72,28 @@ BANDWIDTH_WINDOW_DAYS = 30
 # Self-imposed ceiling (docs/fmp/10 §1): half the allowance, counted on decoded bytes.
 DEFAULT_CEILING_BYTES = BANDWIDTH_ALLOWANCE_BYTES // 2
 DEFAULT_PACE_S = 0.2  # 5 requests per second (docs/fmp/09 §4); published limit is 50 per second
+
+
+_INDIAN_SUFFIXES = (".NS", ".BO")
+
+
+def check_symbol_markets(spec: DatasetSpec, items: list[dict[str, Any]]) -> None:
+    """Refuse a plan that would put a symbol in a dataset declared for another market.
+
+    A dataset declared only for India takes ``.NS``/``.BO`` symbols; one declared only for the US
+    takes none of them. US and Indian data are separate datasets so that each is approved on its
+    own gate report (ADR-046). GLOBAL and mixed datasets are not checked.
+    """
+    markets = set(spec.markets)
+    if markets not in ({"IN"}, {"US"}):
+        return
+    want_indian = markets == {"IN"}
+    wrong = sorted({str(i["symbol"]) for i in items if "symbol" in i
+                    and str(i["symbol"]).upper().endswith(_INDIAN_SUFFIXES) != want_indian})
+    if wrong:
+        market = "India (.NS/.BO symbols)" if want_indian else "the US (no .NS/.BO symbols)"
+        raise ProviderConfigError(f"dataset {spec.name!r} is for {market}; {len(wrong)} symbol(s) do not fit, "
+                                  f"e.g. {wrong[:5]}. Use the dataset for their market.")
 
 
 def load_key(env_path: Path | None = None) -> str:
@@ -133,17 +158,20 @@ class FmpAdapter:
         landing_rel: str = LANDING_REL,
         lock_path: Path | None = None,
         job_prefix: str = "",
+        allow_rehearsal: bool = False,
     ):
         self.landing_root = Path(landing_root) if landing_root else LANDING_ROOT
         self.landing_rel = landing_rel.strip("/")
         self._lock_path = Path(lock_path) if lock_path else None  # default: one lock per landing root
         self._job_prefix = job_prefix  # tells a trial's ledger lines from a real job's
+        self._allow_rehearsal = allow_rehearsal  # dress rehearsals only (fmp_build_all.py), never the real folder
         self._catalog_path = Path(catalog_path) if catalog_path else CATALOG_PATH
         # A redirected landing root (tests) never falls back to the real lake or registry.
         redirected = landing_root is not None
         self.data_root = Path(data_root) if data_root else (None if redirected else DATA_ROOT)
         self.registry_path = Path(registry_path) if registry_path else (None if redirected else REGISTRY_PATH)
-        self.curators: Mapping[str, Curator] = CURATORS if curators is None else curators
+        self.curators: Mapping[str, Curator] = (LakeCurators(self.data_root) if curators is None
+                                                else curators)
         self.ledger = usage_ledger(ledger_path)
         self.ceiling_bytes = ceiling_bytes
         self._env_path = env_path if env_path is not None else _REPO / ".env"
@@ -195,6 +223,7 @@ class FmpAdapter:
             items = [dict(i) for i in scope["items"]]
         else:
             items = expand_scopes(spec, scope.get("sets", {}))
+        check_symbol_markets(spec, items)
         return make_plan(spec, items, max_calls=scope.get("max_calls"),
                          max_decoded_bytes=scope.get("max_decoded_bytes"))
 
@@ -301,9 +330,24 @@ class FmpAdapter:
         """Human-gated build of a validated ingest into the lake. Refuses with nothing written
         unless the registry approves this ingest's gate report."""
         data_root, registry_path = self._require_roots()
+        self._guard_real_folder(data_root, registry_path)
         return promote(provider=PROVIDER_ID, spec=self.spec(dataset), ingest_dir=Path(ingest_dir),
                        ingest_ref=self.ingest_ref(ingest_dir), data_root=data_root,
-                       registry_path=registry_path, curators=self.curators, known_datasets=self.catalog())
+                       registry_path=registry_path, curators=self.curators, known_datasets=self.catalog(),
+                       allow_rehearsal=self._allow_rehearsal)
+
+    def _guard_real_folder(self, data_root: Path, registry_path: Path) -> None:
+        """The repository's data folder is promoted into only under the repository's registry, and never
+        by a rehearsal adapter (ADR-055)."""
+        real = DATA_ROOT.resolve()
+        resolved = Path(data_root).resolve()
+        if resolved == real or resolved.is_relative_to(real):
+            if Path(registry_path).resolve() != REGISTRY_PATH.resolve():
+                raise PromotionRefused(f"{data_root} is the repository's data folder; it is promoted into only "
+                                       f"under {REGISTRY_PATH}, not {registry_path}. Nothing was written.")
+            if self._allow_rehearsal:
+                raise PromotionRefused("a dress-rehearsal adapter never promotes into the repository's data "
+                                       "folder. Nothing was written.")
 
     def builds(self, dataset: str) -> list[dict[str, Any]]:
         data_root, _ = self._require_roots()

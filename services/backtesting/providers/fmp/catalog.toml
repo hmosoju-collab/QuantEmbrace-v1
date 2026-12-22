@@ -199,7 +199,7 @@ evidence = "probe: one date, 26,657 rows, 1.6 MB CSV, uncompressed; 2,447 .NS an
 # therefore treated as truncated. The longest history seen was 165 quarterly rows.
 [datasets.income_statement]
 path = "income-statement"
-markets = ["IN", "US"]
+markets = ["US"]
 scope = ["symbol", "period"]
 params = { limit = 400 }
 row_cap = 400
@@ -210,7 +210,7 @@ evidence = "probe: annual and quarter. India filingDate equals period end (no pu
 
 [datasets.balance_sheet_statement]
 path = "balance-sheet-statement"
-markets = ["IN", "US"]
+markets = ["US"]
 scope = ["symbol", "period"]
 params = { limit = 400 }
 row_cap = 400
@@ -221,7 +221,7 @@ evidence = "probe: annual and quarter"
 
 [datasets.cash_flow_statement]
 path = "cash-flow-statement"
-markets = ["IN", "US"]
+markets = ["US"]
 scope = ["symbol", "period"]
 params = { limit = 400 }
 row_cap = 400
@@ -253,7 +253,7 @@ evidence = "probe: year=2025, period=FY: 53,044 rows, 18 MB CSV, uncompressed. B
 # ── corporate actions and calendars ──────────────────────────────────────────
 [datasets.splits]
 path = "splits"
-markets = ["IN", "US"]
+markets = ["US"]
 scope = ["symbol"]
 required_fields = ["symbol", "date", "numerator", "denominator"]
 field_types = { symbol = "string", date = "date", numerator = "number", denominator = "number" }
@@ -262,7 +262,7 @@ evidence = "probe: matched our CA ledger 4 of 4; bonus issues appear as splits; 
 
 [datasets.dividends]
 path = "dividends"
-markets = ["IN", "US"]
+markets = ["US"]
 scope = ["symbol"]
 required_fields = ["symbol", "date"]
 field_types = { symbol = "string", date = "date", dividend = "number", adjDividend = "number" }
@@ -271,7 +271,7 @@ evidence = "probe: RELIANCE from 1996, IBM 227 rows from 1970. No row cap observ
 
 [datasets.earnings]
 path = "earnings"
-markets = ["IN", "US"]
+markets = ["US"]
 scope = ["symbol"]
 required_fields = ["symbol", "date"]
 field_types = { symbol = "string", date = "date" }
@@ -302,3 +302,61 @@ row_cap = 4000
 required_fields = ["symbol", "date"]
 est_bytes = 1054000
 evidence = "probe: 30-day window returned exactly 4,000 rows - a cap. Use narrower windows"
+
+# ── India twins (2026-12-22, stories E12-S3 and E11-S3) ─────────────────────
+# Same endpoints as above, for .NS / .BO symbols only. They are separate datasets because the
+# registry approves one dataset at a time (ADR-046): Indian statements are RESEARCH_ONLY (no
+# publication dates) and Indian corporate actions are gated by a reconciliation against the
+# detector ledger, while the US datasets above are judged on their own gate reports.
+# `plan` refuses a symbol whose suffix does not match the dataset's market.
+
+[datasets.income_statement_in]
+path = "income-statement"
+markets = ["IN"]
+scope = ["symbol", "period"]
+params = { limit = 400 }
+row_cap = 400
+required_fields = ["symbol", "date", "reportedCurrency", "filingDate", "acceptedDate"]
+field_types = { symbol = "string", date = "date", reportedCurrency = "string", filingDate = "date", acceptedDate = "datetime" }
+est_bytes = 140000
+evidence = "probe: annual and quarter. India filingDate equals period end (no publication date). US from 1985"
+
+[datasets.balance_sheet_statement_in]
+path = "balance-sheet-statement"
+markets = ["IN"]
+scope = ["symbol", "period"]
+params = { limit = 400 }
+row_cap = 400
+required_fields = ["symbol", "date", "reportedCurrency", "filingDate", "acceptedDate"]
+field_types = { symbol = "string", date = "date", reportedCurrency = "string", filingDate = "date", acceptedDate = "datetime" }
+est_bytes = 200000
+evidence = "probe: annual and quarter"
+
+[datasets.cash_flow_statement_in]
+path = "cash-flow-statement"
+markets = ["IN"]
+scope = ["symbol", "period"]
+params = { limit = 400 }
+row_cap = 400
+required_fields = ["symbol", "date", "reportedCurrency", "filingDate", "acceptedDate"]
+field_types = { symbol = "string", date = "date", reportedCurrency = "string", filingDate = "date", acceptedDate = "datetime" }
+est_bytes = 160000
+evidence = "probe: annual and quarter"
+
+[datasets.splits_in]
+path = "splits"
+markets = ["IN"]
+scope = ["symbol"]
+required_fields = ["symbol", "date", "numerator", "denominator"]
+field_types = { symbol = "string", date = "date", numerator = "number", denominator = "number" }
+est_bytes = 600
+evidence = "probe: matched our CA ledger 4 of 4; bonus issues appear as splits; no demergers or rights. No row cap observed (max 9 rows)"
+
+[datasets.dividends_in]
+path = "dividends"
+markets = ["IN"]
+scope = ["symbol"]
+required_fields = ["symbol", "date"]
+field_types = { symbol = "string", date = "date", dividend = "number", adjDividend = "number" }
+est_bytes = 32000
+evidence = "probe: RELIANCE from 1996, IBM 227 rows from 1970. No row cap observed"
