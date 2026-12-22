@@ -1,6 +1,6 @@
 # E11-S1 — SEC EDGAR check of FMP's US statements (originals vs restatements)
 
-**Status: [PLANNED — not yet run].** The tool is built and tested on fixtures. No request has been sent to
+**Status: **Run 2026-12-22 — verdict LOOKAHEAD_MATERIAL** (see `E11-S1-sec-restatement-results.md`).** The tool is built and tested on fixtures. No request has been sent to
 SEC and no SEC data is on disk. Operator approval to build it: 2026-12-22. The results will be written to
 `docs/fmp/evidence/E11-S1-sec-restatement-results.md` and `.json`, next to this page.
 

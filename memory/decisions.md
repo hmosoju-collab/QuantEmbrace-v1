@@ -3307,3 +3307,10 @@ MEDIUM are fixed with tests:
   option is a governance change), corporate-actions ledger v2 (NSE primary, FMP corroboration only), an SEC EDGAR
   restatement check of FMP's US statements, and restoring the 2026 SPY/TLT/GLD bars. None of these switches a
   consumer (`qe` configs, the corrected-lake build) to a new version; that stays a separate decision.
+
+- **SEC restatement check run (2026-12-22, operator-approved, 60 requests, 203 MB):** verdict
+  **LOOKAHEAD_MATERIAL** — 2.5% of 24,033 comparable FILED values are later restatements served under the original
+  filing date (rule ≤ 1% pooled, ≤ 2% per item); worst: revenue 5.8%, operating income 5.2%, gross profit 3.8%, net
+  income 3.1%; median 364 days early. US statement builds stay `backtest_eligible = false`. Ways out (each a new
+  curator/build version and a person's decision): re-date restated periods from SEC filings, serve SEC first-filed
+  values for core items, or restrict eligibility to items under the rule (balance-sheet totals ≈ 0.5%).
