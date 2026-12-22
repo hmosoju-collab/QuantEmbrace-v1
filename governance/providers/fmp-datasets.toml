@@ -36,3 +36,13 @@ provider = "fmp"
 trust_state = "QUARANTINED"
 backtest_eligible = false
 notes = "Landed 2026-12-21 (20-symbol smoke run, E09-S4). This per-symbol dataset has no curator. The instrument-master enrichment of story E12-S1 uses the separate bulk dataset, profile_bulk."
+
+[datasets.profile_bulk]
+trust_state = "PROMOTED"
+backtest_eligible = false
+eligibility_note = "Reference enrichment only: sector, industry and listing are current values, not point-in-time."
+gate_report = "quarantine/fmp/dataset=profile_bulk/ingest_date=2026-12-21/_gate_report.json"
+gate_report_sha256 = "7584dec722c8c1b1271ee08796c9b11e8a4560a13e37950c0a4d4f491c1feedc"
+approved_by = "Hari Mosoju"
+approved_on = 2026-12-22
+notes = "Written by Claude at the operator's instruction (2026-12-22); the operator reviewed the gate report and the E12-S1 enrichment preview."
