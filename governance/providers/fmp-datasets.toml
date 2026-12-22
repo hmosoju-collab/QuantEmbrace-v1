@@ -1,0 +1,38 @@
+# FMP dataset registry — the human gate in front of the lake (ADR-046, story E09-S5).
+#
+# THIS FILE IS EDITED BY A PERSON, NEVER BY CODE. `fmp_ingest.py promote` reads it and
+# refuses unless the dataset's entry approves the exact gate report of the ingest being
+# promoted. Nothing in the repository writes to this file.
+#
+# One table per FMP dataset we use. A dataset with no table here is not approved.
+#
+#   trust_state         QUARANTINED    landed, not reviewed (the default)
+#                       VALIDATED      a gate report passed; awaiting a human decision
+#                       PROMOTED       approved; `promote` may build it
+#                       RESEARCH_ONLY  approved for research; `promote` may build it, but it is
+#                                      never backtest-eligible (e.g. Indian fundamentals, which
+#                                      have no publication dates — ADR-046)
+#                       REJECTED       reviewed and refused
+#   backtest_eligible   true only with PROMOTED
+#   eligibility_note    why not, when a promotable dataset is not backtest-eligible
+#   gate_report         path of the approved report, relative to backtest-data/, e.g.
+#                       "quarantine/fmp/dataset=profile/ingest_date=2026-12-21/_gate_report.json"
+#   gate_report_sha256  SHA-256 of that file (printed by `fmp_ingest.py validate`)
+#   approved_by         the person who reviewed the report
+#   approved_on         unquoted date, e.g. 2026-12-22
+#   refresh, notes      free text
+#
+# An approval covers ONE ingest: the one its gate report describes. A later ingest of the
+# same dataset needs its own report and a new approval here. Regenerating a report after
+# an ingest changed gives it a different SHA-256, which also voids the approval.
+#
+# Endpoint, parameters, paging and row caps are in
+# services/backtesting/providers/fmp/catalog.toml and are not repeated here.
+
+schema_version = 1
+provider = "fmp"
+
+[datasets.profile]
+trust_state = "QUARANTINED"
+backtest_eligible = false
+notes = "Landed 2026-12-21 (20-symbol smoke run, E09-S4). This per-symbol dataset has no curator. The instrument-master enrichment of story E12-S1 uses the separate bulk dataset, profile_bulk."
