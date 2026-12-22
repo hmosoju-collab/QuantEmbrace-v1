@@ -3225,3 +3225,72 @@ weekdays, weekend special sessions, non-EQ-series periods).
 
 Moving the NSE factor books off the legacy lake · moving `backtest-data/` out of the iCloud-synced folder ·
 issuing a calendar v2 for the 64 uncertain dates · any change to strategy eligibility or trading behaviour.
+
+## ADR-054: Corporate-actions key gains `action_seq` (schema 2) (2026-12-22)
+
+**Status:** Taken by the orchestrator under the operator's approval of all remaining FMP stories (2026-12-22); for
+the operator's review with the E12-S2 gate reports · **Evidence:** `docs/fmp/evidence/E12-S2-corporate-actions-preview.md`
+
+**Context.** E08-S2 keyed `reference/corporate_actions` on (`instrument_id`, `action_type`, `ex_date`). Two distinct
+actions of one type on one ex-date (a regular and an extra dividend the provider does not mark special, or two
+histories merged under one ticker) would collide.
+
+**Decision.** `CORPORATE_ACTIONS` is `schema_version = 2` with a required `action_seq` (int64, ≥ 0); key =
+(`instrument_id`, `action_type`, `ex_date`, `action_seq`). Rows whose mapped fields are all equal collapse to one
+and are counted. Distinct same-type rows on one ex-date are numbered 0, 1, … ordered by `cash_amount`,
+`ratio_numerator`, `ratio_denominator`, `record_date`, `payment_date`, `announcement_date`, `raw_ref` (empty
+first). No version-1 build was ever written. A new `reference/earnings_events` table (v1, key `instrument_id`,
+`event_date`) is added beside it.
+
+**Consequences.** A price adjuster applies every row of an ex-date. A row with `action_seq > 0` is worth reading
+(none in the 2026-12-22 previews). FMP's `splitType` decides the action type (split/consolidation/bonus/demerger/
+rights); `cash_amount` is FMP's declared `dividend`, not the split-restated `adjDividend`.
+
+## ADR-055: Resolver-bound curators, one build-all order, and dress rehearsals (2026-12-22)
+
+**Status:** Taken by the orchestrator (2026-12-22); for the operator's review · **Code:**
+`services/backtesting/providers/fmp/curators.py` (`all_curators`, `LakeCurators`),
+`services/backtesting/instrument_resolver.py`, `scripts/backtest/fmp_build_all.py`
+
+**Decisions.**
+- **A curator that maps provider symbols to instrument ids is built over one instrument-master build**, and that
+  build id is part of its version (`<n>+resolver=<rules>+instruments=<build>`), so of every build id it writes; the
+  resolver's matching rules are versioned too (`RESOLVER_RULES`). A different master or rule set
+  gives a different build; nothing is silently remapped. The default adapter binds to the newest master build in
+  its data root, on first use (the provider package stays standard-library-only at import).
+- **Symbols that do not resolve are counted and reported, never stored** with a guessed id.
+- **Tables fed by several datasets are partitioned `dataset=<name>`**, so each dataset's builds, approvals and
+  snapshots stay separate (corporate actions, earnings, fundamentals, index membership).
+- **India twins.** Per-symbol datasets that serve both markets are split (`splits`/`splits_in`, …), so the
+  registry approves each market separately; `plan` refuses a symbol whose suffix does not fit the dataset's market.
+- **One promotion order** (`fmp_build_all.py run`): reference tables (membership on the base master) → US
+  instrument extension → membership again on the extension → corporate actions, earnings, fundamentals, prices.
+  Refusals are reported and skipped, never forced.
+- **Dress rehearsals** run the whole order in a scratch data root against a scratch registry whose placeholder
+  approvals are signed `DRESS REHEARSAL - not an approval`. The script refuses the real data folder with any
+  registry but the real one, refuses any registry carrying rehearsal approvals there, and never writes a
+  rehearsal registry under `governance/`. A rehearsal is evidence that the machinery works, never an approval.
+
+**Unchanged.** Only a person approves a gate report in `governance/providers/fmp-datasets.toml`; `promote` stays
+the only path into a lake root; nothing in `qe` reads these tables until a loader story says so.
+
+### ADR-055 addendum — independent review and fixes (2026-12-22)
+
+An independent read-only review of the round found 1 CRITICAL, 3 HIGH and 4 MEDIUM issues; all CRITICAL/HIGH and three
+MEDIUM are fixed with tests:
+- **CRITICAL — a rehearsal registry could promote into the real lake through `fmp_ingest.py promote`.** Fixed in the
+  shared path: `promote()` refuses `approved_by = REHEARSAL_APPROVER` (now in `providers/registry.py`) unless the
+  caller passes `allow_rehearsal`; `FmpAdapter.promote` refuses the repository's data folder with any registry but
+  `governance/providers/fmp-datasets.toml`, and refuses a rehearsal adapter there outright.
+- **HIGH — `qe` pinned reads did not recompute the snapshot id**, so a consistently edited manifest passed. Fixed in
+  `qe/data/pinned_build.py` only. The same check in the engine-wide `qe/data/snapshot.load_manifest` is
+  recommended and **left to the operator** (it touches every `qe study`/`paper` run).
+- **HIGH — price bars took a strict (dated) instrument id outside its dates**: resolved per bar; uncovered bars
+  dropped and counted (price curator v4).
+- **HIGH — tickers a company renamed INTO lost the company's earlier history**: the resolver treats such a row's
+  company as valid from its listing date (ticker-validity queries unchanged). Resolver rules are now versioned
+  (`RESOLVER_RULES = "2"`, in every resolver-bound curator version).
+- **MEDIUM — fixed:** curators' drop reports are stored as `curation` in `_build.json`; S&P 500 readers must choose
+  `include_unknown_start` explicitly; rehearsal/preview builds and instruments built from such evidence need an
+  explicit opt-in in the `qe` loaders. **Open:** FMP may serve restated values under the original filing date
+  (FILED revision 0 could be a lookahead) — US statements are proposed not backtest-eligible until checked.

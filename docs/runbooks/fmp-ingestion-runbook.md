@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-22
 
-Status: `plan`, `fetch`, `validate`, `registry` and `usage` work today. `promote` refuses every dataset today, because no dataset is approved in the registry. Only `profile_bulk` has a curator (story E12-S1); curators for the other datasets are `[PLANNED — not yet implemented]`.
+Status: `plan`, `fetch`, `validate`, `registry`, `usage` and `refresh-plan` (section 10) work today, and so does the offline backup (`fmp_backup.py`, section 11). `promote` builds only a dataset a person has approved in the registry and that has a curator; run `registry` to see which datasets are approved and which have one. A one-command build-all and preview is `[PLANNED — not yet implemented]` (section 12).
 
 ## 1. Purpose and scope
 
@@ -36,7 +36,7 @@ grep -cE '^(export )?FMP_PROVIDER_API_KEY=' .env                              # 
 
 | Commands | Interpreter | Why |
 |---|---|---|
-| `datasets`, `plan`, `fetch`, `validate`, `registry`, `usage`; instrument master `report` | `python3` | Standard library only (Python 3.11 or later) |
+| `datasets`, `plan`, `fetch`, `validate`, `registry`, `usage`, `refresh-plan`; `fmp_backup.py`; instrument master `report` | `python3` | Standard library only (Python 3.11 or later) |
 | `promote`, `snapshot`; instrument master `build`, `snapshot` | `~/.pyenv/versions/3.11.8/bin/python` | `promote` and `build` need pyarrow; `snapshot` needs `qe` |
 
 **Where things land.** Everything under `backtest-data/` is gitignored; FMP data is never committed (ADR-053).
@@ -93,6 +93,16 @@ python3 scripts/backtest/fmp_ingest.py datasets
 ```
 
 It writes nothing. It prints one row per dataset: paging style, row cap, the scope keys you must supply, markets and endpoint path. Use the `scope` column in step 2. A `-` means the dataset takes no scope.
+
+**US and Indian datasets are separate.** Statements, splits and dividends exist twice: `income_statement`, `balance_sheet_statement`, `cash_flow_statement`, `splits`, `dividends` (markets `US`) and their India twins `income_statement_in`, `balance_sheet_statement_in`, `cash_flow_statement_in`, `splits_in`, `dividends_in` (markets `IN`). They call the same FMP endpoints. They are separate datasets because the registry approves one dataset at a time (ADR-046): Indian statements are research-only (FMP has no publication dates for them), and Indian corporate actions are gated by a reconciliation against our detector ledger. `earnings`, `financial_statement_full_as_reported` and the price datasets have no India twin.
+
+**The market guard.** `plan` and `fetch` refuse a symbol whose market does not match the dataset: a dataset for `IN` takes only `.NS`/`.BO` symbols, a dataset for `US` takes none of them. GLOBAL and mixed datasets (`profile`, `eod_full`, the calendars, the bulk files) are not checked. The refusal names the dataset and up to five symbols:
+
+```
+REFUSED: dataset 'splits' is for the US (no .NS/.BO symbols); 2 symbol(s) do not fit, e.g. ['INFY.NS', 'RELIANCE.NS']. Use the dataset for their market.
+```
+
+Nothing was sent. Split the symbol list by market and use `splits_in` for the Indian ones.
 
 ### Step 2 — `plan`: see what a job would cost
 
@@ -221,7 +231,7 @@ It worked if the dataset's row shows the state, `yes` or `no` under `eligible`, 
 
 ### Step 7 — `promote`: build into the lake
 
-**Today `promote` refuses every dataset**, because no dataset is approved in the registry: the refusal is `has no registry entry`, or `is QUARANTINED in the registry` for `profile`. Only `profile_bulk` has a curator (story E12-S1; it builds `lake/reference/fmp_profiles`). Any other dataset would stop at `no curator is registered` even after approval, until its own curator story lands. The `registry` command shows `yes` in the `curator` column for a dataset that has one.
+`promote` builds a dataset only when both hold: a person has approved that ingest in the registry, and the dataset has a curator. Run `registry` first: its `trust_state` column shows the approval and its `curator` column shows `yes` for a dataset that has one. On 2026-12-22 `profile_bulk` was the only dataset approved (`PROMOTED`, its 2026-12-21 ingest) and the only one with a curator (story E12-S1; it builds `lake/reference/fmp_profiles`). Any other dataset stops at `has no registry entry`, `is QUARANTINED in the registry` or `no curator is registered` until its approval and its curator exist.
 
 ```bash
 ~/.pyenv/versions/3.11.8/bin/python scripts/backtest/fmp_ingest.py promote --dataset profile_bulk --ingest-date 2026-12-21
@@ -328,6 +338,7 @@ A line starting with `REFUSED` means nothing was sent or written. A Python trace
 | `REFUSED: usage ledger … line N is malformed` | The ledger cannot be read in full, so usage is unknown. Usually a bad merge or a hand edit | Restore that line from git history. Never delete lines to get past it: that undercounts usage |
 | `Not started: add --yes to run this plan` | `fetch` was run without `--yes` | Read the plan, then add `--yes` |
 | `REFUSED: … scope values are required for […]`, `unknown scope keys`, `unknown FMP dataset` | The flags do not match the catalog | Run `datasets` and use the `scope` column |
+| `REFUSED: dataset '…' is for India (.NS/.BO symbols)…` or `… is for the US (no .NS/.BO symbols)…` | The market guard: a symbol does not belong to the dataset's market | Split the list by market; use the `_in` twin for `.NS`/`.BO` symbols (step 1) |
 | `STOPPED        HTTP 429 received — job stopped; do not auto-resume` (exit 2) | FMP throttled the key. The response is recorded in the manifest and the ledger | Do not rerun now, and never from a loop. Check that nothing else is using the key, run `usage`, and compare with FMP's dashboard. Resume once, by hand, later. The real rate limit is unverified, so there is no known safe waiting time |
 | `STOPPED        job call budget reached (N calls)` or `job byte budget reached (…)` (exit 2) | The per-job cap was hit. Common on paged datasets when the estimate was low | Rerun the same command (add `--ingest-date` if the UTC date changed). If a run makes no progress, raise `--max-calls` or `--max-mb` on purpose |
 | `STOPPED        interrupted by operator` | Ctrl-C. The lock was released | Rerun to resume |
@@ -370,7 +381,7 @@ A line starting with `REFUSED` means nothing was sent or written. A Python trace
 | `the gate report's verdict is FAIL; only a PASS can be promoted` | A FAIL was approved | Fix the cause, validate to a PASS, approve the new report |
 | `the ingest is damaged since validation: …` or `the ingest is damaged: …` | A response file is missing, stray or no longer matches its hash | Treat as the `integrity` row above. Do not promote |
 | `the ingest changed after it was validated (responses were added or replaced)` | A fetch added responses after the report was written | Validate again and have the new report approved |
-| `no curator is registered for dataset '…'` | The mapping to the lake table is not built yet. Today only `profile_bulk` has one | Wait for the dataset's curator story. `registry` shows which datasets have a curator |
+| `no curator is registered for dataset '…'` | The mapping to the lake table is not built yet | Wait for the dataset's curator story. `registry` shows which datasets have a curator |
 | `… row N: …` (`not in the declared schema`, `is required and is empty`, `is not a <type>`, `raw_ref … is not a response in this ingest`), `returned an unusable file path`, `produced no rows` | The curator's output does not fit its declared schema | A defect in the curator or data it does not handle. Record the message; it needs a code fix |
 | `FMP symbol '…' appears twice (…)` or `a profile has no symbol` (`profile_bulk`) | The landed profiles hold two rows for one symbol, or a row with none. The curator refuses the whole build by design | Do not edit the raw files. Record the message; a fresh ingest or a curator change is decided in review |
 | `… exists but does not match its own record (…). It was left untouched` | A build directory with this id is on disk and its files differ from its `_build.json` | Investigate before anything else. Do not delete or repair it by hand |
@@ -424,7 +435,121 @@ Exit code 0 means done; 1 means refused (`REFUSED: …`: inconsistent inputs, a 
 
 Enrichment of the instrument master with FMP profiles is being added under story E12-S1 and is not covered here yet. Its flags (`--enrich-with-fmp-profiles`, `--preview-fmp-ingest`) already appear in `--help`; they are the only way these commands read provider data.
 
-## 10. Where to look
+## 10. Refreshing datasets: `refresh-plan` (story E14-S1)
+
+After a dataset's first ingest (its wave), later pulls follow a fixed refresh policy. `refresh-plan` tells you what is due and prints the exact `fetch` commands. It never fetches.
+
+```bash
+python3 scripts/backtest/fmp_ingest.py refresh-plan                                  # today (UTC), every dataset
+python3 scripts/backtest/fmp_ingest.py refresh-plan --as-of 2027-01-04 --dataset splits_calendar
+python3 scripts/backtest/fmp_ingest.py refresh-plan --symbols-out ~/fmp-refresh       # long symbol lists to files
+python3 scripts/backtest/fmp_ingest.py refresh-plan --json                            # the same plan as JSON
+```
+
+No network, no key. It reads the landing area only: ingest directory names, each latest ingest's `_summary.json`, the `_manifest.jsonl` files of `eod_bulk` and the two calendars, and the landed calendar responses that choose symbols. It writes nothing, except one symbol file per long list in the directory given with `--symbols-out`, which must exist and lie outside `backtest-data/`. If a file it needs is iCloud-evicted it stops with the list (`REFUSED: N of M file(s) are iCloud-evicted …`); `--hydrate` downloads exactly those files.
+
+**The policy** (from `docs/fmp/10-fmp-ingestion-strategy.md` section 3; code: `FMP_RULES` in `services/backtesting/providers/refresh.py`):
+
+| Datasets | Cadence | How the refresh is scoped |
+|---|---|---|
+| `stock_list`, `statement_symbol_list`, `profile_bulk`, `available_exchanges`, `index_list`, `delisted_companies`, `symbol_changes`, `sp500_constituent`, `sp500_constituent_history` | Monthly (once per calendar month) | The whole list again |
+| `exchange_market_hours`, `holidays_by_exchange` | Monthly | The same five exchanges: NSE, BSE, NYSE, NASDAQ, AMEX |
+| `splits_calendar`, `earnings_calendar` | Weekly (7 days after the last ingest) | Dates from the day after the last covered day (at least the last 7 days) to today, in windows of at most 14 days, one command per window. A calendar has no backfill, so with no ingest yet its first week is proposed |
+| `splits` (US), `splits_in` (India), `earnings` (US) | Weekly | Per symbol: universe symbols that appear in the splits or earnings calendar between the dataset's last ingest (at least 7 days back) and yesterday |
+| `income_statement`, `balance_sheet_statement`, `cash_flow_statement` | Weekly | Per symbol, `period=annual,quarter`: US universe symbols with an earnings date in that span |
+| `financial_statement_full_as_reported` | Weekly | Same, `period=annual` only (quarterly was not probed) |
+| `income_statement_in`, `balance_sheet_statement_in`, `cash_flow_statement_in` | Weekly | Same rule over the Indian statements universe (research-only data) |
+| `dividends` (US), `dividends_in` (India) | Monthly | Per symbol over the whole universe file. The dividends calendar caps at 4,000 rows per 30 days, so it is not used |
+| `eod_bulk` | Daily | One date per weekday session after the newest date already landed, up to yesterday. Exchange holidays are not known offline: such a date comes back with few or no rows |
+| `income_statement_bulk` | Quarterly (once per calendar quarter) | Whole-market capture of the two most recently ended calendar quarters (`--set year=… --set period=Q…`); gives new periods a `first_seen_at`. FMP's year and period labels for April–March fiscal years are unverified: run the first capture as a `--trial` |
+| `profile`, `search_isin`, `eod_full`, `eod_non_split_adjusted`, `eod_dividend_adjusted`, `dividends_calendar` | On demand | No cadence |
+
+Universe files (one symbol per line, `#` comments allowed): `docs/fmp/evidence/universes/us_universe.txt` (US), `in_universe.txt` (India), `in_top500.txt` (Indian statements). `--us-universe`, `--in-universe` and `--in-statements-universe` name other files.
+
+**Statuses** in the table it prints:
+
+| Status | Meaning | What to do |
+|---|---|---|
+| `DUE` | A refresh is due; its commands are listed below the table | Run each command as shown, read the plan, then add `--yes` |
+| `NOT_DUE` | Not yet; the detail says when | Nothing |
+| `NO_BASELINE` | Nothing has landed for this dataset. The first fetch is a doc 10 wave with its own approved plan; `refresh-plan` never proposes a backfill | Follow the wave's plan |
+| `INCOMPLETE` | The latest ingest did not finish (from its `_summary.json`) | Resume it first, with its original command and `--ingest-date` (printed for datasets without a scope) |
+| `RUNNING` | A fetch of this dataset's latest ingest holds the lock now | Wait for it |
+| `WAITING` | A per-symbol refresh needs calendar days that have not landed | Fetch the calendar's refresh (listed when due), then run `refresh-plan` again |
+| `NEEDS_UNIVERSE` | The universe file is missing | Create it or pass the flag |
+| `ON_DEMAND` | No cadence | Nothing |
+| `ERROR` | The plan for this dataset cannot be built, for example a universe file with symbols of the wrong market (the market guard) | Fix what the detail names |
+
+The commands are printed **without `--yes`**: each one prints its plan and stops (`Not started`). The output ends with the estimated total and where trailing usage would stand against the ceiling. When a symbol list is longer than 25, the detail says so and the command needs `--symbols-out DIR`; the file is then `DIR/<dataset>-<date>.txt` and the command uses `--symbols-file`.
+
+A refresh lands in a new ingest directory (the fetch date). That ingest is not covered by any earlier approval: validate it and have its gate report approved before `promote`, as in steps 4 to 6.
+
+## 11. Offline backup of raw data (story E17-S4)
+
+Raw FMP responses cannot be rebuilt: a re-pull returns today's view, not the view of the day it was taken (`docs/fmp/12-cost-and-capacity-assessment.md` section 7). iCloud sync is not a backup. Keep one offline copy and refresh it monthly, after the month's refreshes. The destination is your choice: an external disk, or another folder that iCloud does not sync.
+
+```bash
+python3 scripts/backtest/fmp_backup.py backup --dest /Volumes/<disk>/QuantEmbrace          # copy (write-once)
+python3 scripts/backtest/fmp_backup.py backup --dest /Volumes/<disk>/QuantEmbrace --include-trials
+python3 scripts/backtest/fmp_backup.py verify --dest /Volumes/<disk>/QuantEmbrace          # re-hash everything
+python3 scripts/backtest/fmp_backup.py verify --dest /Volumes/<disk>/QuantEmbrace --backup 20270104T101500Z
+```
+
+No network, no key. It reads `backtest-data/quarantine/fmp/` (and `quarantine/fmp-trials/` with `--include-trials`), `governance/providers/fmp-usage.jsonl` and `governance/providers/fmp-datasets.toml`, and writes only under `<DIR>/quantembrace-fmp-backup/`, with the same relative paths.
+
+| Rule | Behaviour |
+|---|---|
+| Write-once | A file already in the backup with the same SHA-256 is skipped. A new file is copied under a temporary name, synced to disk, renamed, read back and hashed, then made read-only. Nothing in the backup is ever overwritten |
+| Files that grow | `_manifest.jsonl`, `_runs.jsonl`, `_summary.json`, gate reports, the ledger and the registry change legitimately. When one differs from every copy already in the backup, the new version is stored beside it as `<name>.backup-<ID>`; all versions are kept |
+| Conflicts | Any other differing file (a stored response) is not copied. It is listed as `CONFLICT` and the command exits 2. A response never changes, so one side is damaged: compare the two copies and the ingest's `_manifest.jsonl` before anything else |
+| Manifest | Each run writes `_backups/backup=<ID>.json` (every file: source path, path in the backup, SHA-256, size, `copied`, `identical` or `versioned`) and `backup=<ID>.json.sha256`. `<ID>` is the UTC time, `YYYYMMDDTHHMMSSZ` |
+| Refusals (exit 1, nothing copied) | The destination does not exist (nothing is created, so a typo cannot fill the internal disk); it is inside the repository, inside `backtest-data/`, or inside `~/Documents`, `~/Desktop`, `~/Library/Mobile Documents` or `~/Library/CloudStorage` (iCloud-synced); a fetch holds `.ingest.lock`; the destination has less free space than the bytes to copy plus 10%; a source file is iCloud-evicted (the list is printed; `--hydrate` downloads exactly those files) |
+
+It worked if `backup` exits 0 and prints `Files … copied, … stored as a new version, … already there (identical), 0 conflict(s)`, and `verify` then prints `Verdict        OK`. `verify` exits 2 and prints `PROBLEM      missing: …` or `PROBLEM      changed: …` for a file that is gone or no longer matches its manifest, and lists files no manifest names as `unlisted`.
+
+A destination on the same physical disk as the repository protects against deletion and sync mistakes, not against losing the disk. Restoring is a manual copy back using the latest manifest; a restore command is `[PLANNED — not yet implemented]`.
+
+## 12. Promote everything approved: `fmp_build_all.py` (ADR-055)
+
+`scripts/backtest/fmp_build_all.py` promotes every dataset the registry approves, in dependency order, as one
+step. It never approves anything. Use the research interpreter (`~/.pyenv/versions/3.11.8/bin/python`).
+
+```bash
+PY=~/.pyenv/versions/3.11.8/bin/python
+$PY scripts/backtest/fmp_build_all.py plan                 # latest ingest, verdict, approved? — writes nothing
+$PY scripts/backtest/fmp_build_all.py run --snapshot --out /tmp/fmp_build_all.md
+```
+
+Order of `run`:
+
+1. reference: `delisted_companies`, `symbol_changes`, `sp500_constituent`, `sp500_constituent_history`
+   (membership mapped with the newest schema-1 instrument master)
+2. the US instrument extension (`instrument_us.build`) from that master and the step-1 builds
+3. `sp500_constituent_history` again, mapped with the extension (a second build; it is the one snapshotted)
+4. corporate actions, earnings, fundamentals and prices, mapped with the extension
+
+A dataset the registry does not approve is reported as `refused` and skipped. A defect while curating (a curator or schema-rule error) is reported as `error`, never as a refusal. Exit code: 3 if anything errored, 2 if anything was refused, else 0. Re-running is safe: an existing build is reported as `already existed`.
+
+`promote` itself (also through `fmp_ingest.py promote`) refuses a placeholder `DRESS REHEARSAL` approval unless the caller is a rehearsal, and the FMP adapter refuses the repository's data folder with any registry but `governance/providers/fmp-datasets.toml`.
+
+**Dress rehearsal** (a scratch copy; nothing touches the real lake or registry):
+
+```bash
+R=/path/to/scratch
+$PY scripts/backtest/fmp_build_all.py stage-rehearsal-root $R/root            # copies instruments + fmp_profiles
+$PY scripts/backtest/fmp_build_all.py rehearsal-registry --data-root $R/root --out $R/registry.toml
+$PY scripts/backtest/fmp_build_all.py run --data-root $R/root --registry $R/registry.toml --snapshot --out $R/report.md
+```
+
+The rehearsal registry approves every latest PASS report with `approved_by = "DRESS REHEARSAL - not an
+approval"`. Refusals that protect the real lake: `run` against the real data folder with any registry but
+`governance/providers/fmp-datasets.toml`; any registry carrying rehearsal approvals against the real data
+folder; a rehearsal registry written under `governance/`. Never copy an entry from a rehearsal registry.
+
+Large datasets: the price curator (`eod_full`) is written one file at a time (`Curator.streaming`), so
+`promote` does not hold the whole table in memory.
+
+## 13. Where to look
 
 | Stage | Code | Design and evidence |
 |---|---|---|
@@ -437,4 +562,6 @@ Enrichment of the instrument master with FMP profiles is being added under story
 | Promote, builds, snapshot | `services/backtesting/providers/promote.py`, `providers/fmp/curators.py`, `qe/data/snapshot.py` | `docs/fmp/08-canonical-data-model.md` |
 | Key handling | `services/backtesting/providers/credentials.py` | `CLAUDE.md`, "FMP data provider" |
 | Instrument master | `scripts/backtest/build_instrument_master.py`, `services/backtesting/instrument_master.py` | `docs/fmp/evidence/E08-S1-instrument-master-coverage.md` |
+| Refresh policy, `refresh-plan` | `services/backtesting/providers/refresh.py` (`FMP_RULES`), `scripts/backtest/fmp_ingest.py` | `docs/fmp/10-fmp-ingestion-strategy.md` section 3 |
+| Offline backup | `scripts/backtest/fmp_backup.py` | `docs/fmp/12-cost-and-capacity-assessment.md` section 7 |
 | Waves, order of work, stories | — | `docs/fmp/10-fmp-ingestion-strategy.md`, `docs/fmp/14-implementation-roadmap.md` |

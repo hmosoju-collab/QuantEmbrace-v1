@@ -57,18 +57,23 @@ P6: `python -m qe lifecycle` (human-approved strategy states; AI cannot promote)
 only) · `qe.ai shadow` (forward AI gate — DRAFT until a human signs off; never sign off on the fake backend).
 Docs: `docs/architecture/hybrid-ai-system.md` · `docs/operations/ai-configuration.md`.
 
-**FMP data provider (ADR-044…053, approved 2026-12-21):** ingestion pipeline built (E09-S1…S5), **no FMP data in
-the lake**. `scripts/backtest/fmp_ingest.py datasets|plan|fetch|validate|registry|promote|snapshot|usage` over
-`services/backtesting/providers/`. FMP is an *additional* provider for the existing lake: raw lands in
-`backtest-data/quarantine/fmp/` (LOW trust); `promote` is the only path into a lake root and refuses unless a
-**person** has approved that ingest's gate report in `governance/providers/fmp-datasets.toml` — never edit that
-file to approve a dataset yourself. Only `profile_bulk` has a curator, and nothing is approved, so `promote` refuses
-everything today; other curators and the loaders are `[PLANNED — not yet implemented]`. Operator runbook:
-`docs/runbooks/fmp-ingestion-runbook.md`. iCloud-evicted files make commands stop with a list; `--hydrate` downloads them. NSE Bhavcopy/Zerodha stay primary for India; Indian FMP fundamentals
-are research-only (no publication dates). Key is `FMP_PROVIDER_API_KEY` in `.env` — never print or commit it.
-No ingestion without an approved plan. Docs: `docs/fmp/` (start at `07` and `14`). The instrument master
-`lake/reference/instruments/` (E08-S1) is built from our own files only (`scripts/backtest/build_instrument_master.py
-report|build|snapshot`); nothing in `qe` reads it yet.
+**FMP data provider (ADR-044…055, approved 2026-12-21):** pipeline + curators built. **In the lake (operator-approved
+2026-12-22, all `backtest_eligible = false`):** `profile_bulk` and 15 datasets from waves 2–6 — reference tables,
+S&P 500 membership, US/Indian corporate actions, US earnings, US/Indian statements (Indian = RESEARCH_ONLY) — plus
+the US instrument extension `eb4f63ce5c8022df`; snapshots in `docs/fmp/evidence/E-promotion-2026-12-22.md`.
+`eod_full` (US prices) FAILED its gates — do not approve it. `scripts/backtest/fmp_ingest.py
+datasets|plan|fetch|validate|registry|promote|snapshot|usage|refresh-plan` over `services/backtesting/providers/`;
+`scripts/backtest/fmp_build_all.py plan|run` promotes every approved dataset in dependency order (ADR-055; dress
+rehearsals in a scratch root only). `promote` is the only path into a lake root and refuses unless a **person** has
+approved that ingest's gate report in `governance/providers/fmp-datasets.toml` — never edit that file to approve a
+dataset yourself, and never copy an entry from a rehearsal registry. FMP bulk endpoints are rate-limited separately
+(HTTP 429 after one call) — do not retry them without the operator's pacing decision. Operator runbook:
+`docs/runbooks/fmp-ingestion-runbook.md`. iCloud-evicted files make commands stop with a list; `--hydrate` downloads
+them. NSE Bhavcopy/Zerodha stay primary for India; Indian FMP fundamentals are RESEARCH_ONLY (no publication dates).
+Key is `FMP_PROVIDER_API_KEY` in `.env` — never print or commit it. No ingestion without an approved plan. Docs:
+`docs/fmp/` (start at `07` and `14`; evidence in `docs/fmp/evidence/`). Research loaders
+(`services/backtesting/fundamentals_loader.py`, `us_universe.py`) and `qe` loaders (`qe/data/fundamentals.py`,
+`qe/data/universe.py`, snapshot-pinned) fail closed; no strategy, book or `qe.ai` path uses them yet.
 
 ---
 

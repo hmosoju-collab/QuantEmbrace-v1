@@ -96,7 +96,7 @@ Layout: `market=<M>/statement=<income|balance|cashflow>/freq=<annual|quarter>/sy
 | `available_at` | When the row may be used; derived by rule (doc 11) |
 | `available_at_quality` | `FILED`, `ANNOUNCED`, `FIRST_SEEN`, `ESTIMATED`, `NONE` |
 | `first_seen_at` | The first time our own ingestion saw this period |
-| `revision` | 0 for the first version we saw; increments when a later pull differs |
+| `revision` | 0 in a curated build; the loader numbers versions 0, 1, … across pinned builds (E15-S2) |
 | `values_hash` | Hash of the numeric fields, used to detect revisions |
 | line items | A fixed core set with our names (`revenue`, `gross_profit`, `operating_income`, `net_income`, `eps_diluted`, `total_assets`, `total_debt`, `shareholders_equity`, `operating_cash_flow`, `capex`, …) |
 | `extra` | The remaining provider fields as a JSON string, so nothing is dropped |
@@ -112,12 +112,27 @@ Schemas, row validation and a loader that fails on an unknown or missing column,
 
 | Table | Decision |
 |---|---|
-| Corporate actions | `instrument_id` required (an unmappable action is not stored here). Ratio terms float64, given together or not at all, both > 0; direction documented as shares after : shares before (2-for-1 split and 1:1 bonus are both 2:1) but not enforced. `cash_amount` float64 per share, >= 0, needs `currency`. `price_factor` > 0 when set. `corroboration` required. Key: (`instrument_id`, `action_type`, `ex_date`) — **open: two same-type dividends on one ex-date would collide; decide in E12-S2** |
+| Corporate actions | `instrument_id` required (an unmappable action is not stored here). Ratio terms float64, given together or not at all, both > 0; direction documented as shares after : shares before (2-for-1 split and 1:1 bonus are both 2:1) but not enforced. `cash_amount` float64 per share, >= 0, needs `currency`. `price_factor` > 0 when set. `corroboration` required. Key: (`instrument_id`, `action_type`, `ex_date`) — superseded by schema 2 (below) |
 | Index membership | Key: (`index_id`, `member_symbol_raw`, `effective_from`), on the raw symbol because `instrument_id` may be null. `effective_to` inclusive, >= `effective_from`. `index_id` and `change_reason` free text |
 | Fundamentals | `fiscal_year` int64; `fiscal_period` free text; `period_end`, `reported_currency`, `first_seen_at`, `revision` (>= 0), `values_hash`, `extra` (a JSON object) required. `available_at` null if and only if `available_at_quality` is NONE. One fixed set of ten line items for all statements. Statement and frequency live in the path only, so the key is unique per file |
 | All | Missing means null: NaN, infinity and blank required strings are refused. The row's `schema_version` must equal the table's |
 
 Not enforced yet: "`available_at` after `period_end`" (needs the E15-S1 time-of-day rule). `promote` applies only the column checks today; a curator for these tables must call `validate_rows` (decide in E12-S2). The loader re-verifies the whole build per file, which E11-S2 will need to avoid for thousands of fundamentals files.
+
+### Changes in E12-S2, E15-S1/S2 and E11-S2 (2026-12-22)
+
+- **Corporate actions → schema version 2 (ADR-054).** New required `action_seq` (int64, ≥ 0); key
+  (`instrument_id`, `action_type`, `ex_date`, `action_seq`). Identical provider rows collapse; distinct same-type
+  rows on one ex-date are numbered in a fixed order (cash amount, ratio, record, payment and announcement dates,
+  `raw_ref`). No version-1 build was ever written.
+- **New table `reference/earnings_events`** (schema 1): `instrument_id`, `symbol`, `event_date`, `eps_actual`,
+  `eps_estimated`, `revenue_actual`, `revenue_estimated`, `currency` (required when any value is set),
+  `provider_last_updated`; key (`instrument_id`, `event_date`). FMP's EPS is split-adjusted as served.
+- **Fundamentals:** "`available_at` after `period_end`" is now enforced (`pit.available_after_period_end_problem`).
+  `revision` is 0 in a curated build; the point-in-time loader assigns 0, 1, … across the builds it is pinned to,
+  ordered by `first_seen_at` (a build is one observation). `values_hash` is `pit.values_hash` ("vh1:" + SHA-256).
+- **Every curator calls `validate_rows`**, so the table rules run at promotion, not only the column checks.
+- **Tables fed by several datasets are partitioned `dataset=<name>`** (ADR-055).
 
 ## 6. Prices — unchanged, plus one new root
 

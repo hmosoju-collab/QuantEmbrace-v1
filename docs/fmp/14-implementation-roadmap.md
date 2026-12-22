@@ -57,7 +57,7 @@ flowchart LR
 | ID | Story | Milestone | Depends on |
 |---|---|---|---|
 | E07-S1 | **Done 2026-12-21.** Approve the architecture; record ADRs; update `architecture/system_design.md` and `CLAUDE.md` pointers | M1 | — |
-| E04-S1 | Operator reads FMP's licence terms and records the outcome in ADR-053 | M1 | — |
+| E04-S1 | **Open — operator action.** Operator reads FMP's licence terms and records the outcome in ADR-053 | M1 | — |
 | E09-S1 | **Done 2026-12-21 (approved).** Provider package skeleton and transport, lifted from the probe | M2 | E07-S1 |
 | E09-S2 | **Done 2026-12-21 (approved).** Endpoint catalog, paging and row-cap handling | M2 | E09-S1 |
 | E09-S3 | **Done 2026-12-21 (approved).** Budget caps, usage ledger, pre-flight ceiling check | M2 | E09-S1 |
@@ -65,31 +65,31 @@ flowchart LR
 | E09-S5 | **Done — approved by the operator 2026-12-21.** `validate`, `promote`, dataset registry gate, `snapshot`. No curator is registered yet, so `promote` refuses every dataset today | M2 | E09-S4 |
 | E05-S1 | **Done — approved by the operator 2026-12-21** (294 calls, 12.0 MB; results in doc 05 section 10). Probe follow-ups: Indian delisted and symbol-change depth, price depth before 2006, a true BSE-only name, India VIX, economic indicators | M2 | E09-S4 |
 | E08-S1 | **Done — approved by the operator 2026-12-21.** Instrument master schema and builder from the NSE master and lake symbol names (no FMP yet). Built: 3,809 rows covering all 7,246 `symbol=` directories, 2,384 with an ISIN; build `4c8ded2a2ffbda52`, snapshot `ds-3e790d7f29ee01ea`; report `docs/fmp/evidence/E08-S1-instrument-master-coverage.md` | M3 | E07-S1 |
-| E12-S1 | **Built 2026-12-22; awaiting operator review.** Wave 1 fetched (192 calls, 142 MB, nine datasets PASS, quarantine); curator `profile_bulk` and the enrichment built; real preview: NSE ISIN coverage 64.3% → 66.4%, US 0 → 100%, 0 master values replaced, 18 conflicts kept as ours (`evidence/E12-S1-enrichment-preview.md`). **Promoted 2026-12-22** (approved by Hari Mosoju; registry entry written by Claude at the operator's instruction): `lake/reference/fmp_profiles` build `9890871900372f68` (96,779 profiles, snapshot `ds-26849f010ebb2d5f`); enriched instrument master build `b282c18839900634` (snapshot `ds-62e9c6a1dc9a2677`, `evidence/E12-S1-enriched-build.md`), identical to the preview. Both not backtest-eligible. No `qe` consumer reads them yet. Global reference ingest (Wave 1) and FMP enrichment of the instrument master | M3 | E09-S5, E08-S1 |
-| E08-S2 | **Built 2026-12-22; awaiting operator review** (`services/backtesting/reference_tables.py`; decisions in doc 08). Schemas and schema tests for corporate actions, index membership, fundamentals | M4 | E08-S1 |
-| E12-S2 | US corporate actions, earnings dates, S&P 500 membership | M4 | E12-S1, E08-S2 |
-| E15-S1 | `available_at` rules and tests | M4 | E08-S2 |
-| E11-S1 | US statements ingest and curation, with as-reported | M4 | E12-S1, E15-S1 |
-| E15-S2 | Revision capture: `values_hash`, `revision`, re-pull comparison | M4 | E11-S1 |
-| E11-S2 | Point-in-time fundamentals loader | M4 | E15-S1, E11-S1 |
-| E15-S3 | Survivorship-free US universe loader from membership and delisted data | M4 | E12-S2 |
-| E05-S2 | 30-day re-pull of the probe's RELIANCE and AAPL statements (due about 2027-01-20) | M4 | E09-S4 |
-| E10-S1 | US price backfill into `lake_v2/us-fmp-v1` and its gate report | M5 | E12-S2 |
-| E12-S3 | Indian splits and dividends; reconciliation report against ledger v1 | M6 | E12-S1, E08-S2 |
-| E10-S2 | Daily `eod-bulk` cross-check for NSE with a disagreement report | M6 | E09-S5 |
-| E03-S1 | Full local quality scan of both NSE roots and the US lake | M6 | operator decision on iCloud download |
-| E03-S2 | Investigate the 2019 missing weekdays and the shared mismatch dates; propose a calendar v2 if warranted | M6 | E03-S1, E10-S2 |
-| E11-S3 | Indian statements as research-only; quarterly forward bulk capture | M7 | E11-S1 |
-| E11-S4 | Indian results announcement dates from NSE (existing script) and the join that upgrades rows to `ANNOUNCED` | M7 | E11-S3 |
-| E16-S1 | `qe` loaders: fundamentals panel and universe, snapshot-pinned | M8 | E11-S2, E15-S3 |
-| E16-S2 | Decision and, if approved, implementation of a `qe.ai` fundamentals tool in place of UNAVAILABLE | M8 | E16-S1 |
-| E16-S3 | Pre-registered rerun of the US cross-sectional momentum survivorship test on the delisted-inclusive universe | M8 | E10-S1, E15-S3 |
-| E14-S1 | Refresh cadence and commands per dataset | M8 | E09-S5 |
-| E14-S2 | Standing provider-disagreement report | M8 | E10-S2, E12-S3 |
+| E12-S1 | **Done — approved by the operator 2026-12-22** (`profile_bulk` promoted, enriched instrument master `b282c18839900634`, commit 4bbfb82). **Built 2026-12-22; awaiting operator review.** Wave 1 fetched (192 calls, 142 MB, nine datasets PASS, quarantine); curator `profile_bulk` and the enrichment built; real preview: NSE ISIN coverage 64.3% → 66.4%, US 0 → 100%, 0 master values replaced, 18 conflicts kept as ours (`evidence/E12-S1-enrichment-preview.md`). **Promoted 2026-12-22** (approved by Hari Mosoju; registry entry written by Claude at the operator's instruction): `lake/reference/fmp_profiles` build `9890871900372f68` (96,779 profiles, snapshot `ds-26849f010ebb2d5f`); enriched instrument master build `b282c18839900634` (snapshot `ds-62e9c6a1dc9a2677`, `evidence/E12-S1-enriched-build.md`), identical to the preview. Both not backtest-eligible. No `qe` consumer reads them yet. Global reference ingest (Wave 1) and FMP enrichment of the instrument master | M3 | E09-S5, E08-S1 |
+| E08-S2 | **Built 2026-12-22; awaiting operator review.** Corporate actions now schema 2 with `action_seq` (ADR-054); `earnings_events` added; FUNDAMENTALS enforces `available_at` after `period_end`. **Built 2026-12-22; awaiting operator review** (`services/backtesting/reference_tables.py`; decisions in doc 08). Schemas and schema tests for corporate actions, index membership, fundamentals | M4 | E08-S1 |
+| E12-S2 | **Built 2026-12-22; approved and promoted 2026-12-22 (see `evidence/E-promotion-2026-12-22.md`)** (curators `curators_reference.py`, `curators_actions.py`; evidence `docs/fmp/evidence/E12-S2-*`). US corporate actions, earnings dates, S&P 500 membership | M4 | E12-S1, E08-S2 |
+| E15-S1 | **Built 2026-12-22; awaiting operator review** (`services/backtesting/pit.py`; evidence `E15-S1-available-at-rules.md`). `available_at` rules and tests | M4 | E08-S2 |
+| E11-S1 | **Built 2026-12-22; approved and promoted 2026-12-22 (see `evidence/E-promotion-2026-12-22.md`)** (`curators_fundamentals.py`; as-reported check, no curator by design). US statements ingest and curation, with as-reported | M4 | E12-S1, E15-S1 |
+| E15-S2 | **Built 2026-12-22; awaiting operator review** (one build = one observation; revisions numbered at load; `compare_fundamentals_pulls.py`). Revision capture: `values_hash`, `revision`, re-pull comparison | M4 | E11-S1 |
+| E11-S2 | **Built 2026-12-22; awaiting operator review** (`services/backtesting/fundamentals_loader.py`, fails closed). Point-in-time fundamentals loader | M4 | E15-S1, E11-S1 |
+| E15-S3 | **Built 2026-12-22; awaiting operator review** (`services/backtesting/us_universe.py`, US instrument extension `instrument_us.py`; evidence `E15-S3-us-universe-coverage.md`). Survivorship-free US universe loader from membership and delisted data | M4 | E12-S2 |
+| E05-S2 | **Not yet due.** 30-day re-pull of the probe's RELIANCE and AAPL statements (due about 2027-01-20) | M4 | E09-S4 |
+| E10-S1 | **Built 2026-12-22; gate FAIL (all five gates) — recommendation: do not approve** (`fmp_price_gate.py`, `curators_prices.py`; evidence `E10-S1-us-price-gate.md`). US price backfill into `lake_v2/us-fmp-v1` and its gate report | M5 | E12-S2 |
+| E12-S3 | **Built; promoted 2026-12-22 as RESEARCH_ONLY; reconciliation FAIL** (87.8% of HIGH events vs 90%; ledger v1 found incomplete; evidence `E12-S3-reconciliation.md`). Indian splits and dividends; reconciliation report against ledger v1 | M6 | E12-S1, E08-S2 |
+| E10-S2 | **Built 2026-12-22; one date only** (`eod-bulk` HTTP 429 after the first call); DISAGREES 98.04% (`fmp_nse_crosscheck.py`). Daily `eod-bulk` cross-check for NSE with a disagreement report | M6 | E09-S5 |
+| E03-S1 | **Done 2026-12-22; awaiting operator review** (`lake_quality_scan.py`; findings F1–F12). Full local quality scan of both NSE roots and the US lake | M6 | operator decision on iCloud download |
+| E03-S2 | **Done 2026-12-22; calendar v2 proposed, not issued** (`nse_calendar_investigation.py`). Investigate the 2019 missing weekdays and the shared mismatch dates; propose a calendar v2 if warranted | M6 | E03-S1, E10-S2 |
+| E11-S3 | **Built; promoted 2026-12-22 as RESEARCH_ONLY; bulk capture not fetched** (HTTP 429). Indian statements as research-only; quarterly forward bulk capture | M7 | E11-S1 |
+| E11-S4 | **Built 2026-12-22; awaiting operator review** (`announcement_dates.py`; join applied at load time; history partial). Indian results announcement dates from NSE (existing script) and the join that upgrades rows to `ANNOUNCED` | M7 | E11-S3 |
+| E16-S1 | **Built 2026-12-22; awaiting operator review** (`qe/data/fundamentals.py`, `qe/data/universe.py`, `qe/data/pinned_build.py`; snapshot-pinned, fail closed, parity with the research loaders; wired into nothing). `qe` loaders: fundamentals panel and universe, snapshot-pinned | M8 | E11-S2, E15-S3 |
+| E16-S2 | **Decided 2026-12-22 (operator approval of the memo's recommendation):** O4 is the design; O1 (UNAVAILABLE) stays in force until the memo's three triggers hold. Implementation `[PLANNED — not yet implemented]`. Decision and, if approved, implementation of a `qe.ai` fundamentals tool in place of UNAVAILABLE | M8 | E16-S1 |
+| E16-S3 | **BLOCKED by its own pre-registration** (E10-S1 gate FAIL; not run on other data). Pre-registered rerun of the US cross-sectional momentum survivorship test on the delisted-inclusive universe | M8 | E10-S1, E15-S3 |
+| E14-S1 | **Built 2026-12-22; awaiting operator review** (`fmp_ingest.py refresh-plan`, `providers/refresh.py`). Refresh cadence and commands per dataset | M8 | E09-S5 |
+| E14-S2 | **Built 2026-12-22; awaiting operator review** (`fmp_disagreement_report.py`). Standing provider-disagreement report | M8 | E10-S2, E12-S3 |
 | E17-S1 | **Built 2026-12-22; awaiting operator review** (`fmp_ingest.py usage [--days N] [--json]`). Usage report command over the ledger | M2 | E09-S3 |
 | E17-S2 | **Written 2026-12-22; awaiting operator review** (`docs/runbooks/fmp-ingestion-runbook.md`). Operator runbook `docs/runbooks/fmp-ingestion-runbook.md` | M3 | E09-S5 |
 | E17-S3 | **Built 2026-12-22; awaiting operator review** (`services/backtesting/eviction.py`, wired into validate, promote, snapshot and the instrument master; `--hydrate`). The decision on moving `backtest-data/` is still the operator's. iCloud eviction pre-flight in every lake-reading job; decision on moving `backtest-data/` | M3 | — |
-| E17-S4 | Offline backup of raw data | M4 | — |
+| E17-S4 | **Built 2026-12-22; awaiting operator review** (`scripts/backtest/fmp_backup.py backup|verify`). Offline backup of raw data | M4 | — |
 | E13-S1 | Transcripts on demand through the existing corpus pipeline | Deferred | E16-S2 |
 | E13-S2 | ETF holdings for the US ETF universe | Deferred | E12-S1 |
 | E05-S3 | WebSocket verification | Deferred | — |

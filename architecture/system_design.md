@@ -671,11 +671,14 @@ Design: `docs/architecture/hybrid-ai-system.md` · boundary: `docs/architecture/
 
 ---
 
-## Multi-Provider Research Data — FMP Integration (ADR-044…053) `[PARTLY BUILT — no FMP data in the lake]`
+## Multi-Provider Research Data — FMP Integration (ADR-044…055) `[BUILT — 16 FMP datasets in the lake, none backtest-eligible]`
 
-**Design approved 2026-12-21. Built (stories E09-S1…S5): the ingestion pipeline. Not built: curators, the
-curated tables, loaders.** Nothing from FMP is in any lake root; the only FMP data on disk is the probe output
-and a 20-symbol `profile` smoke run in quarantine.
+**Design approved 2026-12-21. Built by 2026-12-22: the ingestion pipeline (E09), curators for 18 datasets
+(reference, corporate actions, earnings, fundamentals, US prices), the US instrument extension, the point-in-time
+research loaders and `fmp_build_all.py` (ADR-055).** In the lake (operator-approved 2026-12-22, none backtest-eligible):
+`profile_bulk` and 15 datasets from waves 2–6, plus the US instrument extension `eb4f63ce5c8022df`. US prices
+(`eod_full`) failed their gates and stay in quarantine. A full dress rehearsal (scratch root, placeholder approvals) promoted all 15
+passing datasets in 3 min 10 s.
 
 What exists — `services/backtesting/providers/` (standard-library-only, never imported by `qe`) and the
 operator command `scripts/backtest/fmp_ingest.py`:
@@ -688,10 +691,14 @@ plan → fetch → quarantine/fmp/dataset=/ingest_date=/   (catalog, paging past
      → snapshot → _snapshots/ds-*.json                 (qe.data.snapshot.create_snapshot)
 ```
 
-`promote` is the only path from quarantine into a lake root. It never modifies an existing file. Only `profile_bulk`
-has a curator (→ `lake/reference/fmp_profiles`, story E12-S1) and no dataset is approved, so it refuses every dataset
-today. Schemas for corporate actions, index membership and fundamentals exist (`services/backtesting/reference_tables.py`,
-E08-S2); nothing writes them yet.
+`promote` is the only path from quarantine into a lake root. It never modifies an existing file. Curators that map
+symbols are built over one instrument-master build, whose id is part of every build id they write
+(`fmp/curators.py: LakeCurators`). `scripts/backtest/fmp_build_all.py run` promotes every approved dataset in order:
+reference → US instrument extension → membership remap → actions, earnings, fundamentals, prices. Tables:
+`reference/{fmp_delisted,fmp_symbol_changes,fmp_sp500_current}`, `reference/index_membership/dataset=`,
+`reference/corporate_actions/dataset=` (schema 2, ADR-054), `reference/earnings_events/dataset=`,
+`fundamentals/dataset=`, `lake_v2/us-fmp-v1/builds/`. Research loaders (`services/backtesting/fundamentals_loader.py`,
+`us_universe.py`) fail closed on ineligible rows; `qe/data/fundamentals.py` and `qe/data/universe.py` read them through pinned snapshots; no strategy or book uses them yet.
 
 **Instrument master (story E08-S1, built 2026-12-21, awaiting review):** `lake/reference/instruments/build=<id>/`,
 built by `scripts/backtest/build_instrument_master.py` from our own evidence only — lake directory names, the
