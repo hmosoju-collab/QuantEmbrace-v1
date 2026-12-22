@@ -671,6 +671,54 @@ Design: `docs/architecture/hybrid-ai-system.md` · boundary: `docs/architecture/
 
 ---
 
+## Multi-Provider Research Data — FMP Integration (ADR-044…053) `[PARTLY BUILT — no FMP data in the lake]`
+
+**Design approved 2026-12-21. Built (stories E09-S1…S5): the ingestion pipeline. Not built: curators, the
+curated tables, loaders.** Nothing from FMP is in any lake root; the only FMP data on disk is the probe output
+and a 20-symbol `profile` smoke run in quarantine.
+
+What exists — `services/backtesting/providers/` (standard-library-only, never imported by `qe`) and the
+operator command `scripts/backtest/fmp_ingest.py`:
+
+```
+plan → fetch → quarantine/fmp/dataset=/ingest_date=/   (catalog, paging past row caps, budgets, usage ledger, resume)
+     → validate → _gate_report.json/.md                (integrity, completeness, schema; PASS promotes nothing)
+     → HUMAN edits governance/providers/fmp-datasets.toml (approves ONE report by path + SHA-256)
+     → promote → <lake>/<table>/build=<id>/            (new directory only; refuses without that approval)
+     → snapshot → _snapshots/ds-*.json                 (qe.data.snapshot.create_snapshot)
+```
+
+`promote` is the only path from quarantine into a lake root. It never modifies an existing file. Only `profile_bulk`
+has a curator (→ `lake/reference/fmp_profiles`, story E12-S1) and no dataset is approved, so it refuses every dataset
+today. Schemas for corporate actions, index membership and fundamentals exist (`services/backtesting/reference_tables.py`,
+E08-S2); nothing writes them yet.
+
+**Instrument master (story E08-S1, built 2026-12-21, awaiting review):** `lake/reference/instruments/build=<id>/`,
+built by `scripts/backtest/build_instrument_master.py` from our own evidence only — lake directory names, the
+NSE equity master and the US universe file; no provider data. One row per listed symbol (3,809 rows for 7,246
+`symbol=` directories across `lake` and `lake_v2/nse-cal-v1`); 62.6% carry an ISIN. Validity is exact to the
+year only. Nothing reads this table yet: no `qe` loader or config refers to it.
+
+FMP (Financial Modeling Prep) is one more provider for the existing research lake under
+`backtest-data/` — not a second lake. Target shape, `[PLANNED — not yet implemented]` beyond the bronze
+landing area (`docs/fmp/07-target-data-architecture.md`):
+
+- **Bronze:** FMP raw responses in `quarantine/fmp/dataset=/ingest_date=/` (LOW trust until promoted).
+- **Silver (new tables, existing ones untouched):** `lake/reference/instruments`,
+  `lake/reference/corporate_actions`, `lake/reference/index_membership`, `lake/fundamentals`, and — only
+  if a gate passes — `lake_v2/us-fmp-v1/ohlcv`.
+- **Provider precedence is per dataset:** NSE Bhavcopy remains the Indian price source, Zerodha the Indian
+  intraday/streaming source; FMP is primary for US reference, corporate actions, fundamentals and S&P 500
+  membership, and a cross-check for NSE prices.
+- **Point-in-time:** fundamentals carry a derived `available_at` with a quality tier; Indian fundamentals
+  are research-only (FMP gives no publication date for them).
+- **No new services:** no PostgreSQL, no MinIO; file-based job state; DuckDB optional and read-only.
+
+Research-plane only. It changes no paper or live trading behaviour. Records: `memory/decisions.md`
+(ADR-044…053); backlog: `docs/fmp/14-implementation-roadmap.md`.
+
+---
+
 ## Layer 6: Infrastructure Layer
 
 ### Compute: EC2 ARM64 Auto Scaling Groups

@@ -1,0 +1,130 @@
+# Trial catalog for story E05-S1 (probe follow-ups, 2026-12-21).
+#
+# Used only with:  fmp_ingest.py fetch --trial E05-S1 --catalog docs/fmp/evidence/E05-S1-trials.toml ...
+# Responses land under backtest-data/quarantine/fmp-trials/E05-S1/ and are never promotable.
+#
+# Entries named t_* are HYPOTHESES about parameters the first probe left unverified. What each
+# one returned is recorded in docs/fmp/05-fmp-api-verification-results.md section 10; facts that
+# held were then written into the real catalog (services/backtesting/providers/fmp/catalog.toml).
+# The other entries repeat real-catalog datasets so that depth checks land in the trial area.
+#
+# No credential belongs in this file.
+
+schema_version = 1
+provider = "fmp"
+
+# ── phase 1: parameter discovery ─────────────────────────────────────────────
+# Does symbol-change honour a large limit? (the no-parameter call returned exactly 100 rows)
+[datasets.t_symbol_change_limit]
+path = "symbol-change"
+markets = ["GLOBAL"]
+params = { limit = 20000 }
+row_cap = 20000
+required_fields = ["date", "oldSymbol", "newSymbol"]
+est_bytes = 3000000
+
+# Does symbol-change page? (asked only if the limit above is ignored)
+[datasets.t_symbol_change_page]
+path = "symbol-change"
+markets = ["GLOBAL"]
+scope = ["page"]
+required_fields = ["date", "oldSymbol", "newSymbol"]
+est_bytes = 15000
+
+# Does delisted-companies honour limit > 100?
+[datasets.t_delisted_limit_1000]
+path = "delisted-companies"
+markets = ["GLOBAL"]
+params = { page = 0, limit = 1000 }
+date_field = "delistedDate"
+required_fields = ["symbol", "exchange", "delistedDate"]
+est_bytes = 175000
+
+# economic-indicators?name=GDP returned [] in the probe. Does it need a date range, or another name?
+[datasets.t_economic_indicators_dated]
+path = "economic-indicators"
+markets = ["US"]
+scope = ["name"]
+params = { from = "2000-01-01", to = "2026-12-21" }
+est_bytes = 20000
+
+[datasets.t_economic_indicators_plain]
+path = "economic-indicators"
+markets = ["US"]
+scope = ["name"]
+est_bytes = 20000
+
+# India VIX is not in index-list. Is it findable by name or symbol?
+[datasets.t_search_name]
+path = "search-name"
+markets = ["GLOBAL"]
+scope = ["query"]
+est_bytes = 3000
+
+[datasets.t_search_symbol]
+path = "search-symbol"
+markets = ["GLOBAL"]
+scope = ["query"]
+est_bytes = 3000
+
+# ── depth checks with real-catalog definitions ───────────────────────────────
+[datasets.eod_full]
+path = "historical-price-eod/full"
+markets = ["IN", "US"]
+scope = ["symbol"]
+paging = "date_window"
+row_cap = 5000
+history_start = 1980-01-01
+required_fields = ["symbol", "date", "open", "high", "low", "close", "volume"]
+field_types = { symbol = "string", date = "date", open = "number", high = "number", low = "number", close = "number", volume = "number" }
+est_bytes = 1080000
+est_requests = 2
+
+[datasets.profile]
+path = "profile"
+markets = ["IN", "US"]
+scope = ["symbol"]
+required_fields = ["symbol", "isin", "exchange", "currency"]
+est_bytes = 3100
+
+# ── phase 2 (added after phase 1 answered) ───────────────────────────────────
+# Phase 1: a 2000-to-2026 request returned 2026 rows only. Is the window clipped to the year before "to"?
+[datasets.t_economic_indicators_window]
+path = "economic-indicators"
+markets = ["US"]
+scope = ["name", "from", "to"]
+est_bytes = 2000
+
+# Phase 1: limit=1000 still returned 100 rows, so the list is paged 100 at a time (real-catalog definition).
+[datasets.delisted_companies]
+path = "delisted-companies"
+markets = ["GLOBAL"]
+paging = "page"
+page_size = 100
+max_pages = 300
+date_field = "delistedDate"
+required_fields = ["symbol", "exchange", "delistedDate"]
+field_types = { symbol = "string", exchange = "string", delistedDate = "date", ipoDate = "date" }
+est_bytes = 17500
+est_requests = 300
+
+# Does FMP know an NSE listing for a BSE candidate's ISIN? (real-catalog definition)
+[datasets.search_isin]
+path = "search-isin"
+markets = ["GLOBAL"]
+scope = ["isin"]
+required_fields = ["symbol"]
+est_bytes = 140
+
+# ── phase 3: intraday depth (doc 05 section 7 asked for it; the probe only read the last week) ──
+[datasets.t_intraday_5min]
+path = "historical-chart/5min"
+markets = ["IN", "US"]
+scope = ["symbol", "from", "to"]
+est_bytes = 60000
+
+[datasets.t_intraday_1hour]
+path = "historical-chart/1hour"
+markets = ["IN", "US"]
+scope = ["symbol", "from", "to"]
+est_bytes = 6000

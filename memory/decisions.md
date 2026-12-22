@@ -3154,3 +3154,74 @@ headline numbers reproduced exactly):
   log a key. Boundary: `anthropic` importable in exactly two files; `boto3`/`botocore` still banned; no config hash moved.
 - **Unchanged:** engine, v1, required dependencies, the unsigned DRAFT shadow gate. **Still true:** no real model output exists.
 
+---
+
+## ADR-044 … ADR-053: FMP Ultimate as an Additional Data Provider — Multi-Provider Lake Extension (2026-12-21)
+
+**Status:** Approved (operator, 2026-12-21) — **design approved; nothing built, nothing ingested** ·
+**Design:** `docs/fmp/01`–`14` (target architecture `07`, full records with alternatives/trade-offs `13`) ·
+**Evidence:** `docs/fmp/05-fmp-api-verification-results.md` (393-call probe + lake cross-check, run
+`backtest-data/raw/fmp_probe/ingest=20261221T051723Z`) · **Backlog:** `docs/fmp/14-implementation-roadmap.md`
+
+### Context
+
+The operator holds an FMP (Financial Modeling Prep) Ultimate subscription that the platform did not use.
+Discovery found: the research lake is prices-only (no fundamentals, no sourced corporate actions, no index
+membership); it is ticker-keyed with `isin` null from 2019 and no symbol history; the US lake is 97
+survivorship-selected symbols from free sources; there is no PostgreSQL, DuckDB, MinIO or scheduler in the
+repo. A controlled probe then established what FMP actually returns: Indian statements carry **no usable
+publication date** (`filingDate` == period end); EOD history is capped at 5,000 rows per call; FMP's
+"non-split-adjusted" series is not raw for RELIANCE (constant 0.923 factor before 2023-07-20); FMP `splits`
+matched our CA ledger 4/4; 13F/insider/ESG/news/as-reported are empty for Indian names; US statements have
+real filing dates back ~40 years. The probe also exposed gaps in our own corrected lake (Aug–Oct 2019
+weekdays, weekend special sessions, non-EQ-series periods).
+
+### Decisions
+
+- **ADR-044 — FMP joins the existing lake as an additional provider.** No second lake. New tables beside
+  the existing ones under `backtest-data/`; no existing file, path, schema or snapshot is modified.
+- **ADR-045 — Provider precedence is per dataset, not global.** NSE Bhavcopy stays the Indian price source;
+  Zerodha stays the Indian intraday/streaming source; FMP is primary for US reference data, corporate
+  actions, fundamentals and S&P 500 membership, and a cross-check for NSE prices. Disagreements are
+  reported, never auto-resolved. (Table: `docs/fmp/07` §5.)
+- **ADR-046 — FMP is LOW trust until promoted per dataset.** Raw responses land in `quarantine/fmp/`. Each
+  dataset has an entry in `governance/providers/fmp-datasets.yaml` with a trust state; promotion to the lake
+  _(implementation note, E09-S5, 2026-12-21: built as `fmp-datasets.toml` — the provider package is
+  standard-library-only, as for the catalog; an approval also pins the gate report's SHA-256)_
+  needs a passing gate report and a named human approval. **Indian fundamentals are `RESEARCH_ONLY` and not
+  backtest-eligible.**
+- **ADR-047 — No PostgreSQL, no MinIO.** Job state, checkpoints and the usage ledger are files; storage is
+  the local filesystem in the S3 key layout; DuckDB is permitted as an optional read-only query library.
+  Revisit on a second writer, a second machine, or a UI that needs queries.
+- **ADR-048 — One provider contract (`plan` / `fetch` / `validate` / `curate`); existing downloaders are
+  left alone.** FMP is the first implementation; NSE and Zerodha downloaders are not migrated. Network code
+  stays out of `qe/` and `qe.ai`.
+- **ADR-049 — Instrument identity = ISIN + venue with validity dates.** A new instrument master
+  (`lake/reference/instruments/`); loaders join to it. The lake is not rewritten. NSE's master is primary
+  for Indian rows; FMP fills gaps and never replaces an NSE-master value.
+- **ADR-050 — Point-in-time by construction.** Every fundamentals row carries a derived `available_at`
+  with a quality tier (`FILED` / `ANNOUNCED` / `FIRST_SEEN` / `ESTIMATED` / `NONE`); ineligible rows are
+  refused by default; revisions are stored as rows; raw responses are never deleted; a periodic re-pull
+  measures silent revision (first one due ~2027-01-20). `available_at` is never copied from period end.
+- **ADR-051 — FMP US prices go to a new versioned root** (`lake_v2/us-fmp-v1`), only if a validation gate
+  passes. Existing books keep their root; switching any book is a separate, human-approved config change.
+- **ADR-052 — Delivery order: US first, India in support roles.** Adapter → global reference + instrument
+  master → US actions/membership/fundamentals → US prices → Indian splits/dividends → Indian fundamentals
+  (research-only). Each wave ends with a gate report and stops for approval.
+- **ADR-053 — Licence scope: personal research only until the operator has read FMP's terms.** No display
+  to others, no redistribution, no FMP data committed to the repo. **Open:** the operator's dated note of
+  the terms as read (story E04-S1) has not been added yet.
+
+### Consequences
+
+- No new service, no new recurring cost; local disk grows by an estimated 4–5 GB over the planned waves.
+- Indian fundamentals cannot enter a backtest until joined to NSE results-announcement dates.
+- Two ingestion styles coexist (per-source scripts and the provider package) until there is a reason to
+  converge.
+- Governance unchanged: backtesting recommends, a human promotes; this work changes no paper or live
+  trading behaviour and makes no strategy eligible for anything. Live remains BLOCKED.
+
+### Explicitly not decided
+
+Moving the NSE factor books off the legacy lake · moving `backtest-data/` out of the iCloud-synced folder ·
+issuing a calendar v2 for the 64 uncertain dates · any change to strategy eligibility or trading behaviour.
