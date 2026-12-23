@@ -1,49 +1,114 @@
 # E10-S2 — FMP `eod-bulk` (.NS) against our NSE lake
 
-Generated 2026-12-22T20:01:14+00:00 by `scripts/backtest/fmp_nse_crosscheck.py` from `quarantine/fmp/dataset=eod_bulk/ingest_date=2026-12-22`. Raw numbers and the full disagreement list: `E10-S2-nse-eod-crosscheck.json`.
+Generated 2026-12-23T05:27:22+00:00 by `scripts/backtest/fmp_nse_crosscheck.py` from `quarantine/fmp/dataset=eod_bulk/ingest_date=2026-12-22`. Raw numbers and the full disagreement list: `E10-S2-nse-eod-crosscheck.json`.
 
 **Verdict: DISAGREES** (rule declared 2026-12-22T16:40:00Z, before the bulk files landed: a date is CORROBORATED when >= 99% of matched symbol-dates agree within 0.1%; the cross-check is CORROBORATED when every NSE session date in the ingest is). FMP never changes the lake; this is a report.
 
-Dates requested 1 (2026-06-15 … 2026-06-15); bulk rows 77,256, of which `.NS` 2,513 and `.BO` 3,944. Raw Bhavcopy files found for 1 dates.
+Dates requested 20 (2026-06-15 … 2026-07-10); bulk rows 1,459,042, of which `.NS` 47,587 and `.BO` 74,750. Raw Bhavcopy files found for 20 dates.
 
 ## Headline findings
 
 Written after the run; rerunning the script regenerates everything else and keeps this section.
+Updated 2026-12-23: all 20 dates (2026-06-15 … 2026-07-10), fetched with the operator-approved pacing of one
+bulk call per 5 minutes (no HTTP 429).
 
-**The evidence is one date only (2026-06-15).** 20 dates were planned (2026-06-15 … 2026-07-10). FMP answered the second `eod-bulk` call with HTTP 429 ("Limit Reach … bulk endpoint"), the runner stopped, and nothing is re-fetched until the operator decides on pacing. Every number below is for that one session.
-
-- **Verdict DISAGREES under the declared rule** (98.04% of 1,989 matched symbols within 0.1%, against 99%). Both NSE roots give identical results for this date.
-- **The disagreement is FMP re-adjusting history, not our closes.** 32 of the 39 disagreements are whole split or bonus factors: 16 match FMP's own `splits_in` events dated after 2026-06-15 (TECHM 2:1 bonus on 2026-11-30, CCAVENUE 1:10 consolidation on 2026-10-13, …), and 16 more are simple factors (0.5, 0.2, 0.1, 0.4, …) with no event in FMP's split list. A bulk file requested in December for a June date comes back adjusted for later splits, so it cannot be compared with Bhavcopy's as-traded closes without FMP's split list. Leaving those 32 out, 99.64% of 1,957 agree within 0.1%.
-- **7 are unexplained**: MWL (-89.9%, near but not exactly a factor of 10), GENESYS (-31.7%), GANGAFORGE (-20.6%), and four within 0.12–0.38% (BFUTILITIE, BAJEL, BLAL, GRAUWEIL). In every case our close equals the raw Bhavcopy CLOSE_PRICE.
-- **Session date corroborated**: FMP has 2,513 `.NS` rows dated 2026-06-15, a CONFIRMED session in calendar v1.
-- **Symbol join**: 1,989 joined exactly; 524 FMP-only `.NS` symbols and 439 lake-only. Of the 200 FMP-only symbols listed in the JSON, 182 traded that day in a series the lake does not keep (BE 78, SME boards SM/ST 81, BZ 21, RR 2, per the raw Bhavcopy) and 18 are not in the file. The lake-only list includes many ETFs (ABSL10BANK, AONENIFTY, AUTOBEES, …); it was not analysed further.
-- For a daily standing cross-check, `eod-bulk` must be pulled on the day (before later corporate actions re-adjust it) and paced below FMP's bulk limit. Both are operator decisions.
+- **Verdict DISAGREES under the declared rule**: 37,349 matched symbol-dates, 97.9% within 0.1% (rule: 99% on
+  every session date); no date reaches 99%. 770 disagreeing symbol-dates across 63 symbols.
+- **Most of it is FMP re-adjusting history, not our closes**: 262 symbol-dates (16 symbols) are adjusted for
+  splits FMP itself lists after the date; 291 (17 symbols) are whole simple factors with no FMP split record;
+  19 are one constant factor (1 symbol). Together 572 of 770 (74%).
+- **FMP serves other prices for some days**: 21 symbol-dates are NSE's last traded price instead of the close
+  (14 symbols) and 9 are the previous close (8 symbols).
+- **168 symbol-dates (29 symbols) are unexplained** (e.g. MWL, GANGAFORGE, GENESYS-type gaps, JUSTDIAL,
+  GODREJIND); as on 2026-06-15, our close matches the raw Bhavcopy CLOSE_PRICE where checked.
+- **Session dates**: FMP dates all 19 sessions correctly. On 2026-06-26, a CONFIRMED non-session in calendar v1,
+  FMP still serves 31 `.NS` rows — FMP's date cannot be taken alone as proof of a session.
+- **Use**: FMP `eod-bulk` is a useful *detector* of our own gaps and of corporate actions, never a source of NSE
+  closes (NSE Bhavcopy stays primary, ADR-045). A daily standing cross-check must pull on the day, before later
+  actions re-adjust it, at the paced rate.
 
 ## Session-date corroboration
 
 | Date | Day | Calendar v1 | FMP .NS rows | Dated as asked | Same as previous date | Agreement |
 |---|---|---|---:|---:|---:|---|
 | 2026-06-15 | Mon | CONFIRMED session | 2513 | 2513 | None | agree |
+| 2026-06-16 | Tue | CONFIRMED session | 2509 | 2509 | 0.0028 | agree |
+| 2026-06-17 | Wed | CONFIRMED session | 2514 | 2514 | 0.0116 | agree |
+| 2026-06-18 | Thu | CONFIRMED session | 2501 | 2501 | 0.0105 | agree |
+| 2026-06-19 | Fri | CONFIRMED session | 2501 | 2501 | 0.0097 | agree |
+| 2026-06-22 | Mon | CONFIRMED session | 2511 | 2511 | 0.002 | agree |
+| 2026-06-23 | Tue | CONFIRMED session | 2496 | 2496 | 0.002 | agree |
+| 2026-06-24 | Wed | CONFIRMED session | 2505 | 2505 | 0.0101 | agree |
+| 2026-06-25 | Thu | CONFIRMED session | 2503 | 2503 | 0.0105 | agree |
+| 2026-06-26 | Fri | CONFIRMED non-session | 31 | 31 | 0.0 | DISAGREE |
+| 2026-06-29 | Mon | CONFIRMED session | 2507 | 2507 | 0.0 | agree |
+| 2026-06-30 | Tue | CONFIRMED session | 2495 | 2495 | 0.004 | agree |
+| 2026-07-01 | Wed | CONFIRMED session | 2509 | 2509 | 0.0109 | agree |
+| 2026-07-02 | Thu | CONFIRMED session | 2505 | 2505 | 0.0093 | agree |
+| 2026-07-03 | Fri | CONFIRMED session | 2512 | 2512 | 0.0096 | agree |
+| 2026-07-06 | Mon | CONFIRMED session | 2504 | 2504 | 0.002 | agree |
+| 2026-07-07 | Tue | CONFIRMED session | 2481 | 2481 | 0.0016 | agree |
+| 2026-07-08 | Wed | CONFIRMED session | 2497 | 2497 | 0.0093 | agree |
+| 2026-07-09 | Thu | CONFIRMED session | 2498 | 2498 | 0.0105 | agree |
+| 2026-07-10 | Fri | CONFIRMED session | 2495 | 2495 | 0.0105 | agree |
 
 ## Symbol join
 
-FMP `.NS` symbols 2513; lake symbols on these dates 2428; joined exactly 1989. FMP-only 524 (e.g. AAREYDRUGS, AATMAJ, ABAN, ABCIND, ABMINTLLTD, ABSMARINE, ACCENTMIC, AFFORDABLE, AFIL, AGARWALFT, AGASTYAEN, AGNI, AGRITECH, AGSTRA, AHLWEST, AIMTRON, AKIKO, AKSHOPTFBR, ALKALI, ALPEXSOLAR, ALUWIND, AMEYA, ANIKINDS, ANKITMETAL, ANLON); lake-only 439 (e.g. 3BBLACKBIO, ABGSEC, ABMKNO, ABSL10BANK, ABSLLIQUID, ABSLPSE, ACSTECH, ADVAIT, ADVANCE, ADVENTHTL, AEPL, AHCL, AKCAPIT, ALGOQUANT, ALPHA, ALPHAETF, ALPL30IETF, AMANTA, AMBALALSA, AMIRCHAND, AONEGOLD, AONELIQUID, AONENIFTY, AONESILVER, AONETMMQ50).
+FMP `.NS` symbols 2551; lake symbols on these dates 2467; joined exactly 2010. FMP-only 541 (e.g. AAREYDRUGS, AATMAJ, ABAN, ABCIND, ABSMARINE, ACCENTMIC, AFFORDABLE, AFIL, AGARWALFT, AGASTYAEN, AGNI, AGRITECH, AGSTRA, AGUL, AHLWEST, AIMTRON, AISL, AKIKO, AKSHOPTFBR, ALKALI, ALPEXSOLAR, ALUWIND, AMEYA, ANIKINDS, ANKITMETAL); lake-only 457 (e.g. 3BBLACKBIO, ABGSEC, ABMKNO, ABSL10BANK, ABSLLIQUID, ABSLMSCIN, ABSLPSE, ACSTECH, ADVAIT, ADVANCE, ADVENTHTL, AEPL, AHCL, AKCAPIT, ALGOQUANT, ALPHA, ALPHAETF, ALPL30IETF, AMANTA, AMBALALSA, AMIRCHAND, AONEGOLD, AONELIQUID, AONENIFTY, AONESILVER).
 
 ## Closes — legacy root: DISAGREES
 
-Matched symbol-dates 1,989; within 0.1%: 0.980392. Relative difference quantiles {"p50": 0.0, "p90": 0.0, "p99": 0.5, "p999": 1.006193, "max": 9.0}; buckets {"<=0.01%": 1950, "0.01-0.1%": 0, "0.1-1%": 4, "1-5%": 1, ">5%": 34}. Disagreements 39 by kind {"fmp_adjusted_for_later_split": 16, "unexplained": 7, "simple_factor_no_fmp_split_record": 16}. Leaving out the bars FMP re-adjusted for a split (named or a simple factor): 0.996423 within 0.1% of 1957.
+Matched symbol-dates 37,349; within 0.1%: 0.97933. Relative difference quantiles {"p50": 0.0, "p90": 0.0, "p99": 0.5, "p999": 9.0, "max": 9.0}; buckets {"<=0.01%": 36526, "0.01-0.1%": 51, "0.1-1%": 137, "1-5%": 39, ">5%": 596}. Disagreements 772 by kind {"fmp_adjusted_for_later_split": 263, "unexplained": 169, "simple_factor_no_fmp_split_record": 291, "constant_factor": 19, "fmp_is_last_price": 21, "fmp_is_prev_close": 9}. Leaving out the bars FMP re-adjusted for a split (named or a simple factor): 0.994075 within 0.1% of 36795.
 
 | Date | Calendar v1 | FMP .NS | Lake | Matched | FMP only | Lake only | Within 0.1% | Corroborated |
 |---|---|---:|---:|---:|---:|---:|---:|---|
 | 2026-06-15 | CONFIRMED session NSE_FILE_SELF_DATED | 2513 | 2428 | 1989 | 524 | 439 | 0.980392 | False |
+| 2026-06-16 | CONFIRMED session NSE_FILE_SELF_DATED | 2509 | 2431 | 1990 | 519 | 441 | 0.979899 | False |
+| 2026-06-17 | CONFIRMED session NSE_FILE_SELF_DATED | 2514 | 2427 | 1988 | 526 | 439 | 0.974346 | False |
+| 2026-06-18 | CONFIRMED session NSE_FILE_SELF_DATED | 2501 | 2420 | 1980 | 521 | 440 | 0.972727 | False |
+| 2026-06-19 | CONFIRMED session NSE_FILE_SELF_DATED | 2501 | 2415 | 1976 | 525 | 439 | 0.973178 | False |
+| 2026-06-22 | CONFIRMED session NSE_FILE_SELF_DATED | 2511 | 2419 | 1977 | 534 | 442 | 0.973698 | False |
+| 2026-06-23 | CONFIRMED session NSE_FILE_SELF_DATED | 2496 | 2411 | 1974 | 522 | 437 | 0.972644 | False |
+| 2026-06-24 | CONFIRMED session NSE_FILE_SELF_DATED | 2505 | 2408 | 1969 | 536 | 439 | 0.97613 | False |
+| 2026-06-25 | CONFIRMED session NSE_FILE_SELF_DATED | 2503 | 2406 | 1968 | 535 | 438 | 0.973069 | False |
+| 2026-06-26 | CONFIRMED non-session HOLIDAY_STALE_FILE_CONTINUITY | 31 | 2406 | 27 | 4 | 2379 | 0.925926 | False |
+| 2026-06-29 | CONFIRMED session NSE_FILE_SELF_DATED | 2507 | 2404 | 1964 | 543 | 440 | 0.974542 | False |
+| 2026-06-30 | CONFIRMED session NSE_FILE_SELF_DATED | 2495 | 2406 | 1966 | 529 | 440 | 0.983723 | False |
+| 2026-07-01 | CONFIRMED session NSE_FILE_SELF_DATED | 2509 | 2407 | 1968 | 541 | 439 | 0.983232 | False |
+| 2026-07-02 | CONFIRMED session NSE_FILE_SELF_DATED | 2505 | 2396 | 1957 | 548 | 439 | 0.983648 | False |
+| 2026-07-03 | CONFIRMED session NSE_FILE_SELF_DATED | 2512 | 2384 | 1947 | 565 | 437 | 0.983564 | False |
+| 2026-07-06 | CONFIRMED session NSE_FILE_SELF_DATED | 2504 | 2386 | 1948 | 556 | 438 | 0.9846 | False |
+| 2026-07-07 | CONFIRMED session NSE_FILE_SELF_DATED | 2481 | 2382 | 1945 | 536 | 437 | 0.984576 | False |
+| 2026-07-08 | CONFIRMED session NSE_FILE_SELF_DATED | 2497 | 2378 | 1942 | 555 | 436 | 0.984552 | False |
+| 2026-07-09 | CONFIRMED session NSE_FILE_SELF_DATED | 2498 | 2374 | 1938 | 560 | 436 | 0.98452 | False |
+| 2026-07-10 | CONFIRMED session NSE_FILE_SELF_DATED | 2495 | 2370 | 1936 | 559 | 434 | 0.985537 | False |
 
 ## Closes — corrected root: DISAGREES
 
-Matched symbol-dates 1,989; within 0.1%: 0.980392. Relative difference quantiles {"p50": 0.0, "p90": 0.0, "p99": 0.5, "p999": 1.006193, "max": 9.0}; buckets {"<=0.01%": 1950, "0.01-0.1%": 0, "0.1-1%": 4, "1-5%": 1, ">5%": 34}. Disagreements 39 by kind {"fmp_adjusted_for_later_split": 16, "unexplained": 7, "simple_factor_no_fmp_split_record": 16}. Leaving out the bars FMP re-adjusted for a split (named or a simple factor): 0.996423 within 0.1% of 1957.
+Matched symbol-dates 37,322; within 0.1%: 0.979369. Relative difference quantiles {"p50": 0.0, "p90": 0.0, "p99": 0.5, "p999": 6.402822, "max": 9.0}; buckets {"<=0.01%": 36501, "0.01-0.1%": 51, "0.1-1%": 137, "1-5%": 39, ">5%": 594}. Disagreements 770 by kind {"fmp_adjusted_for_later_split": 262, "unexplained": 168, "simple_factor_no_fmp_split_record": 291, "constant_factor": 19, "fmp_is_last_price": 21, "fmp_is_prev_close": 9}. Leaving out the bars FMP re-adjusted for a split (named or a simple factor): 0.994098 within 0.1% of 36769.
 
 | Date | Calendar v1 | FMP .NS | Lake | Matched | FMP only | Lake only | Within 0.1% | Corroborated |
 |---|---|---:|---:|---:|---:|---:|---:|---|
 | 2026-06-15 | CONFIRMED session NSE_FILE_SELF_DATED | 2513 | 2428 | 1989 | 524 | 439 | 0.980392 | False |
+| 2026-06-16 | CONFIRMED session NSE_FILE_SELF_DATED | 2509 | 2431 | 1990 | 519 | 441 | 0.979899 | False |
+| 2026-06-17 | CONFIRMED session NSE_FILE_SELF_DATED | 2514 | 2427 | 1988 | 526 | 439 | 0.974346 | False |
+| 2026-06-18 | CONFIRMED session NSE_FILE_SELF_DATED | 2501 | 2420 | 1980 | 521 | 440 | 0.972727 | False |
+| 2026-06-19 | CONFIRMED session NSE_FILE_SELF_DATED | 2501 | 2415 | 1976 | 525 | 439 | 0.973178 | False |
+| 2026-06-22 | CONFIRMED session NSE_FILE_SELF_DATED | 2511 | 2419 | 1977 | 534 | 442 | 0.973698 | False |
+| 2026-06-23 | CONFIRMED session NSE_FILE_SELF_DATED | 2496 | 2411 | 1974 | 522 | 437 | 0.972644 | False |
+| 2026-06-24 | CONFIRMED session NSE_FILE_SELF_DATED | 2505 | 2408 | 1969 | 536 | 439 | 0.97613 | False |
+| 2026-06-25 | CONFIRMED session NSE_FILE_SELF_DATED | 2503 | 2406 | 1968 | 535 | 438 | 0.973069 | False |
+| 2026-06-26 | CONFIRMED non-session HOLIDAY_STALE_FILE_CONTINUITY | 31 | 0 | 0 | 31 | 0 | None | False |
+| 2026-06-29 | CONFIRMED session NSE_FILE_SELF_DATED | 2507 | 2404 | 1964 | 543 | 440 | 0.974542 | False |
+| 2026-06-30 | CONFIRMED session NSE_FILE_SELF_DATED | 2495 | 2406 | 1966 | 529 | 440 | 0.983723 | False |
+| 2026-07-01 | CONFIRMED session NSE_FILE_SELF_DATED | 2509 | 2407 | 1968 | 541 | 439 | 0.983232 | False |
+| 2026-07-02 | CONFIRMED session NSE_FILE_SELF_DATED | 2505 | 2396 | 1957 | 548 | 439 | 0.983648 | False |
+| 2026-07-03 | CONFIRMED session NSE_FILE_SELF_DATED | 2512 | 2384 | 1947 | 565 | 437 | 0.983564 | False |
+| 2026-07-06 | CONFIRMED session NSE_FILE_SELF_DATED | 2504 | 2386 | 1948 | 556 | 438 | 0.9846 | False |
+| 2026-07-07 | CONFIRMED session NSE_FILE_SELF_DATED | 2481 | 2382 | 1945 | 536 | 437 | 0.984576 | False |
+| 2026-07-08 | CONFIRMED session NSE_FILE_SELF_DATED | 2497 | 2378 | 1942 | 555 | 436 | 0.984552 | False |
+| 2026-07-09 | CONFIRMED session NSE_FILE_SELF_DATED | 2498 | 2374 | 1938 | 560 | 436 | 0.98452 | False |
+| 2026-07-10 | CONFIRMED session NSE_FILE_SELF_DATED | 2495 | 2370 | 1936 | 559 | 434 | 0.985537 | False |
 
 ## Largest disagreements (corrected root)
 
@@ -51,43 +116,64 @@ Matched symbol-dates 1,989; within 0.1%: 0.980392. Relative difference quantiles
 |---|---|---:|---:|---:|---:|---:|---|
 | CCAVENUE | 2026-06-15 | 137.9 | 13.79 | +900.0000% | 13.5 | 13.88 | fmp_adjusted_for_later_split |
 | MITTAL | 2026-06-15 | 10.4 | 1.04 | +900.0000% | 1.01 | 1.05 | fmp_adjusted_for_later_split |
+| CCAVENUE | 2026-06-16 | 143.1 | 14.31 | +900.0000% | 13.79 | 14.36 | fmp_adjusted_for_later_split |
+| MITTAL | 2026-06-16 | 10.3 | 1.03 | +900.0000% | 1.04 | 1.04 | fmp_adjusted_for_later_split |
+| CCAVENUE | 2026-06-17 | 142.8 | 14.28 | +900.0000% | 14.31 | 14.33 | fmp_adjusted_for_later_split |
+| MITTAL | 2026-06-17 | 10.2 | 1.02 | +900.0000% | 1.03 | 1.03 | fmp_adjusted_for_later_split |
+| CCAVENUE | 2026-06-18 | 150.1 | 15.01 | +900.0000% | 14.28 | 15.03 | fmp_adjusted_for_later_split |
+| MITTAL | 2026-06-18 | 10.0 | 1.0 | +900.0000% | 1.02 | 1.01 | fmp_adjusted_for_later_split |
+| CCAVENUE | 2026-06-19 | 150.7 | 15.07 | +900.0000% | 15.01 | 15.1 | fmp_adjusted_for_later_split |
+| MITTAL | 2026-06-19 | 10.0 | 1.0 | +900.0000% | 1.0 | 0.98 | fmp_adjusted_for_later_split |
+| CCAVENUE | 2026-06-22 | 150.0 | 15.0 | +900.0000% | 15.07 | 15.01 | fmp_adjusted_for_later_split |
+| MITTAL | 2026-06-22 | 9.8 | 0.98 | +900.0000% | 1.0 | 1.0 | fmp_adjusted_for_later_split |
+| CCAVENUE | 2026-06-23 | 150.4 | 15.04 | +900.0000% | 15.0 | 15.04 | fmp_adjusted_for_later_split |
+| MITTAL | 2026-06-23 | 10.0 | 1.0 | +900.0000% | 0.98 | 1.0 | fmp_adjusted_for_later_split |
+| MITTAL | 2026-06-24 | 9.8 | 0.98 | +900.0000% | 1.0 | 0.99 | fmp_adjusted_for_later_split |
+| CCAVENUE | 2026-06-24 | 156.3 | 15.63 | +900.0000% | 15.04 | 15.6 | fmp_adjusted_for_later_split |
+| CCAVENUE | 2026-06-25 | 160.7 | 16.07 | +900.0000% | 15.63 | 16.05 | fmp_adjusted_for_later_split |
+| MITTAL | 2026-06-25 | 9.8 | 0.98 | +900.0000% | 0.98 | 0.99 | fmp_adjusted_for_later_split |
+| MITTAL | 2026-06-29 | 9.4 | 0.94 | +900.0000% | 0.98 | 0.97 | fmp_adjusted_for_later_split |
+| CCAVENUE | 2026-06-29 | 167.9 | 16.79 | +900.0000% | 16.07 | 16.82 | fmp_adjusted_for_later_split |
+| CCAVENUE | 2026-06-30 | 164.9 | 16.49 | +900.0000% | 16.79 | 16.46 | fmp_adjusted_for_later_split |
+| MITTAL | 2026-06-30 | 9.8 | 0.98 | +900.0000% | 0.94 | 0.99 | fmp_adjusted_for_later_split |
+| CCAVENUE | 2026-07-01 | 173.1 | 17.31 | +900.0000% | 16.49 | 17.45 | fmp_adjusted_for_later_split |
+| MITTAL | 2026-07-01 | 9.7 | 0.97 | +900.0000% | 0.98 | 0.97 | fmp_adjusted_for_later_split |
+| CCAVENUE | 2026-07-02 | 173.7 | 17.37 | +900.0000% | 17.31 | 17.42 | fmp_adjusted_for_later_split |
+| MITTAL | 2026-07-02 | 9.7 | 0.97 | +900.0000% | 0.97 | 0.98 | fmp_adjusted_for_later_split |
+| CCAVENUE | 2026-07-03 | 170.8 | 17.08 | +900.0000% | 17.37 | 17.14 | fmp_adjusted_for_later_split |
+| MITTAL | 2026-07-03 | 9.6 | 0.96 | +900.0000% | 0.97 | 0.97 | fmp_adjusted_for_later_split |
+| CCAVENUE | 2026-07-06 | 169.3 | 16.93 | +900.0000% | 17.08 | 16.94 | fmp_adjusted_for_later_split |
+| MITTAL | 2026-07-06 | 9.5 | 0.95 | +900.0000% | 0.96 | 0.96 | fmp_adjusted_for_later_split |
+| MITTAL | 2026-07-07 | 9.4 | 0.94 | +900.0000% | 0.95 | 0.94 | fmp_adjusted_for_later_split |
+| CCAVENUE | 2026-07-07 | 168.4 | 16.84 | +900.0000% | 16.93 | 16.77 | fmp_adjusted_for_later_split |
+| CCAVENUE | 2026-07-08 | 162.3 | 16.23 | +900.0000% | 16.84 | 16.27 | fmp_adjusted_for_later_split |
+| MITTAL | 2026-07-08 | 9.4 | 0.94 | +900.0000% | 0.94 | 0.94 | fmp_adjusted_for_later_split |
+| CCAVENUE | 2026-07-09 | 171.2 | 17.12 | +900.0000% | 16.23 | 17.22 | fmp_adjusted_for_later_split |
+| MITTAL | 2026-07-09 | 9.4 | 0.94 | +900.0000% | 0.94 | 0.94 | fmp_adjusted_for_later_split |
+| CCAVENUE | 2026-07-10 | 181.0 | 18.1 | +900.0000% | 17.12 | 18.08 | fmp_adjusted_for_later_split |
+| MITTAL | 2026-07-10 | 9.1 | 0.91 | +900.0000% | 0.94 | 0.91 | fmp_adjusted_for_later_split |
 | KOTYARK | 2026-06-15 | 37.15 | 408.7 | -90.9102% | 409.6 | 409.0 | fmp_adjusted_for_later_split |
-| JSWDULUX | 2026-06-15 | 324.26 | 3242.6 | -90.0000% | 3168.4 | 3235.0 | simple_factor_no_fmp_split_record |
-| TEMBO | 2026-06-15 | 56.8 | 567.8 | -89.9965% | 548.1 | 569.0 | simple_factor_no_fmp_split_record |
-| MWL | 2026-06-15 | 37.94 | 377.0 | -89.9363% | 379.55 | 378.9 | unexplained |
-| ZFCVINDIA | 2026-06-15 | 2515.33 | 15092.0 | -83.3334% | 14714.0 | 15090.0 | fmp_adjusted_for_later_split |
-| KRISHANA | 2026-06-15 | 135.31 | 676.55 | -80.0000% | 673.6 | 673.55 | simple_factor_no_fmp_split_record |
-| INTERARCH | 2026-06-15 | 366.74 | 1833.7 | -80.0000% | 1792.6 | 1837.0 | simple_factor_no_fmp_split_record |
-| SPAL | 2026-06-15 | 173.57 | 867.85 | -80.0000% | 796.05 | 854.7 | simple_factor_no_fmp_split_record |
-| JLHL | 2026-06-15 | 265.2 | 1326.0 | -80.0000% | 1315.7 | 1325.0 | simple_factor_no_fmp_split_record |
-| KAPSTON | 2026-06-15 | 68.9 | 344.5 | -80.0000% | 339.2 | 344.1 | simple_factor_no_fmp_split_record |
-| KMEW | 2026-06-15 | 394.56 | 1972.8 | -80.0000% | 1922.6 | 1961.5 | simple_factor_no_fmp_split_record |
-| MBAPL | 2026-06-15 | 113.33 | 566.65 | -80.0000% | 563.3 | 569.5 | simple_factor_no_fmp_split_record |
-| BANSALWIRE | 2026-06-15 | 62.69 | 313.45 | -80.0000% | 303.85 | 313.5 | simple_factor_no_fmp_split_record |
-| GOODLUCK | 2026-06-15 | 441.4 | 1324.2 | -66.6667% | 1313.2 | 1326.0 | fmp_adjusted_for_later_split |
-| PASHUPATI | 2026-06-15 | 34.94 | 87.36 | -60.0046% | 88.37 | 87.3 | fmp_adjusted_for_later_split |
-| VGL | 2026-06-15 | 30.01 | 75.03 | -60.0027% | 69.83 | 75.54 | simple_factor_no_fmp_split_record |
-| POCL | 2026-06-15 | 514.24 | 1285.6 | -60.0000% | 1263.6 | 1283.0 | simple_factor_no_fmp_split_record |
-| KIRLPNU | 2026-06-15 | 814.6 | 1629.2 | -50.0000% | 1606.0 | 1625.1 | simple_factor_no_fmp_split_record |
-| MOLDTECH | 2026-06-15 | 63.12 | 126.24 | -50.0000% | 126.76 | 125.1 | fmp_adjusted_for_later_split |
-| TECHM | 2026-06-15 | 712.8 | 1425.6 | -50.0000% | 1429.2 | 1426.9 | fmp_adjusted_for_later_split |
-| MOLDTKPAC | 2026-06-15 | 347.9 | 695.8 | -50.0000% | 676.1 | 700.0 | fmp_adjusted_for_later_split |
-| CONCORDBIO | 2026-06-15 | 690.1 | 1380.2 | -50.0000% | 1353.8 | 1376.3 | fmp_adjusted_for_later_split |
-| NARMADA | 2026-06-15 | 18.55 | 37.1 | -50.0000% | 37.05 | 37.6 | simple_factor_no_fmp_split_record |
-| TDPOWERSYS | 2026-06-15 | 598.3 | 1196.6 | -50.0000% | 1192.8 | 1196.7 | simple_factor_no_fmp_split_record |
-| PGIL | 2026-06-15 | 847.45 | 1694.9 | -50.0000% | 1630.9 | 1692.4 | fmp_adjusted_for_later_split |
-| CHOICEIN | 2026-06-15 | 351.13 | 702.25 | -49.9993% | 673.5 | 704.0 | fmp_adjusted_for_later_split |
-| BLSE | 2026-06-15 | 117.13 | 234.25 | -49.9979% | 228.4 | 235.0 | simple_factor_no_fmp_split_record |
-| GENESYS | 2026-06-15 | 215.22 | 315.3 | -31.7412% | 317.7 | 317.9 | unexplained |
-| HARDWYN | 2026-06-15 | 17.12 | 23.97 | -28.5774% | 23.83 | 23.96 | fmp_adjusted_for_later_split |
-| GOLDIAM | 2026-06-15 | 351.75 | 469.0 | -25.0000% | 478.8 | 465.2 | fmp_adjusted_for_later_split |
-| BRIGADE | 2026-06-15 | 513.08 | 684.1 | -24.9993% | 678.6 | 687.95 | fmp_adjusted_for_later_split |
-| GANGAFORGE | 2026-06-15 | 2.04 | 2.57 | -20.6226% | 2.53 | 2.52 | unexplained |
-| OLAELEC | 2026-06-15 | 43.34 | 44.12 | -1.7679% | 45.74 | 44.23 | fmp_adjusted_for_later_split |
-| BFUTILITIE | 2026-06-15 | 611.4 | 613.75 | -0.3829% | 621.85 | 612.9 | unexplained |
-| BAJEL | 2026-06-15 | 199.1 | 199.49 | -0.1955% | 198.49 | 199.0 | unexplained |
-| BLAL | 2026-06-15 | 184.55 | 184.19 | +0.1955% | 182.8 | 184.0 | unexplained |
-| GRAUWEIL | 2026-06-15 | 77.0 | 77.09 | -0.1167% | 72.61 | 76.9 | unexplained |
+| KOTYARK | 2026-06-19 | 35.75 | 393.3 | -90.9102% | 400.0 | 388.0 | fmp_adjusted_for_later_split |
+| KOTYARK | 2026-06-23 | 41.25 | 453.8 | -90.9101% | 441.3 | 455.0 | fmp_adjusted_for_later_split |
+| KOTYARK | 2026-06-18 | 36.36 | 400.0 | -90.9100% | 399.25 | 397.3 | fmp_adjusted_for_later_split |
+| KOTYARK | 2026-06-16 | 36.75 | 404.25 | -90.9091% | 408.7 | 405.0 | fmp_adjusted_for_later_split |
+| KOTYARK | 2026-06-22 | 40.12 | 441.3 | -90.9087% | 393.3 | 445.5 | fmp_adjusted_for_later_split |
+| KOTYARK | 2026-06-17 | 36.3 | 399.25 | -90.9080% | 404.25 | 399.05 | fmp_adjusted_for_later_split |
+| MWL | 2026-06-16 | 37.16 | 375.25 | -90.0973% | 377.0 | 372.3 | unexplained |
+| MWL | 2026-06-18 | 37.19 | 373.95 | -90.0548% | 371.7 | 374.0 | unexplained |
+| MWL | 2026-06-23 | 37.07 | 372.7 | -90.0537% | 376.25 | 371.0 | unexplained |
+| MWL | 2026-06-19 | 37.44 | 375.85 | -90.0386% | 373.95 | 377.0 | unexplained |
+| MWL | 2026-06-17 | 37.1 | 371.7 | -90.0188% | 375.25 | 372.9 | unexplained |
+| MWL | 2026-06-24 | 36.73 | 367.75 | -90.0122% | 372.7 | 367.05 | unexplained |
+| TEMBO | 2026-06-24 | 54.4 | 544.45 | -90.0083% | 548.7 | 549.95 | unexplained |
+| TEMBO | 2026-06-25 | 55.4 | 554.35 | -90.0063% | 544.45 | 550.05 | unexplained |
+| TEMBO | 2026-07-10 | 55.7 | 557.35 | -90.0063% | 565.05 | 559.85 | unexplained |
+| TEMBO | 2026-07-08 | 56.6 | 566.35 | -90.0062% | 576.5 | 567.3 | unexplained |
+| TEMBO | 2026-06-18 | 57.0 | 570.35 | -90.0061% | 569.8 | 573.45 | unexplained |
+| TEMBO | 2026-07-06 | 56.7 | 567.25 | -90.0044% | 577.05 | 569.8 | simple_factor_no_fmp_split_record |
+| TEMBO | 2026-06-29 | 55.2 | 552.2 | -90.0036% | 554.35 | 554.45 | simple_factor_no_fmp_split_record |
+| TEMBO | 2026-07-01 | 58.8 | 588.15 | -90.0026% | 570.85 | 587.3 | simple_factor_no_fmp_split_record |
+| MWL | 2026-07-01 | 37.78 | 377.85 | -90.0013% | 375.75 | 378.25 | simple_factor_no_fmp_split_record |
 
-(39 in all; the JSON has every one.)
+(770 in all; the JSON has every one.)
 
