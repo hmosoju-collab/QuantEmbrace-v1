@@ -19,7 +19,7 @@ bulk call per 5 minutes (no HTTP 429).
   19 are one constant factor (1 symbol). Together 572 of 770 (74%).
 - **FMP serves other prices for some days**: 21 symbol-dates are NSE's last traded price instead of the close
   (14 symbols) and 9 are the previous close (8 symbols).
-- **168 symbol-dates (29 symbols) are unexplained** (e.g. MWL, GANGAFORGE, GENESYS-type gaps, JUSTDIAL,
+- **168 symbol-dates (29 symbols) are unexplained** (e.g. MWL, GANGAFORGE, JUSTDIAL,
   GODREJIND); as on 2026-06-15, our close matches the raw Bhavcopy CLOSE_PRICE where checked.
 - **Session dates**: FMP dates all 19 sessions correctly. On 2026-06-26, a CONFIRMED non-session in calendar v1,
   FMP still serves 31 `.NS` rows — FMP's date cannot be taken alone as proof of a session.
