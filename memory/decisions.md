@@ -3015,3 +3015,302 @@ NAV ₹1,000,000 both books).
   `--end 2025-12-31`; a bare cadence invocation silently skips 2026 catch-up. Fixed
   operationally today with explicit `--start 2026-07-08 --end 2026-07-14`; consider
   defaulting `--end` to today.
+
+---
+
+## ADR-043: Offline Advisory AI Research Layer (`qe.ai`) — TradingAgents-Inspired, Engine-Isolated (2026-09-25)
+
+**Status:** Approved (operator, 2026-09-25) — Phases 0–5 authorised; 6–10 design-only ·
+**Branch:** `feature/hybrid-ai-research` · **Design:** `docs/architecture/hybrid-ai-system.md`
+
+### Context
+
+The operator asked for a hybrid AI + systematic research platform inspired by
+TauricResearch/TradingAgents (LLM analyst team → bull/bear debate → trader → risk debate →
+portfolio manager). Constraints from the existing canon: RA-1 F-4 cut `ai_engine` from the
+hot path (ADR-037); `qe` is the primary engine and v1 is frozen (ADR-038); the governance wall
+(backtesting recommends, GenAI explains, humans promote) is non-negotiable; ADR-042 showed
+that any new `RunConfig` field moves every config hash and strands the paper books.
+Reconnaissance (`docs/architecture/current-state.md`) found: `services/ai_engine` HMM/GBT
+are untrained stubs; the lake is prices-only (no news/fundamentals/sentiment); a dormant
+Bedrock GenAI layer exists in `services/backtesting/genai/`.
+
+### Decision
+
+1. **New package `qe/ai/`, offline and advisory.** Own entry point `python -m qe.ai`; the
+   `qe` CLI and every trading module (`qe.engine`, `qe.execution`, `qe.risk`, `qe.strategy`,
+   `qe.killswitch`, `qe.live_gate`, `qe.cli`, `qe.research`) are untouched and never import
+   it; `qe.ai` imports only an allowlist (`qe.config`, `qe.journal`, `qe.data.*`,
+   `qe.strategy.base`, `qe.universe`, `qe.clock`, `qe.version`). Enforced by AST + fresh-
+   interpreter tests.
+2. **Structured outputs only.** `ResearchSignal` v1 (`research_signal/1`), per-component
+   status; the LLM returns scores + evidence IDs, code attaches evidence and timestamps.
+3. **Tools are called by code**, read-only, point-in-time (`Context.at`), no LLM-directed tool
+   calling. No-data agents (fundamental/news/sentiment) return UNAVAILABLE with zero LLM calls.
+4. **Contamination rule.** An LLM evaluated at a date ≤ its knowledge cutoff (+90d guard) has
+   seen the future; such signals are flagged (computed, never claimed) and never carry weight.
+   **Historical backtests of AI scores are not evidence**; AI can earn weight only via
+   pre-registered forward (post-cutoff) shadow accrual (P6/P10).
+5. **Deterministic fusion, default `AI_ADVISORY` with AI weight 0** — the fused decision equals
+   the engine's own pick; the AI recommendation is reported next to it, never merged. WEIGHTED
+   (cap 0.20) / EXPERIMENTAL (cap 0.50) allowed only in `study` context. Hard risk flags
+   always REJECT. AI alone never decides.
+6. **Own configs, own hash** (`configs/qe_ai_research.yaml`, `configs/research_fusion.yaml`,
+   hashed with `exclude_none`) — `RunConfig` is not modified, so no config-hash drift.
+7. **LLM backend:** provider protocol; Bedrock Converse adapter (lazy boto3, IAM, no API key)
+   ported from the dormant genai layer's pattern (not imported); deterministic fake LLM for all
+   tests; real spend requires `--allow-llm-spend` and is out of scope until P10.
+8. **No new dependencies.** No LangGraph/LangChain; no TradingAgents code copied (clean-room).
+9. **Writes confined** to `journals/ai/`, `reports/qe-ai/`, `backtest-data/ai_cache/`; never
+   `reports/qe/` or `journals/paper-*` (live-gate / forward-gate evidence).
+
+### Consequences
+
+- Phases 0–5 deliver plumbing (safety, governance, traceability) — **not an edge**. With a
+  price-only lake the analysts re-describe what the factor model already sees.
+- `services/ai_engine` and `services/backtesting/genai` stay as-is (v1 frozen / lab dormant).
+- Current-state findings F-1…F-14 are documented only; F-11 (no-gates-passes) and F-12
+  (family count not persisted) must be fixed before P6 hypothesis generation.
+- CI does not run `tests/qe` (F-13), so boundary tests are enforced locally only until a
+  separately-approved CI change.
+
+---
+
+## ADR-034 correction note — regime overlay re-measured point-in-time (F-10, 2026-09-25)
+
+**Status:** Recorded · **Source:** `docs/architecture/current-state.md §10a` F-10, commit `c73fa19`.
+
+The ADR-034 addendum's "200d regime overlay HURTS" evidence used a market proxy ranked on
+**total-period** turnover (`regime_series` in `run_delivery_walkforward.py` / `qe/research/wf_v1.py`) —
+look-ahead. Re-measured on the real lake with `qe.research.regime.pit_regime_series` (walk-forward
+session `delivery-wf-20260925T215825Z-f45157455211`, snapshot `ds-e3d57f81dbab9cb8`, engine and v1
+headline numbers reproduced exactly):
+
+- **Delivery book: decision unchanged.** Overlay (PIT) Sharpe 1.20 vs 1.41 without (look-ahead
+  version said 1.17); CAGR 16.5% vs 23.7%; MaxDD −14.2% vs −22.2%; 18 cash months. Overlay stays
+  NOT adopted for the delivery book.
+- **EW benchmark leg: conclusion reverses.** PIT overlay improves the market proxy (Sharpe 0.99 →
+  1.16, MaxDD −25.8% → −17.5%); the look-ahead version showed it hurting (0.94). Any general claim
+  that a 200d trend filter "hurts" on this data was contaminated. This does not reopen the overlay
+  for the delivery book; a market-exposure overlay would need its own pre-registered study.
+- The verbatim v1 function is kept unchanged as a parity anchor and is labelled look-ahead in
+  every walk-forward report; the PIT rows are the evidence.
+
+---
+
+## ADR-043 addendum — Phase 6 delivered + findings triage (2026-09-25)
+
+**Status:** Implemented (operator-approved "proceed with recommended") · **Branches:**
+`fix/findings-triage` (off `dev`, one commit per fix) merged into `feature/hybrid-ai-research`.
+
+- **Findings triage** (`docs/architecture/current-state.md §10a`): fixed F-1 (paper_trade must be a
+  JSON boolean at every signal boundary — Phase 0 overstated it: a *missing* flag was already
+  refused; the real gap was null/string), F-2 (non-NSE blocked in LIVE), F-10 (point-in-time regime
+  overlay beside the leaky v1 one; see ADR-034 correction note), F-11 (ungated study = FAIL),
+  F-12 (family count persisted), F-13 (CI `test-qe` job). F-3…F-9/F-14 deferred to v1 decommission,
+  accepted as documented paper degrade, tracked, or superseded — each with its reason.
+- **iCloud:** 4,764 evicted lake files re-downloaded (`brctl download` per file — the folder form
+  does nothing); the real-lake `qe.ai` E2E then ran in 8 s.
+- **P6:** `qe.research.lifecycle` (evidence-gated, human-approved, append-only ledger; AI identities
+  refused; qe.ai cannot import it) · `qe.ai.hypotheses` (CANDIDATE drafts; code flags settled-family
+  re-proposals from `governance/research-eliminated-families.yaml`, untestable data, and the family
+  test budget) · `qe.ai.shadow` + `configs/qe_ai_shadow_gate.yaml` (forward gate on incremental IC
+  over the factor rank, mirroring the Forward Factor Gate; **committed as DRAFT — no verdict until a
+  human signs off**, which must wait for a real model + cutoff, P10).
+- **Not done:** P7–P10; the CI job has not run on GitHub (nothing pushed); the shadow gate is unsigned.
+
+---
+
+## ADR-043 addendum 2 — Phases 7–10 (2026-09-26)
+
+**Status:** P7/P8/P9 implemented; P10 built, real run blocked by the AWS account · **Report:** `docs/research/ai-research-p7-p10-report.md`
+
+- **P7** post-trade analyst: code computes every classification; the LLM writes only the lesson; reviews are stamped
+  knowable at exit close and reach later prompts only via `lessons_known_at(cutoff)` (look-ahead-safe reflection).
+- **P8** dashboard: static, HTML-escaped, CSP `default-src 'none'`, no JavaScript; shows the AI recommendation beside
+  the QuantEmbrace decision and computes nothing.
+- **P9** external text: qe.ai keeps zero network code — the downloader lives in `scripts/` and stores raw bytes;
+  curation is quarantine-first (sanitize → dual-form screen → validate → promote / hold / reject), point-in-time by
+  `knowledge_ts`, re-screened on every load; headlines only reach prompts. A test found and closed a hole where tag
+  stripping removed injection markup before the screen.
+- **P10** backend on the official Anthropic SDK Bedrock Mantle client (Opus 5.5 both tiers, operator's choice),
+  optional `requirements-ai.txt`; boto3 banned in qe.ai; `probe`; failures exit 3. **Blocked:** 404 (ap-south-1) /
+  403 not-available (us-east-1) for every Claude model on this account; $0 spent. Options recorded, not chosen:
+  enable model access, or a first-party API adapter.
+- **Unchanged:** engine, v1, required dependencies, all config hashes; shadow gate remains an unsigned DRAFT.
+
+---
+
+## ADR-043 addendum 3 — first-party Anthropic API backend (2026-09-26)
+
+**Status:** built and tested against a fake runtime; **no real call made** (no key on this machine) · **Report:** `docs/research/ai-research-p7-p10-report.md` addendum 2
+
+- **Decision (operator-approved):** add `backend: anthropic` as a second real backend behind the same `LLMClient` protocol, so an
+  Anthropic API key can unblock P10 while the AWS account is not entitled to Claude on Bedrock.
+- **Shape:** the Messages-API mapping (no sampling params, explicit `effort`, no tools, SDK `max_retries=0`, `type:status`-only
+  errors, refusal → BLOCKED) lives once in `qe/ai/llm/messages.py` and imports no SDK; `BedrockLLM` / `AnthropicLLM` are thin
+  subclasses that build their client lazily. Same `--allow-llm-spend`, budget, breaker, cache, probe and contamination rules.
+- **Credentials:** resolved by the SDK (`ANTHROPIC_API_KEY` / `ant auth login`); `qe.ai` bans `os.environ`, so it cannot read or
+  log a key. Boundary: `anthropic` importable in exactly two files; `boto3`/`botocore` still banned; no config hash moved.
+- **Unchanged:** engine, v1, required dependencies, the unsigned DRAFT shadow gate. **Still true:** no real model output exists.
+
+---
+
+## ADR-044 … ADR-053: FMP Ultimate as an Additional Data Provider — Multi-Provider Lake Extension (2026-12-21)
+
+**Status:** Approved (operator, 2026-12-21) — **design approved; nothing built, nothing ingested** ·
+**Design:** `docs/fmp/01`–`14` (target architecture `07`, full records with alternatives/trade-offs `13`) ·
+**Evidence:** `docs/fmp/05-fmp-api-verification-results.md` (393-call probe + lake cross-check, run
+`backtest-data/raw/fmp_probe/ingest=20261221T051723Z`) · **Backlog:** `docs/fmp/14-implementation-roadmap.md`
+
+### Context
+
+The operator holds an FMP (Financial Modeling Prep) Ultimate subscription that the platform did not use.
+Discovery found: the research lake is prices-only (no fundamentals, no sourced corporate actions, no index
+membership); it is ticker-keyed with `isin` null from 2019 and no symbol history; the US lake is 97
+survivorship-selected symbols from free sources; there is no PostgreSQL, DuckDB, MinIO or scheduler in the
+repo. A controlled probe then established what FMP actually returns: Indian statements carry **no usable
+publication date** (`filingDate` == period end); EOD history is capped at 5,000 rows per call; FMP's
+"non-split-adjusted" series is not raw for RELIANCE (constant 0.923 factor before 2023-07-20); FMP `splits`
+matched our CA ledger 4/4; 13F/insider/ESG/news/as-reported are empty for Indian names; US statements have
+real filing dates back ~40 years. The probe also exposed gaps in our own corrected lake (Aug–Oct 2019
+weekdays, weekend special sessions, non-EQ-series periods).
+
+### Decisions
+
+- **ADR-044 — FMP joins the existing lake as an additional provider.** No second lake. New tables beside
+  the existing ones under `backtest-data/`; no existing file, path, schema or snapshot is modified.
+- **ADR-045 — Provider precedence is per dataset, not global.** NSE Bhavcopy stays the Indian price source;
+  Zerodha stays the Indian intraday/streaming source; FMP is primary for US reference data, corporate
+  actions, fundamentals and S&P 500 membership, and a cross-check for NSE prices. Disagreements are
+  reported, never auto-resolved. (Table: `docs/fmp/07` §5.)
+- **ADR-046 — FMP is LOW trust until promoted per dataset.** Raw responses land in `quarantine/fmp/`. Each
+  dataset has an entry in `governance/providers/fmp-datasets.yaml` with a trust state; promotion to the lake
+  _(implementation note, E09-S5, 2026-12-21: built as `fmp-datasets.toml` — the provider package is
+  standard-library-only, as for the catalog; an approval also pins the gate report's SHA-256)_
+  needs a passing gate report and a named human approval. **Indian fundamentals are `RESEARCH_ONLY` and not
+  backtest-eligible.**
+- **ADR-047 — No PostgreSQL, no MinIO.** Job state, checkpoints and the usage ledger are files; storage is
+  the local filesystem in the S3 key layout; DuckDB is permitted as an optional read-only query library.
+  Revisit on a second writer, a second machine, or a UI that needs queries.
+- **ADR-048 — One provider contract (`plan` / `fetch` / `validate` / `curate`); existing downloaders are
+  left alone.** FMP is the first implementation; NSE and Zerodha downloaders are not migrated. Network code
+  stays out of `qe/` and `qe.ai`.
+- **ADR-049 — Instrument identity = ISIN + venue with validity dates.** A new instrument master
+  (`lake/reference/instruments/`); loaders join to it. The lake is not rewritten. NSE's master is primary
+  for Indian rows; FMP fills gaps and never replaces an NSE-master value.
+- **ADR-050 — Point-in-time by construction.** Every fundamentals row carries a derived `available_at`
+  with a quality tier (`FILED` / `ANNOUNCED` / `FIRST_SEEN` / `ESTIMATED` / `NONE`); ineligible rows are
+  refused by default; revisions are stored as rows; raw responses are never deleted; a periodic re-pull
+  measures silent revision (first one due ~2027-01-20). `available_at` is never copied from period end.
+- **ADR-051 — FMP US prices go to a new versioned root** (`lake_v2/us-fmp-v1`), only if a validation gate
+  passes. Existing books keep their root; switching any book is a separate, human-approved config change.
+- **ADR-052 — Delivery order: US first, India in support roles.** Adapter → global reference + instrument
+  master → US actions/membership/fundamentals → US prices → Indian splits/dividends → Indian fundamentals
+  (research-only). Each wave ends with a gate report and stops for approval.
+- **ADR-053 — Licence scope: personal research only until the operator has read FMP's terms.** No display
+  to others, no redistribution, no FMP data committed to the repo. **Open:** the operator's dated note of
+  the terms as read (story E04-S1) has not been added yet.
+
+### Consequences
+
+- No new service, no new recurring cost; local disk grows by an estimated 4–5 GB over the planned waves.
+- Indian fundamentals cannot enter a backtest until joined to NSE results-announcement dates.
+- Two ingestion styles coexist (per-source scripts and the provider package) until there is a reason to
+  converge.
+- Governance unchanged: backtesting recommends, a human promotes; this work changes no paper or live
+  trading behaviour and makes no strategy eligible for anything. Live remains BLOCKED.
+
+### Explicitly not decided
+
+Moving the NSE factor books off the legacy lake · moving `backtest-data/` out of the iCloud-synced folder ·
+issuing a calendar v2 for the 64 uncertain dates · any change to strategy eligibility or trading behaviour.
+
+## ADR-054: Corporate-actions key gains `action_seq` (schema 2) (2026-12-22)
+
+**Status:** Taken by the orchestrator under the operator's approval of all remaining FMP stories (2026-12-22); for
+the operator's review with the E12-S2 gate reports · **Evidence:** `docs/fmp/evidence/E12-S2-corporate-actions-preview.md`
+
+**Context.** E08-S2 keyed `reference/corporate_actions` on (`instrument_id`, `action_type`, `ex_date`). Two distinct
+actions of one type on one ex-date (a regular and an extra dividend the provider does not mark special, or two
+histories merged under one ticker) would collide.
+
+**Decision.** `CORPORATE_ACTIONS` is `schema_version = 2` with a required `action_seq` (int64, ≥ 0); key =
+(`instrument_id`, `action_type`, `ex_date`, `action_seq`). Rows whose mapped fields are all equal collapse to one
+and are counted. Distinct same-type rows on one ex-date are numbered 0, 1, … ordered by `cash_amount`,
+`ratio_numerator`, `ratio_denominator`, `record_date`, `payment_date`, `announcement_date`, `raw_ref` (empty
+first). No version-1 build was ever written. A new `reference/earnings_events` table (v1, key `instrument_id`,
+`event_date`) is added beside it.
+
+**Consequences.** A price adjuster applies every row of an ex-date. A row with `action_seq > 0` is worth reading
+(none in the 2026-12-22 previews). FMP's `splitType` decides the action type (split/consolidation/bonus/demerger/
+rights); `cash_amount` is FMP's declared `dividend`, not the split-restated `adjDividend`.
+
+## ADR-055: Resolver-bound curators, one build-all order, and dress rehearsals (2026-12-22)
+
+**Status:** Taken by the orchestrator (2026-12-22); for the operator's review · **Code:**
+`services/backtesting/providers/fmp/curators.py` (`all_curators`, `LakeCurators`),
+`services/backtesting/instrument_resolver.py`, `scripts/backtest/fmp_build_all.py`
+
+**Decisions.**
+- **A curator that maps provider symbols to instrument ids is built over one instrument-master build**, and that
+  build id is part of its version (`<n>+resolver=<rules>+instruments=<build>`), so of every build id it writes; the
+  resolver's matching rules are versioned too (`RESOLVER_RULES`). A different master or rule set
+  gives a different build; nothing is silently remapped. The default adapter binds to the newest master build in
+  its data root, on first use (the provider package stays standard-library-only at import).
+- **Symbols that do not resolve are counted and reported, never stored** with a guessed id.
+- **Tables fed by several datasets are partitioned `dataset=<name>`**, so each dataset's builds, approvals and
+  snapshots stay separate (corporate actions, earnings, fundamentals, index membership).
+- **India twins.** Per-symbol datasets that serve both markets are split (`splits`/`splits_in`, …), so the
+  registry approves each market separately; `plan` refuses a symbol whose suffix does not fit the dataset's market.
+- **One promotion order** (`fmp_build_all.py run`): reference tables (membership on the base master) → US
+  instrument extension → membership again on the extension → corporate actions, earnings, fundamentals, prices.
+  Refusals are reported and skipped, never forced.
+- **Dress rehearsals** run the whole order in a scratch data root against a scratch registry whose placeholder
+  approvals are signed `DRESS REHEARSAL - not an approval`. The script refuses the real data folder with any
+  registry but the real one, refuses any registry carrying rehearsal approvals there, and never writes a
+  rehearsal registry under `governance/`. A rehearsal is evidence that the machinery works, never an approval.
+
+**Unchanged.** Only a person approves a gate report in `governance/providers/fmp-datasets.toml`; `promote` stays
+the only path into a lake root; nothing in `qe` reads these tables until a loader story says so.
+
+### ADR-055 addendum — independent review and fixes (2026-12-22)
+
+An independent read-only review of the round found 1 CRITICAL, 3 HIGH and 4 MEDIUM issues; all CRITICAL/HIGH and three
+MEDIUM are fixed with tests:
+- **CRITICAL — a rehearsal registry could promote into the real lake through `fmp_ingest.py promote`.** Fixed in the
+  shared path: `promote()` refuses `approved_by = REHEARSAL_APPROVER` (now in `providers/registry.py`) unless the
+  caller passes `allow_rehearsal`; `FmpAdapter.promote` refuses the repository's data folder with any registry but
+  `governance/providers/fmp-datasets.toml`, and refuses a rehearsal adapter there outright.
+- **HIGH — `qe` pinned reads did not recompute the snapshot id**, so a consistently edited manifest passed. Fixed in
+  `qe/data/pinned_build.py` only. The same check in the engine-wide `qe/data/snapshot.load_manifest` is
+  recommended and **left to the operator** (it touches every `qe study`/`paper` run).
+- **HIGH — price bars took a strict (dated) instrument id outside its dates**: resolved per bar; uncovered bars
+  dropped and counted (price curator v4).
+- **HIGH — tickers a company renamed INTO lost the company's earlier history**: the resolver treats such a row's
+  company as valid from its listing date (ticker-validity queries unchanged). Resolver rules are now versioned
+  (`RESOLVER_RULES = "2"`, in every resolver-bound curator version).
+- **MEDIUM — fixed:** curators' drop reports are stored as `curation` in `_build.json`; S&P 500 readers must choose
+  `include_unknown_start` explicitly; rehearsal/preview builds and instruments built from such evidence need an
+  explicit opt-in in the `qe` loaders. **Open:** FMP may serve restated values under the original filing date
+  (FILED revision 0 could be a lookahead) — US statements are proposed not backtest-eligible until checked.
+
+### ADR-055 addendum 2 — operator decisions of 2026-12-22 (evening)
+
+- **Engine-wide snapshot-id check (approved).** `qe.data.snapshot.load_manifest` now recomputes the id from the
+  manifest's file entries (`snapshot_id_for`, shared with `create_snapshot`) and refuses a manifest that does not
+  hash to its id or records another id. Before the change all 36 manifests on disk recomputed correctly, and both
+  config-pinned snapshots (`ds-55f743b2f32a4243`, `ds-489a0e7d52277b1c`) load and verify; tests/qe green.
+- **Bulk pacing (approved).** Catalog key `min_interval_s` (0–3600 s): the adapter spaces a dataset's requests at
+  `max(pace, min_interval_s)`. `eod_bulk` and `income_statement_bulk` are set to 300 s. A 429 still stops the job.
+- **Also approved:** NSE calendar v2 (conservative option; the FMP-located sessions stay UNVERIFIED — the full
+  option is a governance change), corporate-actions ledger v2 (NSE primary, FMP corroboration only), an SEC EDGAR
+  restatement check of FMP's US statements, and restoring the 2026 SPY/TLT/GLD bars. None of these switches a
+  consumer (`qe` configs, the corrected-lake build) to a new version; that stays a separate decision.
+
+- **SEC restatement check run (2026-12-22, operator-approved, 60 requests, 203 MB):** verdict
+  **LOOKAHEAD_MATERIAL** — 2.5% of 24,033 comparable FILED values are later restatements served under the original
+  filing date (rule ≤ 1% pooled, ≤ 2% per item); worst: revenue 5.8%, operating income 5.2%, gross profit 3.8%, net
+  income 3.1%; median 364 days early. US statement builds stay `backtest_eligible = false`. Ways out (each a new
+  curator/build version and a person's decision): re-date restated periods from SEC filings, serve SEC first-filed
+  values for core items, or restrict eligibility to items under the rule (balance-sheet totals ≈ 0.5%).

@@ -1,0 +1,743 @@
+{
+  "bse_only_candidates": {
+    "bse_only": [
+      {
+        "actively_trading": true,
+        "fmp_symbols_for_isin": [
+          "ACML.BO"
+        ],
+        "in_nse_equity_master": false,
+        "ipo_date": "2016-10-17",
+        "is_etf": false,
+        "is_fund": false,
+        "isin": "INE427V01013",
+        "name": "Aditya Consumer Marketing Limited",
+        "symbol": "ACML.BO"
+      },
+      {
+        "actively_trading": true,
+        "fmp_symbols_for_isin": [
+          "ALPHAIND.BO"
+        ],
+        "in_nse_equity_master": false,
+        "ipo_date": "2023-07-14",
+        "is_etf": false,
+        "is_fund": false,
+        "isin": "INE0NZF01019",
+        "name": "Alphalogic Industries Ltd.",
+        "symbol": "ALPHAIND.BO"
+      },
+      {
+        "actively_trading": true,
+        "fmp_symbols_for_isin": [
+          "ARISE.BO"
+        ],
+        "in_nse_equity_master": false,
+        "ipo_date": "2010-09-17",
+        "is_etf": false,
+        "is_fund": false,
+        "isin": "INE190D01015",
+        "name": "Arihant's Securities Ltd.",
+        "symbol": "ARISE.BO"
+      },
+      {
+        "actively_trading": true,
+        "fmp_symbols_for_isin": [
+          "BHILSPIN.BO"
+        ],
+        "in_nse_equity_master": false,
+        "ipo_date": "2002-01-07",
+        "is_etf": false,
+        "is_fund": false,
+        "isin": "INE436C01014",
+        "name": "Bhilwara Spinners Limited",
+        "symbol": "BHILSPIN.BO"
+      },
+      {
+        "actively_trading": true,
+        "fmp_symbols_for_isin": [
+          "CAPFIN.BO"
+        ],
+        "in_nse_equity_master": false,
+        "ipo_date": "2015-07-07",
+        "is_etf": false,
+        "is_fund": false,
+        "isin": "INE960C01013",
+        "name": "Capfin India Limited",
+        "symbol": "CAPFIN.BO"
+      },
+      {
+        "actively_trading": false,
+        "fmp_symbols_for_isin": [
+          "CINERAD.BO",
+          "GTTDATA.BO"
+        ],
+        "in_nse_equity_master": false,
+        "ipo_date": "",
+        "is_etf": false,
+        "is_fund": false,
+        "isin": "INE959B01017",
+        "name": "Cinerad Communications Limited",
+        "symbol": "CINERAD.BO"
+      },
+      {
+        "actively_trading": false,
+        "fmp_symbols_for_isin": [
+          "CRESSAN.BO"
+        ],
+        "in_nse_equity_master": false,
+        "ipo_date": "2003-12-30",
+        "is_etf": false,
+        "is_fund": false,
+        "isin": "INE716D01033",
+        "name": "Cressanda Solutions Limited",
+        "symbol": "CRESSAN.BO"
+      },
+      {
+        "actively_trading": true,
+        "fmp_symbols_for_isin": [
+          "DIKSAT.BO"
+        ],
+        "in_nse_equity_master": false,
+        "ipo_date": "2016-10-18",
+        "is_etf": false,
+        "is_fund": false,
+        "isin": "INE942P01013",
+        "name": "Diksat Transworld Limited",
+        "symbol": "DIKSAT.BO"
+      },
+      {
+        "actively_trading": true,
+        "fmp_symbols_for_isin": [
+          "GENESIS.BO"
+        ],
+        "in_nse_equity_master": false,
+        "ipo_date": "2011-11-18",
+        "is_etf": false,
+        "is_fund": false,
+        "isin": "INE194N01016",
+        "name": "CCME Global Ltd",
+        "symbol": "GENESIS.BO"
+      },
+      {
+        "actively_trading": true,
+        "fmp_symbols_for_isin": [
+          "GTNINDS.BO"
+        ],
+        "in_nse_equity_master": false,
+        "ipo_date": "2000-08-11",
+        "is_etf": false,
+        "is_fund": false,
+        "isin": "INE537A01013",
+        "name": "GTN Industries Limited",
+        "symbol": "GTNINDS.BO"
+      },
+      {
+        "actively_trading": true,
+        "fmp_symbols_for_isin": [
+          "INDAG.BO"
+        ],
+        "in_nse_equity_master": false,
+        "ipo_date": "2024-12-30",
+        "is_etf": false,
+        "is_fund": false,
+        "isin": "INE802D01023",
+        "name": "Indag Rubber Limited",
+        "symbol": "INDAG.BO"
+      },
+      {
+        "actively_trading": true,
+        "fmp_symbols_for_isin": [
+          "ISTRNETWK.BO"
+        ],
+        "in_nse_equity_master": false,
+        "ipo_date": "2011-07-07",
+        "is_etf": false,
+        "is_fund": false,
+        "isin": "INE532B01020",
+        "name": "iStreet Network Limited",
+        "symbol": "ISTRNETWK.BO"
+      },
+      {
+        "actively_trading": false,
+        "fmp_symbols_for_isin": [
+          "JPTRLES.BO"
+        ],
+        "in_nse_equity_master": false,
+        "ipo_date": "2000-04-07",
+        "is_etf": false,
+        "is_fund": false,
+        "isin": "INE990E01016",
+        "name": "Jupiter Industries & Leasing L",
+        "symbol": "JPTRLES.BO"
+      },
+      {
+        "actively_trading": true,
+        "fmp_symbols_for_isin": [
+          "KESAR.BO"
+        ],
+        "in_nse_equity_master": false,
+        "ipo_date": "2022-07-12",
+        "is_etf": false,
+        "is_fund": false,
+        "isin": "INE0L1C01019",
+        "name": "Kesar India Ltd.",
+        "symbol": "KESAR.BO"
+      },
+      {
+        "actively_trading": true,
+        "fmp_symbols_for_isin": [
+          "KVFORGE.BO"
+        ],
+        "in_nse_equity_master": false,
+        "ipo_date": "2024-12-30",
+        "is_etf": false,
+        "is_fund": false,
+        "isin": "INE013J01016",
+        "name": "Krishanveer Forge Ltd.",
+        "symbol": "KVFORGE.BO"
+      },
+      {
+        "actively_trading": true,
+        "fmp_symbols_for_isin": [
+          "MADHUDIN.BO"
+        ],
+        "in_nse_equity_master": false,
+        "ipo_date": "2024-12-30",
+        "is_etf": false,
+        "is_fund": false,
+        "isin": "INE469C01023",
+        "name": "Madhusudan Industries Limited",
+        "symbol": "MADHUDIN.BO"
+      },
+      {
+        "actively_trading": true,
+        "fmp_symbols_for_isin": [
+          "MERCURYLAB.BO"
+        ],
+        "in_nse_equity_master": false,
+        "ipo_date": "2015-02-25",
+        "is_etf": false,
+        "is_fund": false,
+        "isin": "INE947G01011",
+        "name": "Mercury Laboratories Limited",
+        "symbol": "MERCURYLAB.BO"
+      },
+      {
+        "actively_trading": false,
+        "fmp_symbols_for_isin": [
+          "NAVIGANT.BO"
+        ],
+        "in_nse_equity_master": false,
+        "ipo_date": "2024-12-30",
+        "is_etf": false,
+        "is_fund": false,
+        "isin": "INE364T01012",
+        "name": "Navigant Corporate Advisors Limited",
+        "symbol": "NAVIGANT.BO"
+      },
+      {
+        "actively_trading": true,
+        "fmp_symbols_for_isin": [
+          "NIYOGIN.BO"
+        ],
+        "in_nse_equity_master": false,
+        "ipo_date": "2014-11-17",
+        "is_etf": false,
+        "is_fund": false,
+        "isin": "INE480D01010",
+        "name": "Niyogin Fintech Limited",
+        "symbol": "NIYOGIN.BO"
+      },
+      {
+        "actively_trading": true,
+        "fmp_symbols_for_isin": [
+          "PACIFICI.BO"
+        ],
+        "in_nse_equity_master": false,
+        "ipo_date": "2009-05-25",
+        "is_etf": false,
+        "is_fund": false,
+        "isin": "INE883C01025",
+        "name": "Pacific Industries Limited",
+        "symbol": "PACIFICI.BO"
+      },
+      {
+        "actively_trading": true,
+        "fmp_symbols_for_isin": [
+          "PHOTON.BO"
+        ],
+        "in_nse_equity_master": false,
+        "ipo_date": "2010-04-19",
+        "is_etf": false,
+        "is_fund": false,
+        "isin": "INE107J01016",
+        "name": "Inference Platforms Limited",
+        "symbol": "PHOTON.BO"
+      },
+      {
+        "actively_trading": true,
+        "fmp_symbols_for_isin": [
+          "PROCLB.BO"
+        ],
+        "in_nse_equity_master": false,
+        "ipo_date": "2011-06-10",
+        "is_etf": false,
+        "is_fund": false,
+        "isin": "INE438C01010",
+        "name": "Pro CLB Global Ltd.",
+        "symbol": "PROCLB.BO"
+      },
+      {
+        "actively_trading": true,
+        "fmp_symbols_for_isin": [
+          "RAMGOPOLY.BO"
+        ],
+        "in_nse_equity_master": false,
+        "ipo_date": "1998-12-30",
+        "is_etf": false,
+        "is_fund": false,
+        "isin": "INE410D01017",
+        "name": "Ramgopal Polytex Limited",
+        "symbol": "RAMGOPOLY.BO"
+      },
+      {
+        "actively_trading": true,
+        "fmp_symbols_for_isin": [
+          "RISHDIGA.BO"
+        ],
+        "in_nse_equity_master": false,
+        "ipo_date": "2024-12-30",
+        "is_etf": false,
+        "is_fund": false,
+        "isin": "INE864D01015",
+        "name": "Rishabh Digha Steel and Allied Products Limited",
+        "symbol": "RISHDIGA.BO"
+      },
+      {
+        "actively_trading": true,
+        "fmp_symbols_for_isin": [
+          "SAMBANDAM.BO"
+        ],
+        "in_nse_equity_master": false,
+        "ipo_date": "2002-02-05",
+        "is_etf": false,
+        "is_fund": false,
+        "isin": "INE304D01012",
+        "name": "Sambandam Spinning Mills Limited",
+        "symbol": "SAMBANDAM.BO"
+      },
+      {
+        "actively_trading": true,
+        "fmp_symbols_for_isin": [
+          "SHKARTP.BO"
+        ],
+        "in_nse_equity_master": false,
+        "ipo_date": "2024-12-30",
+        "is_etf": false,
+        "is_fund": false,
+        "isin": "INE538D01015",
+        "name": "Shree Karthik Papers Limited",
+        "symbol": "SHKARTP.BO"
+      },
+      {
+        "actively_trading": true,
+        "fmp_symbols_for_isin": [
+          "SKRABUL.BO"
+        ],
+        "in_nse_equity_master": false,
+        "ipo_date": "2010-05-05",
+        "is_etf": false,
+        "is_fund": false,
+        "isin": "INE561E01015",
+        "name": "Shukra Bullions Limited",
+        "symbol": "SKRABUL.BO"
+      },
+      {
+        "actively_trading": true,
+        "fmp_symbols_for_isin": [
+          "SRMENERGY.BO"
+        ],
+        "in_nse_equity_master": false,
+        "ipo_date": "2007-01-05",
+        "is_etf": false,
+        "is_fund": false,
+        "isin": "INE173J01018",
+        "name": "SRM Energy Limited",
+        "symbol": "SRMENERGY.BO"
+      },
+      {
+        "actively_trading": true,
+        "fmp_symbols_for_isin": [
+          "SUPERBAK.BO"
+        ],
+        "in_nse_equity_master": false,
+        "ipo_date": "2024-12-30",
+        "is_etf": false,
+        "is_fund": false,
+        "isin": "INE897A01011",
+        "name": "Super Bakers (India) Limited",
+        "symbol": "SUPERBAK.BO"
+      },
+      {
+        "actively_trading": false,
+        "fmp_symbols_for_isin": [
+          "TECHCON.BO"
+        ],
+        "in_nse_equity_master": false,
+        "ipo_date": "2003-03-26",
+        "is_etf": false,
+        "is_fund": false,
+        "isin": "INE881P01013",
+        "name": "Technojet Consultants Ltd.",
+        "symbol": "TECHCON.BO"
+      },
+      {
+        "actively_trading": true,
+        "fmp_symbols_for_isin": [
+          "TRIVENIENT.BO"
+        ],
+        "in_nse_equity_master": false,
+        "ipo_date": "2014-07-31",
+        "is_etf": false,
+        "is_fund": false,
+        "isin": "INE916P01025",
+        "name": "Triveni Enterprises Ltd",
+        "symbol": "TRIVENIENT.BO"
+      },
+      {
+        "actively_trading": true,
+        "fmp_symbols_for_isin": [
+          "VAARAD.BO"
+        ],
+        "in_nse_equity_master": false,
+        "ipo_date": "2024-12-30",
+        "is_etf": false,
+        "is_fund": false,
+        "isin": "INE418B01048",
+        "name": "Vaarad Ventures Limited",
+        "symbol": "VAARAD.BO"
+      },
+      {
+        "actively_trading": true,
+        "fmp_symbols_for_isin": [
+          "VISAGAR.BO"
+        ],
+        "in_nse_equity_master": false,
+        "ipo_date": "2024-12-30",
+        "is_etf": false,
+        "is_fund": false,
+        "isin": "INE309H01038",
+        "name": "Visagar Financial Services Limited",
+        "symbol": "VISAGAR.BO"
+      }
+    ],
+    "isin_checked_with_search_isin": 33,
+    "isin_in_nse_equity_master": 3,
+    "not_bse_only": [
+      "08GPG.BO: ETF or fund",
+      "AXISPEGP.BO: ETF or fund",
+      "ELANTAS.BO: ISIN in NSE master",
+      "FINOLEXIND.BO: ISIN in NSE master",
+      "HDFCSML250.BO: ETF or fund",
+      "MOLOWVOL.BO: ETF or fund",
+      "SEJAL.BO: ISIN in NSE master"
+    ],
+    "profiles": 40,
+    "with_isin": 40
+  },
+  "delisted_companies": {
+    "delisted_date": {
+      "newest": "2026-12-30",
+      "oldest": "1970-01-01"
+    },
+    "duplicate_symbol_date_rows": 232,
+    "indian_by_exchange": {
+      "BSE": 239,
+      "NSE": 296
+    },
+    "indian_delisted_date": {
+      "newest": "2026-12-08",
+      "oldest": "2016-03-23"
+    },
+    "indian_rows": 535,
+    "indian_sample": [
+      "MAHSCOOTER.NS 2026-12-08",
+      "ROML.NS 2026-12-07",
+      "ROML.BO 2026-12-07",
+      "LAL.NS 2026-11-27",
+      "ELPROINTL.BO 2026-11-25",
+      "NOVARTIND.NS 2026-11-04",
+      "NOVARTIND.BO 2026-11-04",
+      "ABCOTS.NS 2026-11-02"
+    ],
+    "pages_with_rows": 175,
+    "requests": 175,
+    "rows": 17455,
+    "rows_by_decade": {
+      "1970s": 1,
+      "2000s": 19,
+      "2010s": 719,
+      "2020s": 16716
+    },
+    "top_exchanges": [
+      [
+        "NASDAQ",
+        4495
+      ],
+      [
+        "OTC",
+        2609
+      ],
+      [
+        "NYSE",
+        1650
+      ],
+      [
+        "LSE",
+        1453
+      ],
+      [
+        "ASX",
+        814
+      ],
+      [
+        "AMEX",
+        713
+      ],
+      [
+        "TSX",
+        614
+      ],
+      [
+        "JPX",
+        411
+      ],
+      [
+        "TSXV",
+        380
+      ],
+      [
+        "CNQ",
+        374
+      ],
+      [
+        "XETRA",
+        373
+      ],
+      [
+        "PAR",
+        311
+      ]
+    ]
+  },
+  "economic_indicators": {
+    "CPI from=2000-01-01 to=2026-12-21": {
+      "newest": "2026-11-01",
+      "oldest": "2026-01-01",
+      "rows": 11
+    },
+    "GDP from=1985-01-01 to=1990-12-31": {
+      "newest": "1990-10-01",
+      "oldest": "1990-01-01",
+      "rows": 4
+    },
+    "GDP from=2000-01-01 to=2026-12-21": {
+      "newest": "2026-07-01",
+      "oldest": "2026-01-01",
+      "rows": 3
+    },
+    "GDP from=2005-01-01 to=2010-12-31": {
+      "newest": "2010-10-01",
+      "oldest": "2010-01-01",
+      "rows": 4
+    },
+    "federalFunds from=2000-01-01 to=2026-12-21": {
+      "newest": "2026-11-01",
+      "oldest": "2026-01-01",
+      "rows": 11
+    },
+    "unemploymentRate from=2000-01-01 to=2026-12-21": {
+      "newest": "2026-11-01",
+      "oldest": "2026-01-01",
+      "rows": 11
+    }
+  },
+  "eod_depth": {
+    "BHILSPIN.BO": {
+      "newest": "2026-12-21",
+      "oldest": "2002-01-07",
+      "requests": 2,
+      "rows": 6168,
+      "rows_before_2006": 1030
+    },
+    "IBM": {
+      "newest": "2006-12-29",
+      "oldest": "1962-01-02",
+      "requests": 3,
+      "rows": 11328,
+      "rows_before_2006": 11077
+    },
+    "INFY.NS": {
+      "newest": "2006-12-29",
+      "oldest": "1996-01-01",
+      "requests": 1,
+      "rows": 2733,
+      "rows_before_2006": 2486
+    },
+    "RAMGOPOLY.BO": {
+      "newest": "2026-12-21",
+      "oldest": "2018-01-01",
+      "requests": 1,
+      "rows": 1846,
+      "rows_before_2006": 0
+    },
+    "RELIANCE.BO": {
+      "newest": "2026-12-21",
+      "oldest": "1990-01-01",
+      "requests": 2,
+      "rows": 8871,
+      "rows_before_2006": 3694
+    },
+    "RELIANCE.NS": {
+      "newest": "2006-12-29",
+      "oldest": "1994-11-03",
+      "requests": 1,
+      "rows": 3132,
+      "rows_before_2006": 2885
+    },
+    "^INDIAVIX": {
+      "newest": null,
+      "oldest": null,
+      "requests": 1,
+      "rows": 0,
+      "rows_before_2006": 0
+    }
+  },
+  "india_vix": {
+    "eod_rows_for_^INDIAVIX": 0,
+    "search_name_India_VIX_rows": 0,
+    "search_symbol_VIX_indian_hits": [],
+    "search_symbol_rows": {
+      "INDIAVIX": 0,
+      "VIX": 50
+    }
+  },
+  "intraday_rows_by_week_start": {
+    "1hour": {
+      "AAPL": {
+        "2005-12-19": 35,
+        "2010-12-20": 28,
+        "2016-12-19": 35,
+        "2021-12-20": 28,
+        "2023-12-18": 35,
+        "2025-12-15": 35
+      },
+      "RELIANCE.NS": {
+        "2005-12-19": 0,
+        "2010-12-20": 0,
+        "2016-12-19": 0,
+        "2021-12-20": 0,
+        "2023-12-18": 35,
+        "2025-12-15": 35
+      }
+    },
+    "5min": {
+      "AAPL": {
+        "2005-12-19": 390,
+        "2010-12-20": 312,
+        "2016-12-19": 390,
+        "2021-12-20": 312,
+        "2023-12-18": 390,
+        "2025-12-15": 390
+      },
+      "RELIANCE.NS": {
+        "2005-12-19": 0,
+        "2010-12-20": 0,
+        "2016-12-19": 0,
+        "2021-12-20": 0,
+        "2023-12-18": 378,
+        "2025-12-15": 378
+      }
+    }
+  },
+  "spend": {
+    "budget": {
+      "calls": 700,
+      "decoded_bytes": 150000000
+    },
+    "calls": 294,
+    "decoded_bytes": 11962611,
+    "first_call_utc": "2026-12-21T21:54:12+00:00",
+    "wire_bytes": 1735587
+  },
+  "symbol_changes": {
+    "date": {
+      "newest": "2026-12-16",
+      "oldest": "1969-12-31"
+    },
+    "date_ignoring_epoch_placeholders": {
+      "newest": "2026-12-16",
+      "oldest": "1998-01-02"
+    },
+    "indian_date": {
+      "newest": "2026-12-07",
+      "oldest": "2026-02-26"
+    },
+    "indian_rows": 26,
+    "indian_sample": [
+      "2026-12-07 MAHSCOOTER.NS -> BAJAJNIV.NS",
+      "2026-12-06 ROML.NS -> RAJCC.NS",
+      "2026-11-26 LAL.NS -> MONTEIL.NS",
+      "2026-11-25 MRO-TEK.NS -> MROTEK.NS",
+      "2026-11-25 UMIYA-MRO.NS -> MROTEK.NS",
+      "2026-11-03 NOVARTIND.NS -> EVONILE.NS",
+      "2026-11-01 ABCOTS.NS -> ABCIND.NS",
+      "2026-10-29 SETFGOLD.NS -> SBIGOLD.NS"
+    ],
+    "rows": 5704,
+    "rows_by_year_last_6": {
+      "2021": 386,
+      "2022": 292,
+      "2023": 295,
+      "2024": 274,
+      "2025": 322,
+      "2026": 592
+    },
+    "rows_dated_1970_or_earlier": 1,
+    "suffix_counts": [
+      [
+        "(none)",
+        5579
+      ],
+      [
+        "NS",
+        26
+      ],
+      [
+        "TO",
+        12
+      ],
+      [
+        "ST",
+        10
+      ],
+      [
+        "L",
+        8
+      ],
+      [
+        "PA",
+        8
+      ],
+      [
+        "A",
+        7
+      ],
+      [
+        "U",
+        6
+      ]
+    ]
+  }
+}

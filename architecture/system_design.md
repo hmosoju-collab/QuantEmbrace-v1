@@ -642,6 +642,90 @@ candle-cache (DynamoDB poll)
 
 ---
 
+## Hybrid AI Research Layer — `qe.ai` (ADR-043, Advisory Only)
+
+**Status:** Phases 0–5 **implemented** 2026-09-25 on branch `feature/hybrid-ai-research` (offline,
+advisory, fake-LLM only — zero spend; **not wired to any engine path**). Phases 6–10 (forward AI
+shadow gate, post-trade analyst, dashboard, external data, real Bedrock spend) are
+`[PLANNED — not yet implemented]`. Report: `docs/research/ai-research-p0-p5-report.md`.
+**Phases 7–9 implemented 2026-09-26; Phase 10 built but blocked** (`docs/research/ai-research-p7-p10-report.md`): post-trade analyst (`python -m qe.ai post-trade`), static research dashboard, hardened NSE-announcement corpus + news tool (network only in `scripts/`), and a Bedrock backend on the official SDK with `probe` — the real run is blocked by the AWS account (Claude models return 403/404 for this account), $0 spent.
+**Phase 6 implemented 2026-09-25** (`docs/research/ai-research-p6-report.md`): strategy lifecycle ledger
+(`qe/research/lifecycle.py`, `python -m qe lifecycle` — evidence-gated, human-approved, append-only
+`governance/strategy-lifecycle.jsonl`; qe.ai cannot call it), AI hypothesis drafts (`python -m qe.ai
+hypothesize`, CANDIDATE-only), and the forward AI shadow gate (`configs/qe_ai_shadow_gate.yaml`,
+**DRAFT — unsigned**; `python -m qe.ai shadow` refuses a verdict until a human signs off).
+
+An offline, TradingAgents-inspired multi-agent research package inside the v2 engine tree
+(`qe/ai/`, entry point `python -m qe.ai`). It reads the lake point-in-time, runs analyst agents
+(technical/regime/risk; fundamental/news/sentiment are UNAVAILABLE — no data source), an
+optional bull/bear debate + critic + synthesizer, and emits typed `ResearchSignal` v1 records to
+its own journal (`journals/ai/`). A deterministic fusion layer reports the AI view **next to**
+QuantEmbrace's own decision; default `AI_ADVISORY` gives AI zero weight, so the fused decision
+equals the engine's pick. The engine never imports `qe.ai`; `qe.ai` cannot import engine, risk,
+execution, live-gate, or broker code. LLM signals dated before the model's knowledge cutoff are
+flagged as contaminated and can never carry weight — AI earns weight only via pre-registered
+forward shadow accrual (P6+, planned).
+
+Design: `docs/architecture/hybrid-ai-system.md` · boundary: `docs/architecture/ai-quant-boundary.md`
+· security: `docs/architecture/security-model.md` · look-ahead: `docs/research/lookahead-prevention.md`.
+
+---
+
+## Multi-Provider Research Data — FMP Integration (ADR-044…055) `[BUILT — 16 FMP datasets in the lake, none backtest-eligible]`
+
+**Design approved 2026-12-21. Built by 2026-12-22: the ingestion pipeline (E09), curators for 18 datasets
+(reference, corporate actions, earnings, fundamentals, US prices), the US instrument extension, the point-in-time
+research loaders and `fmp_build_all.py` (ADR-055).** In the lake (operator-approved 2026-12-22, none backtest-eligible):
+`profile_bulk` and 15 datasets from waves 2–6, plus the US instrument extension `eb4f63ce5c8022df`. US prices
+(`eod_full`) failed their gates and stay in quarantine. A full dress rehearsal (scratch root, placeholder approvals) promoted all 15
+passing datasets in 3 min 10 s.
+
+What exists — `services/backtesting/providers/` (standard-library-only, never imported by `qe`) and the
+operator command `scripts/backtest/fmp_ingest.py`:
+
+```
+plan → fetch → quarantine/fmp/dataset=/ingest_date=/   (catalog, paging past row caps, budgets, usage ledger, resume)
+     → validate → _gate_report.json/.md                (integrity, completeness, schema; PASS promotes nothing)
+     → HUMAN edits governance/providers/fmp-datasets.toml (approves ONE report by path + SHA-256)
+     → promote → <lake>/<table>/build=<id>/            (new directory only; refuses without that approval)
+     → snapshot → _snapshots/ds-*.json                 (qe.data.snapshot.create_snapshot)
+```
+
+`promote` is the only path from quarantine into a lake root. It never modifies an existing file. Curators that map
+symbols are built over one instrument-master build, whose id is part of every build id they write
+(`fmp/curators.py: LakeCurators`). `scripts/backtest/fmp_build_all.py run` promotes every approved dataset in order:
+reference → US instrument extension → membership remap → actions, earnings, fundamentals, prices. Tables:
+`reference/{fmp_delisted,fmp_symbol_changes,fmp_sp500_current}`, `reference/index_membership/dataset=`,
+`reference/corporate_actions/dataset=` (schema 2, ADR-054), `reference/earnings_events/dataset=`,
+`fundamentals/dataset=`, `lake_v2/us-fmp-v1/builds/`. Research loaders (`services/backtesting/fundamentals_loader.py`,
+`us_universe.py`) fail closed on ineligible rows; `qe/data/fundamentals.py` and `qe/data/universe.py` read them through pinned snapshots; no strategy or book uses them yet.
+
+**Instrument master (story E08-S1, built 2026-12-21, awaiting review):** `lake/reference/instruments/build=<id>/`,
+built by `scripts/backtest/build_instrument_master.py` from our own evidence only — lake directory names, the
+NSE equity master and the US universe file; no provider data. One row per listed symbol (3,809 rows for 7,246
+`symbol=` directories across `lake` and `lake_v2/nse-cal-v1`); 62.6% carry an ISIN. Validity is exact to the
+year only. Nothing reads this table yet: no `qe` loader or config refers to it.
+
+FMP (Financial Modeling Prep) is one more provider for the existing research lake under
+`backtest-data/` — not a second lake. Target shape, `[PLANNED — not yet implemented]` beyond the bronze
+landing area (`docs/fmp/07-target-data-architecture.md`):
+
+- **Bronze:** FMP raw responses in `quarantine/fmp/dataset=/ingest_date=/` (LOW trust until promoted).
+- **Silver (new tables, existing ones untouched):** `lake/reference/instruments`,
+  `lake/reference/corporate_actions`, `lake/reference/index_membership`, `lake/fundamentals`, and — only
+  if a gate passes — `lake_v2/us-fmp-v1/ohlcv`.
+- **Provider precedence is per dataset:** NSE Bhavcopy remains the Indian price source, Zerodha the Indian
+  intraday/streaming source; FMP is primary for US reference, corporate actions, fundamentals and S&P 500
+  membership, and a cross-check for NSE prices.
+- **Point-in-time:** fundamentals carry a derived `available_at` with a quality tier; Indian fundamentals
+  are research-only (FMP gives no publication date for them).
+- **No new services:** no PostgreSQL, no MinIO; file-based job state; DuckDB optional and read-only.
+
+Research-plane only. It changes no paper or live trading behaviour. Records: `memory/decisions.md`
+(ADR-044…053); backlog: `docs/fmp/14-implementation-roadmap.md`.
+
+---
+
 ## Layer 6: Infrastructure Layer
 
 ### Compute: EC2 ARM64 Auto Scaling Groups

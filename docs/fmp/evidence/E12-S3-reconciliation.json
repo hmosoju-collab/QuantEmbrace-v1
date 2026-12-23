@@ -1,0 +1,4849 @@
+{
+ "generated_utc": "2026-12-22T19:00:49Z",
+ "gate": {
+  "rule": "Of the compared ledger events with confidence HIGH, at least 90% are matched: FMP has, for the same instrument and ex-date, a share-count row whose price_factor is within 2.5% of the ledger's snapped_ratio (or same-day rows whose factors multiply to it).",
+  "threshold": 0.9,
+  "verdict": "FAIL"
+ },
+ "summary": {
+  "window": [
+   "2019-08-26",
+   "2026-09-30"
+  ],
+  "ledger_events": 249,
+  "ledger_events_in_window": 249,
+  "compared": 158,
+  "compared_high": 148,
+  "compared_medium": 10,
+  "matched_high": 130,
+  "matched_medium": 8,
+  "match_rate_high": 0.8784,
+  "match_rate_medium": 0.8,
+  "not_compared": {
+   "the instrument has no FMP symbol": 91
+  },
+  "by_kind": {
+   "DATE_MISMATCH": 1,
+   "FMP_ONLY": 566,
+   "LEDGER_ONLY": 13,
+   "MATCH": 138,
+   "RATIO_MISMATCH": 6
+  },
+  "fmp_rows": 1798,
+  "fmp_share_count_rows": 1796,
+  "fmp_share_count_rows_in_window": 711,
+  "fmp_only": 566,
+  "fmp_only_detectable": 360,
+  "requested_fmp_symbols": 2275,
+  "instruments_requested": 2275
+ },
+ "disagreements": [
+  {
+   "symbol": "BAFNAPH",
+   "ex_date": "2019-08-26",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "CONSOLIDATION 1:10, factor 10 on 2019-08-26",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "BRIGADE",
+   "ex_date": "2019-08-28",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 3:2, factor 0.666667 on 2019-08-28",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "AARON",
+   "ex_date": "2019-08-29",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 11:10, factor 0.909091 on 2019-08-29",
+   "note": "factor 0.9091 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "RAJRATAN",
+   "ex_date": "2019-09-11",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 7:3, factor 0.428571 on 2019-09-11",
+   "note": "factor 0.4286 is not one of the detector's clean ratios"
+  },
+  {
+   "symbol": "ASTRAL",
+   "ex_date": "2019-09-16",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:4, factor 0.8 on 2019-09-16",
+   "note": "factor 0.8 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "PATELENG",
+   "ex_date": "2019-09-17",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 329:250, factor 0.759878 on 2019-09-17",
+   "note": "factor 0.7599 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "HDFCBANK",
+   "ex_date": "2019-09-19",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2019-09-19",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "AARTIIND",
+   "ex_date": "2019-09-27",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2019-09-27",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "NITIRAJ",
+   "ex_date": "2019-09-30",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:4, factor 0.8 on 2019-09-30",
+   "note": "factor 0.8 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "TIRUPATIFL",
+   "ex_date": "2019-10-03",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 8:5, factor 0.625 on 2019-10-03",
+   "note": "factor 0.625 is not one of the detector's clean ratios"
+  },
+  {
+   "symbol": "BSHSL",
+   "ex_date": "2019-10-22",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 6:5, factor 0.833333 on 2019-10-22",
+   "note": "factor 0.8333 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "MCL",
+   "ex_date": "2019-10-22",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2019-10-22",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "SHANTI",
+   "ex_date": "2019-10-22",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 3:2, factor 0.666667 on 2019-10-22",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "VAISHALI",
+   "ex_date": "2019-10-25",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 8:5, factor 0.625 on 2019-10-25",
+   "note": "factor 0.625 is not one of the detector's clean ratios"
+  },
+  {
+   "symbol": "PATANJALI",
+   "ex_date": "2019-11-14",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "CONSOLIDATION 1:100, factor 100 on 2019-11-14",
+   "note": "factor 100 is not one of the detector's clean ratios"
+  },
+  {
+   "symbol": "TRIDENT",
+   "ex_date": "2019-12-13",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 10:1, factor 0.1 on 2019-12-13",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "GOLDBEES",
+   "ex_date": "2019-12-19",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 100:1, factor 0.01 on 2019-12-19",
+   "note": "factor 0.01 is not one of the detector's clean ratios"
+  },
+  {
+   "symbol": "HNGSNGBEES",
+   "ex_date": "2019-12-19",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 10:1, factor 0.1 on 2019-12-19",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "UNIVASTU",
+   "ex_date": "2019-12-19",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2019-12-19",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "MMP",
+   "ex_date": "2019-12-30",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 3:2, factor 0.666667 on 2019-12-30",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "PIRAMALFIN",
+   "ex_date": "2019-12-30",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 128:125, factor 0.976562 on 2019-12-30",
+   "note": "factor 0.9766 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "VERTOZ",
+   "ex_date": "2020-01-02",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2020-01-02",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "BAJAJELEC",
+   "ex_date": "2020-02-05",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 41:40, factor 0.97561 on 2020-02-05",
+   "note": "factor 0.9756 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "VINATIORGA",
+   "ex_date": "2020-02-05",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2020-02-05",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "BROOKS",
+   "ex_date": "2020-02-11",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 1199:1000, factor 0.834028 on 2020-02-11",
+   "note": "factor 0.834 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "SILLYMONKS",
+   "ex_date": "2020-02-11",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 11:5, factor 0.454545 on 2020-02-11",
+   "note": "factor 0.4545 is not one of the detector's clean ratios"
+  },
+  {
+   "symbol": "ARROWGREEN",
+   "ex_date": "2020-02-12",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 1073:1000, factor 0.931966 on 2020-02-12",
+   "note": "factor 0.932 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "RADIOCITY",
+   "ex_date": "2020-03-12",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:4, factor 0.8 on 2020-03-12",
+   "note": "factor 0.8 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "ARVINDFASN",
+   "ex_date": "2020-03-17",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 1313:1000, factor 0.761615 on 2020-03-17",
+   "note": "factor 0.7616 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "KTKBANK",
+   "ex_date": "2020-03-17",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 11:10, factor 0.909091 on 2020-03-17",
+   "note": "factor 0.9091 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "AAKASH",
+   "ex_date": "2020-03-26",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 3:2, factor 0.666667 on 2020-03-26",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "IRCON",
+   "ex_date": "2020-04-03",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:1, factor 0.2 on 2020-04-03",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "REFEX",
+   "ex_date": "2020-06-16",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 129:125, factor 0.968992 on 2020-06-16",
+   "note": "factor 0.969 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "MOTOGENFIN",
+   "ex_date": "2020-06-19",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2020-06-19",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "ABFRL",
+   "ex_date": "2020-06-30",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 507:500, factor 0.986193 on 2020-06-30",
+   "note": "factor 0.9862 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "MACPOWER",
+   "ex_date": "2020-06-30",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 51:50, factor 0.980392 on 2020-06-30",
+   "note": "factor 0.9804 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "GTECJAINX",
+   "ex_date": "2020-07-01",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 31:10, factor 0.322581 on 2020-07-01",
+   "note": "factor 0.3226 is not one of the detector's clean ratios"
+  },
+  {
+   "symbol": "PVRINOX",
+   "ex_date": "2020-07-09",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 509:500, factor 0.982318 on 2020-07-09",
+   "note": "factor 0.9823 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "SHRIRAMFIN",
+   "ex_date": "2020-07-09",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 513:500, factor 0.974659 on 2020-07-09",
+   "note": "factor 0.9747 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "KUANTUM",
+   "ex_date": "2020-07-14",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 10:1, factor 0.1 on 2020-07-14",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "M&MFIN",
+   "ex_date": "2020-07-22",
+   "kind": "LEDGER_ONLY",
+   "ledger": "SPLIT_OR_BONUS price ratio 0.666667 (HIGH)",
+   "fmp": null,
+   "note": "no FMP share-count row for this instrument within 5 days"
+  },
+  {
+   "symbol": "SPENCERS",
+   "ex_date": "2020-07-28",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 1011:1000, factor 0.98912 on 2020-07-28",
+   "note": "factor 0.9891 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "SATIN",
+   "ex_date": "2020-08-04",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 1067:1000, factor 0.937207 on 2020-08-04",
+   "note": "factor 0.9372 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "BSHSL",
+   "ex_date": "2020-08-27",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 4:3, factor 0.75 on 2020-08-27",
+   "note": "factor 0.75 is not one of the detector's clean ratios"
+  },
+  {
+   "symbol": "MGEL",
+   "ex_date": "2020-08-31",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 3:2, factor 0.666667 on 2020-08-31",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "AARON",
+   "ex_date": "2020-09-03",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 21:11, factor 0.52381 on 2020-09-03",
+   "note": "factor 0.5238 is not one of the detector's clean ratios"
+  },
+  {
+   "symbol": "RAJMET",
+   "ex_date": "2020-09-03",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2020-09-03",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "BANKA",
+   "ex_date": "2020-09-08",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:2, factor 0.4 on 2020-09-08",
+   "note": "factor 0.4 is not one of the detector's clean ratios"
+  },
+  {
+   "symbol": "RUSHIL",
+   "ex_date": "2020-09-10",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 229:200, factor 0.873362 on 2020-09-10",
+   "note": "factor 0.8734 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "DEEPAKFERT",
+   "ex_date": "2020-09-16",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 1031:1000, factor 0.969932 on 2020-09-16",
+   "note": "factor 0.9699 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "SHRADHA",
+   "ex_date": "2020-09-16",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 21:20, factor 0.952381 on 2020-09-16",
+   "note": "factor 0.9524 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "EIHOTEL",
+   "ex_date": "2020-09-22",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 1019:1000, factor 0.981354 on 2020-09-22",
+   "note": "factor 0.9814 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "COHANCE",
+   "ex_date": "2020-09-25",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2020-09-25",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "WEALTH",
+   "ex_date": "2020-09-25",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:3, factor 0.6 on 2020-09-25",
+   "note": "factor 0.6 is not one of the detector's clean ratios"
+  },
+  {
+   "symbol": "AARTIDRUGS",
+   "ex_date": "2020-09-30",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 4:1, factor 0.25 on 2020-09-30",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "GAEL",
+   "ex_date": "2020-10-01",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2020-10-01",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "SAGARDEEP",
+   "ex_date": "2020-10-05",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 3:2, factor 0.666667 on 2020-10-05",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "SHRENIK",
+   "ex_date": "2020-10-08",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2020-10-08",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "ZODIAC",
+   "ex_date": "2020-10-08",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2020-10-08",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "ARVEE",
+   "ex_date": "2020-10-13",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2020-10-13",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "MAHESHWARI",
+   "ex_date": "2020-10-13",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2020-10-13",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "IRISDOREME",
+   "ex_date": "2020-10-14",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 7:2, factor 0.285714 on 2020-10-14",
+   "note": "factor 0.2857 is not one of the detector's clean ratios"
+  },
+  {
+   "symbol": "SDBL",
+   "ex_date": "2020-10-15",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2020-10-15",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "ASIANTILES",
+   "ex_date": "2020-11-09",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:1, factor 0.2 on 2020-11-09",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "GLOBAL",
+   "ex_date": "2020-11-12",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 41:10, factor 0.243902 on 2020-11-12",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "DIGJAMLMTD",
+   "ex_date": "2020-11-19",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "CONSOLIDATION 333:10000, factor 30.03 on 2020-11-19",
+   "note": "factor 30.03 is not one of the detector's clean ratios"
+  },
+  {
+   "symbol": "SHOPERSTOP",
+   "ex_date": "2020-11-19",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 132:125, factor 0.94697 on 2020-11-19",
+   "note": "factor 0.947 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "PRICOLLTD",
+   "ex_date": "2020-11-24",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 9:8, factor 0.888889 on 2020-11-24",
+   "note": "factor 0.8889 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "AKG",
+   "ex_date": "2020-12-07",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 8:5, factor 0.625 on 2020-12-07",
+   "note": "factor 0.625 is not one of the detector's clean ratios"
+  },
+  {
+   "symbol": "HATSUN",
+   "ex_date": "2020-12-09",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 4:3, factor 0.75 on 2020-12-09",
+   "note": "factor 0.75 is not one of the detector's clean ratios"
+  },
+  {
+   "symbol": "VALIANTORG",
+   "ex_date": "2020-12-24",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2020-12-24",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "PILANIINVS",
+   "ex_date": "2020-12-31",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 7:5, factor 0.714286 on 2020-12-31",
+   "note": "factor 0.7143 is not one of the detector's clean ratios"
+  },
+  {
+   "symbol": "SILGO",
+   "ex_date": "2021-01-07",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:4, factor 0.8 on 2021-01-07",
+   "note": "factor 0.8 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "GANGAFORGE",
+   "ex_date": "2021-01-11",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 4:3, factor 0.75 on 2021-01-11",
+   "note": "factor 0.75 is not one of the detector's clean ratios"
+  },
+  {
+   "symbol": "ORTINGLOBE",
+   "ex_date": "2021-01-12",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "CONSOLIDATION 12:25, factor 2.08333 on 2021-01-12",
+   "note": "factor 2.083 is not one of the detector's clean ratios"
+  },
+  {
+   "symbol": "URJA",
+   "ex_date": "2021-01-14",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 261:250, factor 0.957854 on 2021-01-14",
+   "note": "factor 0.9579 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "LTF",
+   "ex_date": "2021-01-21",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 43:40, factor 0.930233 on 2021-01-21",
+   "note": "factor 0.9302 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "EQUIPPP",
+   "ex_date": "2021-02-08",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "CONSOLIDATION 1:20, factor 20 on 2021-02-08",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "PATINTLOG",
+   "ex_date": "2021-02-17",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 133:100, factor 0.75188 on 2021-02-17",
+   "note": "factor 0.7519 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "UNITEDPOLY",
+   "ex_date": "2021-02-17",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 3:1, factor 0.333333 on 2021-02-17",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "MARINE",
+   "ex_date": "2021-02-18",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:1, factor 0.2 on 2021-02-18",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "ARVINDFASN",
+   "ex_date": "2021-02-23",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 128:125, factor 0.976562 on 2021-02-23",
+   "note": "factor 0.9766 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "DIGJAMLMTD",
+   "ex_date": "2021-03-03",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "CONSOLIDATION 33333:1e+06, factor 30.0003 on 2021-03-03",
+   "note": "factor 30 is not one of the detector's clean ratios"
+  },
+  {
+   "symbol": "SELMC",
+   "ex_date": "2021-03-09",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "CONSOLIDATION 1:1000, factor 1000 on 2021-03-09",
+   "note": "factor 1000 is not one of the detector's clean ratios"
+  },
+  {
+   "symbol": "AJOONI",
+   "ex_date": "2021-03-10",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 10:9, factor 0.9 on 2021-03-10",
+   "note": "factor 0.9 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "ASTRAL",
+   "ex_date": "2021-03-18",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 4:3, factor 0.75 on 2021-03-18",
+   "note": "factor 0.75 is not one of the detector's clean ratios"
+  },
+  {
+   "symbol": "CCAVENUE",
+   "ex_date": "2021-03-18",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2021-03-18",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "DIXON",
+   "ex_date": "2021-03-18",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:1, factor 0.2 on 2021-03-18",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "SIKKO",
+   "ex_date": "2021-03-18",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2021-03-18",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "KDDL",
+   "ex_date": "2021-03-30",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 1013:1000, factor 0.987167 on 2021-03-30",
+   "note": "factor 0.9872 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "WEWIN",
+   "ex_date": "2021-03-30",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 3:1, factor 0.333333 on 2021-03-30",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "LIBAS",
+   "ex_date": "2021-04-06",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 6:5, factor 0.833333 on 2021-04-06",
+   "note": "factor 0.8333 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "FINPIPE",
+   "ex_date": "2021-04-15",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:1, factor 0.2 on 2021-04-15",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "TSFINV",
+   "ex_date": "2021-04-26",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 9:8, factor 0.888889 on 2021-04-26",
+   "note": "factor 0.8889 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "PAR",
+   "ex_date": "2021-04-27",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2021-04-27",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "VAIBHAVGBL",
+   "ex_date": "2021-05-07",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:1, factor 0.2 on 2021-05-07",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "ALKYLAMINE",
+   "ex_date": "2021-05-11",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:2, factor 0.4 on 2021-05-11",
+   "note": "factor 0.4 is not one of the detector's clean ratios"
+  },
+  {
+   "symbol": "IRCON",
+   "ex_date": "2021-05-20",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2021-05-20",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "VIKASLIFE",
+   "ex_date": "2021-05-20",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 23:20, factor 0.869565 on 2021-05-20",
+   "note": "factor 0.8696 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "KSOLVES",
+   "ex_date": "2021-06-04",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 4:1, factor 0.25 on 2021-06-04",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "JAYBARMARU",
+   "ex_date": "2021-06-07",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2021-06-07",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "VIKASECO",
+   "ex_date": "2021-06-09",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 279:200, factor 0.716846 on 2021-06-09",
+   "note": "factor 0.7168 is not one of the detector's clean ratios"
+  },
+  {
+   "symbol": "VBL",
+   "ex_date": "2021-06-10",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 3:2, factor 0.666667 on 2021-06-10",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "INVENTURE",
+   "ex_date": "2021-06-24",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 10:1, factor 0.1 on 2021-06-24",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "MICEL",
+   "ex_date": "2021-06-24",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "CONSOLIDATION 1:4, factor 4 on 2021-06-24",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "SIGMAADV",
+   "ex_date": "2021-07-12",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 593:500, factor 0.84317 on 2021-07-12",
+   "note": "factor 0.8432 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "SALASAR",
+   "ex_date": "2021-07-13",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2021-07-13",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "VEEDOL",
+   "ex_date": "2021-07-26",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2021-07-26",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "ABMINTLLTD",
+   "ex_date": "2021-07-27",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "CONSOLIDATION 4:5, factor 1.25 on 2021-07-27",
+   "note": "factor 1.25 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "POWERGRID",
+   "ex_date": "2021-07-29",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 4:3, factor 0.75 on 2021-07-29",
+   "note": "factor 0.75 is not one of the detector's clean ratios"
+  },
+  {
+   "symbol": "MAANALU",
+   "ex_date": "2021-08-02",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2021-08-02",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "GLOBE",
+   "ex_date": "2021-08-03",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 3:1, factor 0.333333 on 2021-08-03",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "KSHITIJPOL",
+   "ex_date": "2021-08-13",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "CONSOLIDATION 1.16667e+06:5e+06, factor 4.28571 on 2021-08-13",
+   "note": "factor 4.286 is not one of the detector's clean ratios"
+  },
+  {
+   "symbol": "BCG",
+   "ex_date": "2021-08-18",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:4, factor 0.8 on 2021-08-18",
+   "note": "factor 0.8 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "3IINFOLTD",
+   "ex_date": "2021-08-30",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "CONSOLIDATION 1:10, factor 10 on 2021-08-30",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "MITTAL",
+   "ex_date": "2021-08-31",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 11:10, factor 0.909091 on 2021-08-31",
+   "note": "factor 0.9091 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "RAJMET",
+   "ex_date": "2021-09-02",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 3:2, factor 0.666667 on 2021-09-02",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "KSOLVES",
+   "ex_date": "2021-09-06",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2021-09-06",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "ASIANTILES",
+   "ex_date": "2021-09-08",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 1183:1000, factor 0.845309 on 2021-09-08",
+   "note": "factor 0.8453 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "BASML",
+   "ex_date": "2021-09-08",
+   "kind": "RATIO_MISMATCH",
+   "ledger": "SPLIT_OR_BONUS price ratio 0.666667 (HIGH)",
+   "fmp": "SPLIT_OR_BONUS 31:20, factor 0.645161 on 2021-09-08",
+   "note": "same ex-date, factors differ by more than 2.5%"
+  },
+  {
+   "symbol": "MHRIL",
+   "ex_date": "2021-09-08",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 3:2, factor 0.666667 on 2021-09-08",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "VISHWARAJ",
+   "ex_date": "2021-09-08",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:1, factor 0.2 on 2021-09-08",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "GANGAFORGE",
+   "ex_date": "2021-09-13",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 10:1, factor 0.1 on 2021-09-13",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "KANPRPLA",
+   "ex_date": "2021-09-15",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 3:2, factor 0.666667 on 2021-09-15",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "APLAPOLLO",
+   "ex_date": "2021-09-16",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2021-09-16",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "KESORAMIND",
+   "ex_date": "2021-09-16",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 146:125, factor 0.856164 on 2021-09-16",
+   "note": "factor 0.8562 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "TPLPLASTEH",
+   "ex_date": "2021-09-16",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2021-09-16",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "CESC",
+   "ex_date": "2021-09-17",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 10:1, factor 0.1 on 2021-09-17",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "RPPINFRA",
+   "ex_date": "2021-09-17",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 53:40, factor 0.754717 on 2021-09-17",
+   "note": "factor 0.7547 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "LIBAS",
+   "ex_date": "2021-09-21",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 6:5, factor 0.833333 on 2021-09-21",
+   "note": "factor 0.8333 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "ARTEMISMED",
+   "ex_date": "2021-09-23",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 10:1, factor 0.1 on 2021-09-23",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "KPRMILL",
+   "ex_date": "2021-09-24",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:1, factor 0.2 on 2021-09-24",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "BHARTIARTL",
+   "ex_date": "2021-09-27",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 509:500, factor 0.982318 on 2021-09-27",
+   "note": "factor 0.9823 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "CLEDUCATE",
+   "ex_date": "2021-09-30",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2021-09-30",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "ACEINTEG",
+   "ex_date": "2021-10-07",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 3:2, factor 0.666667 on 2021-10-07",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "AFFLE",
+   "ex_date": "2021-10-07",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:1, factor 0.2 on 2021-10-07",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "HECPROJECT",
+   "ex_date": "2021-10-07",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:1, factor 0.2 on 2021-10-07",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "TIRUPATIFL",
+   "ex_date": "2021-10-07",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 7:4, factor 0.571429 on 2021-10-07",
+   "note": "factor 0.5714 is not one of the detector's clean ratios"
+  },
+  {
+   "symbol": "DCMSRIND",
+   "ex_date": "2021-10-08",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:1, factor 0.2 on 2021-10-08",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "THEJO",
+   "ex_date": "2021-10-12",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 3:1, factor 0.333333 on 2021-10-12",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "SRF",
+   "ex_date": "2021-10-13",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:1, factor 0.2 on 2021-10-13",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "CROWN",
+   "ex_date": "2021-10-18",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:1, factor 0.2 on 2021-10-18",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "PRITI",
+   "ex_date": "2021-10-20",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 4:1, factor 0.25 on 2021-10-20",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "DEVIT",
+   "ex_date": "2021-10-21",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2021-10-21",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "TEXRAIL",
+   "ex_date": "2021-10-21",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 1101:1000, factor 0.908265 on 2021-10-21",
+   "note": "factor 0.9083 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "VISHWARAJ",
+   "ex_date": "2021-10-21",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:1, factor 0.2 on 2021-10-21",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "RAJRILTD",
+   "ex_date": "2021-10-25",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "CONSOLIDATION 1:100, factor 100 on 2021-10-25",
+   "note": "factor 100 is not one of the detector's clean ratios"
+  },
+  {
+   "symbol": "GPIL",
+   "ex_date": "2021-10-26",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2021-10-26",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "BHARATGEAR",
+   "ex_date": "2021-10-28",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 1037:1000, factor 0.96432 on 2021-10-28",
+   "note": "factor 0.9643 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "IRCTC",
+   "ex_date": "2021-10-28",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:1, factor 0.2 on 2021-10-28",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "PATINTLOG",
+   "ex_date": "2021-10-28",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 163:100, factor 0.613497 on 2021-10-28",
+   "note": "factor 0.6135 is not one of the detector's clean ratios"
+  },
+  {
+   "symbol": "VIKASLIFE",
+   "ex_date": "2021-10-29",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 521:500, factor 0.959693 on 2021-10-29",
+   "note": "factor 0.9597 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "INDHOTEL",
+   "ex_date": "2021-11-11",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 1031:1000, factor 0.969932 on 2021-11-11",
+   "note": "factor 0.9699 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "BIGBLOC",
+   "ex_date": "2021-11-15",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:1, factor 0.2 on 2021-11-15",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "MANINFRA",
+   "ex_date": "2021-11-17",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 3:2, factor 0.666667 on 2021-11-17",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "SSWL",
+   "ex_date": "2021-11-18",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2021-11-18",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "VIKASECO",
+   "ex_date": "2021-11-24",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 231:200, factor 0.865801 on 2021-11-24",
+   "note": "factor 0.8658 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "BSLGOLDETF",
+   "ex_date": "2021-11-25",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 100:1, factor 0.01 on 2021-11-25",
+   "note": "factor 0.01 is not one of the detector's clean ratios"
+  },
+  {
+   "symbol": "APOLLOPIPE",
+   "ex_date": "2021-12-02",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 3:1, factor 0.333333 on 2021-12-02",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "IEX",
+   "ex_date": "2021-12-03",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 3:1, factor 0.333333 on 2021-12-03",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "SHIVAMAUTO",
+   "ex_date": "2021-12-09",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 537:500, factor 0.931099 on 2021-12-09",
+   "note": "factor 0.9311 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "BEARDSELL",
+   "ex_date": "2021-12-16",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 107:100, factor 0.934579 on 2021-12-16",
+   "note": "factor 0.9346 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "QGOLDHALF",
+   "ex_date": "2021-12-16",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 50:1, factor 0.02 on 2021-12-16",
+   "note": "factor 0.02 is not one of the detector's clean ratios"
+  },
+  {
+   "symbol": "MICEL",
+   "ex_date": "2021-12-20",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "CONSOLIDATION 1:4, factor 4 on 2021-12-20",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "PTL",
+   "ex_date": "2021-12-23",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2021-12-23",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "ANDHRSUGAR",
+   "ex_date": "2021-12-30",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:1, factor 0.2 on 2021-12-30",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "BOHRAIND",
+   "ex_date": "2021-12-30",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "CONSOLIDATION 1:20, factor 20 on 2021-12-30",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "SETFGOLD",
+   "ex_date": "2022-01-06",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 100:1, factor 0.01 on 2022-01-06",
+   "note": "factor 0.01 is not one of the detector's clean ratios"
+  },
+  {
+   "symbol": "IMFA",
+   "ex_date": "2022-01-07",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2022-01-07",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "DCI",
+   "ex_date": "2022-01-10",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2022-01-10",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "IPCALAB",
+   "ex_date": "2022-01-10",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2022-01-10",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "ONEPOINT",
+   "ex_date": "2022-01-18",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:1, factor 0.2 on 2022-01-18",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "AURIGROW",
+   "ex_date": "2022-01-20",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2022-01-20",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "AVROIND",
+   "ex_date": "2022-01-27",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 31:10, factor 0.322581 on 2022-01-27",
+   "note": "factor 0.3226 is not one of the detector's clean ratios"
+  },
+  {
+   "symbol": "AAKASH",
+   "ex_date": "2022-02-03",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 10:1, factor 0.1 on 2022-02-03",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "ESSENTIA",
+   "ex_date": "2022-02-03",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 3:1, factor 0.333333 on 2022-02-03",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "CROWN",
+   "ex_date": "2022-02-08",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:1, factor 0.2 on 2022-02-08",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "GREENLAM",
+   "ex_date": "2022-02-10",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:1, factor 0.2 on 2022-02-10",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "DEVIT",
+   "ex_date": "2022-02-15",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2022-02-15",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "JBMA",
+   "ex_date": "2022-02-21",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:2, factor 0.4 on 2022-02-21",
+   "note": "factor 0.4 is not one of the detector's clean ratios"
+  },
+  {
+   "symbol": "HGS",
+   "ex_date": "2022-02-22",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2022-02-22",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "NRL",
+   "ex_date": "2022-02-22",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 11:10, factor 0.909091 on 2022-02-22",
+   "note": "factor 0.9091 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "SBC",
+   "ex_date": "2022-02-22",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 10:1, factor 0.1 on 2022-02-22",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "EASEMYTRIP",
+   "ex_date": "2022-02-28",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2022-02-28",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "PRITI",
+   "ex_date": "2022-03-02",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 4:1, factor 0.25 on 2022-03-02",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "SUPREMEENG",
+   "ex_date": "2022-03-03",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 10:1, factor 0.1 on 2022-03-03",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "WOCKPHARMA",
+   "ex_date": "2022-03-08",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 217:200, factor 0.921659 on 2022-03-08",
+   "note": "factor 0.9217 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "CCAVENUE",
+   "ex_date": "2022-03-14",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2022-03-14",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "RKFORGE",
+   "ex_date": "2022-03-14",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:1, factor 0.2 on 2022-03-14",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "BCG",
+   "ex_date": "2022-03-15",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:3, factor 0.6 on 2022-03-15",
+   "note": "factor 0.6 is not one of the detector's clean ratios"
+  },
+  {
+   "symbol": "RAJRATAN",
+   "ex_date": "2022-03-15",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:1, factor 0.2 on 2022-03-15",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "DRCSYSTEMS",
+   "ex_date": "2022-03-16",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 10:1, factor 0.1 on 2022-03-16",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "AURIGROW",
+   "ex_date": "2022-03-24",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 10:1, factor 0.1 on 2022-03-24",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "GOLDIAM",
+   "ex_date": "2022-03-28",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:1, factor 0.2 on 2022-03-28",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "VCL",
+   "ex_date": "2022-03-28",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:1, factor 0.2 on 2022-03-28",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "BHAGCHEM",
+   "ex_date": "2022-04-07",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 1141:1000, factor 0.876424 on 2022-04-07",
+   "note": "factor 0.8764 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "ASIANTILES",
+   "ex_date": "2022-04-11",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 1337:1000, factor 0.747943 on 2022-04-11",
+   "note": "factor 0.7479 is not one of the detector's clean ratios"
+  },
+  {
+   "symbol": "PCBL",
+   "ex_date": "2022-04-11",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2022-04-11",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "AURUM",
+   "ex_date": "2022-04-12",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 343:250, factor 0.728863 on 2022-04-12",
+   "note": "factor 0.7289 is not one of the detector's clean ratios"
+  },
+  {
+   "symbol": "DUCON",
+   "ex_date": "2022-04-18",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 11:10, factor 0.909091 on 2022-04-18",
+   "note": "factor 0.9091 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "JUBLFOOD",
+   "ex_date": "2022-04-19",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:1, factor 0.2 on 2022-04-19",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "ESSENTIA",
+   "ex_date": "2022-05-09",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 529:500, factor 0.94518 on 2022-05-09",
+   "note": "factor 0.9452 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "BBOX",
+   "ex_date": "2022-05-13",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:1, factor 0.2 on 2022-05-13",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "BLS",
+   "ex_date": "2022-05-13",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2022-05-13",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "VINNY",
+   "ex_date": "2022-05-26",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 11:10, factor 0.909091 on 2022-05-26",
+   "note": "factor 0.9091 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "AUBANK",
+   "ex_date": "2022-06-09",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2022-06-09",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "COSMOFIRST",
+   "ex_date": "2022-06-16",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 3:2, factor 0.666667 on 2022-06-16",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "OSIAHYPER",
+   "ex_date": "2022-06-20",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 8:5, factor 0.625 on 2022-06-20",
+   "note": "factor 0.625 is not one of the detector's clean ratios"
+  },
+  {
+   "symbol": "NAVKARURB",
+   "ex_date": "2022-06-23",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:1, factor 0.2 on 2022-06-23",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "NAZARA",
+   "ex_date": "2022-06-24",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2022-06-24",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "SALASAR",
+   "ex_date": "2022-06-27",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 10:1, factor 0.1 on 2022-06-27",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "WAAREEINDO",
+   "ex_date": "2022-06-27",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "CONSOLIDATION 1:100, factor 100 on 2022-06-27",
+   "note": "factor 100 is not one of the detector's clean ratios"
+  },
+  {
+   "symbol": "PAISALO",
+   "ex_date": "2022-06-30",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 10:1, factor 0.1 on 2022-06-30",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "XPROINDIA",
+   "ex_date": "2022-07-01",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 3:2, factor 0.666667 on 2022-07-01",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "UNOMINDA",
+   "ex_date": "2022-07-07",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2022-07-07",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "GMMPFAUDLR",
+   "ex_date": "2022-07-11",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 3:1, factor 0.333333 on 2022-07-11",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "URAVIDEF",
+   "ex_date": "2022-07-11",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2022-07-11",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "STEELXIND",
+   "ex_date": "2022-07-12",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 10:1, factor 0.1 on 2022-07-12",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "SONAMLTD",
+   "ex_date": "2022-07-14",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2022-07-14",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "HNDFDS",
+   "ex_date": "2022-07-21",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:1, factor 0.2 on 2022-07-21",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "HARDWYN",
+   "ex_date": "2022-07-25",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 3:2, factor 0.666667 on 2022-07-25",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "MAXIND",
+   "ex_date": "2022-07-26",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "CONSOLIDATION 4:5, factor 1.25 on 2022-07-26",
+   "note": "factor 1.25 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "TATASTEEL",
+   "ex_date": "2022-07-28",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 10:1, factor 0.1 on 2022-07-28",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "RECLTD",
+   "ex_date": "2022-08-17",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 4:3, factor 0.75 on 2022-08-17",
+   "note": "factor 0.75 is not one of the detector's clean ratios"
+  },
+  {
+   "symbol": "MGEL",
+   "ex_date": "2022-08-18",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:1, factor 0.2 on 2022-08-18",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "COASTCORP",
+   "ex_date": "2022-08-25",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 527:500, factor 0.948767 on 2022-08-25",
+   "note": "factor 0.9488 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "RAMASTEEL",
+   "ex_date": "2022-08-25",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:1, factor 0.2 on 2022-08-25",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "KRITIKA",
+   "ex_date": "2022-08-29",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:1, factor 0.2 on 2022-08-29",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "ATALREAL",
+   "ex_date": "2022-09-01",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 3:1, factor 0.333333 on 2022-09-01",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "SOTL",
+   "ex_date": "2022-09-01",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:1, factor 0.2 on 2022-09-01",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "PAVNAIND",
+   "ex_date": "2022-09-05",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2022-09-05",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "DANGEE",
+   "ex_date": "2022-09-06",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 10:1, factor 0.1 on 2022-09-06",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "BANSWRAS",
+   "ex_date": "2022-09-08",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2022-09-08",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "SONATSOFTW",
+   "ex_date": "2022-09-08",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 4:3, factor 0.75 on 2022-09-08",
+   "note": "factor 0.75 is not one of the detector's clean ratios"
+  },
+  {
+   "symbol": "AAATECH",
+   "ex_date": "2022-09-13",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 3:2, factor 0.666667 on 2022-09-13",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "BAJAJFINSV",
+   "ex_date": "2022-09-13",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:1, factor 0.2 on 2022-09-13",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "DIACABS",
+   "ex_date": "2022-09-14",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "CONSOLIDATION 1:100, factor 100 on 2022-09-14",
+   "note": "factor 100 is not one of the detector's clean ratios"
+  },
+  {
+   "symbol": "LIBAS",
+   "ex_date": "2022-09-15",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 44:41, factor 0.931818 on 2022-09-15",
+   "note": "factor 0.9318 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "ECLERX",
+   "ex_date": "2022-09-21",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 3:2, factor 0.666667 on 2022-09-21",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "CHOICEIN",
+   "ex_date": "2022-09-22",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2022-09-22",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "BSHSL",
+   "ex_date": "2022-09-23",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 10:1, factor 0.1 on 2022-09-23",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "BTML",
+   "ex_date": "2022-09-23",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:1, factor 0.2 on 2022-09-23",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "RUBYMILLS",
+   "ex_date": "2022-09-23",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2022-09-23",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "SAKSOFT",
+   "ex_date": "2022-09-23",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 10:1, factor 0.1 on 2022-09-23",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "BHARATGEAR",
+   "ex_date": "2022-09-27",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 3:2, factor 0.666667 on 2022-09-27",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "LANDSMILL",
+   "ex_date": "2022-09-28",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 10:1, factor 0.1 on 2022-09-28",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "RAMRAT",
+   "ex_date": "2022-09-28",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2022-09-28",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "INSECTICID",
+   "ex_date": "2022-09-30",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 3:2, factor 0.666667 on 2022-09-30",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "SUZLON",
+   "ex_date": "2022-10-03",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 1089:1000, factor 0.918274 on 2022-10-03",
+   "note": "factor 0.9183 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "AHLEAST",
+   "ex_date": "2022-10-06",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 3:2, factor 0.666667 on 2022-10-06",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "AJOONI",
+   "ex_date": "2022-10-07",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:1, factor 0.2 on 2022-10-07",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "RUCHIRA",
+   "ex_date": "2022-10-10",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 11:10, factor 0.909091 on 2022-10-10",
+   "note": "factor 0.9091 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "SIGMA",
+   "ex_date": "2022-10-10",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:2, factor 0.4 on 2022-10-10",
+   "note": "factor 0.4 is not one of the detector's clean ratios"
+  },
+  {
+   "symbol": "SVLL",
+   "ex_date": "2022-10-11",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 3:2, factor 0.666667 on 2022-10-11",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "LATTEYS",
+   "ex_date": "2022-10-12",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:2, factor 0.4 on 2022-10-12",
+   "note": "factor 0.4 is not one of the detector's clean ratios"
+  },
+  {
+   "symbol": "SBCL",
+   "ex_date": "2022-10-12",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 3:2, factor 0.666667 on 2022-10-12",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "SECMARK",
+   "ex_date": "2022-10-12",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:2, factor 0.4 on 2022-10-12",
+   "note": "factor 0.4 is not one of the detector's clean ratios"
+  },
+  {
+   "symbol": "SUVEN",
+   "ex_date": "2022-10-17",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 217:200, factor 0.921659 on 2022-10-17",
+   "note": "factor 0.9217 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "HLEGLAS",
+   "ex_date": "2022-10-18",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:1, factor 0.2 on 2022-10-18",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "GLOBAL",
+   "ex_date": "2022-10-19",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2022-10-19",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "TPLPLASTEH",
+   "ex_date": "2022-10-19",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:1, factor 0.2 on 2022-10-19",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "HILTON",
+   "ex_date": "2022-10-20",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 1063:1000, factor 0.940734 on 2022-10-20",
+   "note": "factor 0.9407 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "DIL",
+   "ex_date": "2022-10-27",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2022-10-27",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "KSHITIJPOL",
+   "ex_date": "2022-10-27",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:1, factor 0.2 on 2022-10-27",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "SIKKO",
+   "ex_date": "2022-10-28",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 3:2, factor 0.666667 on 2022-10-28",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "TFL",
+   "ex_date": "2022-11-04",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 109:100, factor 0.917431 on 2022-11-04",
+   "note": "factor 0.9174 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "NYKAA",
+   "ex_date": "2022-11-10",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 6:1, factor 0.166667 on 2022-11-10",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "GPTINFRA",
+   "ex_date": "2022-11-11",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2022-11-11",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "COMPINFO",
+   "ex_date": "2022-11-14",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 517:500, factor 0.967118 on 2022-11-14",
+   "note": "factor 0.9671 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "MSUMI",
+   "ex_date": "2022-11-16",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 7:5, factor 0.714286 on 2022-11-16",
+   "note": "factor 0.7143 is not one of the detector's clean ratios"
+  },
+  {
+   "symbol": "EASEMYTRIP",
+   "ex_date": "2022-11-21",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 4:1, factor 0.25 on 2022-11-21",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "AJOONI",
+   "ex_date": "2022-11-25",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 567:500, factor 0.881834 on 2022-11-25",
+   "note": "factor 0.8818 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "DEVIT",
+   "ex_date": "2022-11-25",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2022-11-25",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "RAJMET",
+   "ex_date": "2022-11-30",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 10:1, factor 0.1 on 2022-11-30",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "LIKHITHA",
+   "ex_date": "2022-12-02",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2022-12-02",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "HATSUN",
+   "ex_date": "2022-12-07",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 509:500, factor 0.982318 on 2022-12-07",
+   "note": "factor 0.9823 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "BLS",
+   "ex_date": "2022-12-08",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2022-12-08",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "AKG",
+   "ex_date": "2022-12-16",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 1129:500, factor 0.44287 on 2022-12-16",
+   "note": "factor 0.4429 is not one of the detector's clean ratios"
+  },
+  {
+   "symbol": "APCL",
+   "ex_date": "2022-12-16",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 133:125, factor 0.93985 on 2022-12-16",
+   "note": "factor 0.9398 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "CLEDUCATE",
+   "ex_date": "2022-12-16",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2022-12-16",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "RSWM",
+   "ex_date": "2022-12-16",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 39:25, factor 0.641026 on 2022-12-16",
+   "note": "factor 0.641 is not one of the detector's clean ratios"
+  },
+  {
+   "symbol": "PRECWIRE",
+   "ex_date": "2022-12-22",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 3:2, factor 0.666667 on 2022-12-22",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "SHALBY",
+   "ex_date": "2022-12-22",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 6:5, factor 0.833333 on 2022-12-22",
+   "note": "factor 0.8333 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "ZIMLAB",
+   "ex_date": "2022-12-22",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 3:1, factor 0.333333 on 2022-12-22",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "NRL",
+   "ex_date": "2022-12-23",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2022-12-23",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "FILATEX",
+   "ex_date": "2022-12-27",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2022-12-27",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "RAMASTEEL",
+   "ex_date": "2023-01-06",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:1, factor 0.2 on 2023-01-06",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "JETFREIGHT",
+   "ex_date": "2023-01-11",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 579:500, factor 0.863558 on 2023-01-11",
+   "note": "factor 0.8636 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "INDOWIND",
+   "ex_date": "2023-01-13",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 134:125, factor 0.932836 on 2023-01-13",
+   "note": "factor 0.9328 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "AARTISURF",
+   "ex_date": "2023-01-17",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 203:200, factor 0.985222 on 2023-01-17",
+   "note": "factor 0.9852 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "KPIGREEN",
+   "ex_date": "2023-01-18",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2023-01-18",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "HERITGFOOD",
+   "ex_date": "2023-01-20",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 1971:1000, factor 0.507357 on 2023-01-20",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "SHRADHA",
+   "ex_date": "2023-01-20",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2023-01-20",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "MKPL",
+   "ex_date": "2023-02-03",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 3:1, factor 0.333333 on 2023-02-03",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "SERVOTECH",
+   "ex_date": "2023-02-03",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:1, factor 0.2 on 2023-02-03",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "PATELENG",
+   "ex_date": "2023-02-06",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 549:500, factor 0.910747 on 2023-02-06",
+   "note": "factor 0.9107 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "ROML",
+   "ex_date": "2023-02-09",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 683:500, factor 0.732064 on 2023-02-09",
+   "note": "factor 0.7321 is not one of the detector's clean ratios"
+  },
+  {
+   "symbol": "LATTEYS",
+   "ex_date": "2023-02-10",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:1, factor 0.2 on 2023-02-10",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "MITTAL",
+   "ex_date": "2023-02-13",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 539:500, factor 0.927644 on 2023-02-13",
+   "note": "factor 0.9276 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "ACCURACY",
+   "ex_date": "2023-02-15",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 10:1, factor 0.1 on 2023-02-15",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "VCL",
+   "ex_date": "2023-02-15",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2023-02-15",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "CGCL",
+   "ex_date": "2023-02-17",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 1057:1000, factor 0.946074 on 2023-02-17",
+   "note": "factor 0.9461 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "IRB",
+   "ex_date": "2023-02-22",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 10:1, factor 0.1 on 2023-02-22",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "DOLPHIN",
+   "ex_date": "2023-02-24",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "CONSOLIDATION 1:80, factor 80 on 2023-02-24",
+   "note": "factor 80 is not one of the detector's clean ratios"
+  },
+  {
+   "symbol": "VINNY",
+   "ex_date": "2023-02-24",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 23:10, factor 0.434783 on 2023-02-24",
+   "note": "factor 0.4348 is not one of the detector's clean ratios"
+  },
+  {
+   "symbol": "360ONE",
+   "ex_date": "2023-03-02",
+   "kind": "RATIO_MISMATCH",
+   "ledger": "SPLIT_OR_BONUS price ratio 0.25 (HIGH)",
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2023-03-02",
+   "note": "same ex-date, factors differ by more than 2.5%"
+  },
+  {
+   "symbol": "ACL",
+   "ex_date": "2023-03-03",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "CONSOLIDATION 1:20, factor 20 on 2023-03-03",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "OSIAHYPER",
+   "ex_date": "2023-03-13",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 10:1, factor 0.1 on 2023-03-13",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "ASTRAL",
+   "ex_date": "2023-03-14",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 4:3, factor 0.75 on 2023-03-14",
+   "note": "factor 0.75 is not one of the detector's clean ratios"
+  },
+  {
+   "symbol": "MEDICO",
+   "ex_date": "2023-03-16",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:1, factor 0.2 on 2023-03-16",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "PNBHOUSING",
+   "ex_date": "2023-04-05",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 1207:1000, factor 0.8285 on 2023-04-05",
+   "note": "factor 0.8285 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "MUFIN",
+   "ex_date": "2023-04-13",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2023-04-13",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "RUSHIL",
+   "ex_date": "2023-04-13",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 563:500, factor 0.888099 on 2023-04-13",
+   "note": "factor 0.8881 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "TPHQ",
+   "ex_date": "2023-04-18",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 1421:1000, factor 0.70373 on 2023-04-18",
+   "note": "factor 0.7037 is not one of the detector's clean ratios"
+  },
+  {
+   "symbol": "TIPSMUSIC",
+   "ex_date": "2023-04-21",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 10:1, factor 0.1 on 2023-04-21",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "GOYALALUM",
+   "ex_date": "2023-04-25",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 10:1, factor 0.1 on 2023-04-25",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "APOLLO",
+   "ex_date": "2023-05-04",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 10:1, factor 0.1 on 2023-05-04",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "SIRCA",
+   "ex_date": "2023-05-11",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2023-05-11",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "SRPL",
+   "ex_date": "2023-05-19",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 10:1, factor 0.1 on 2023-05-19",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "RADHIKAJWE",
+   "ex_date": "2023-05-26",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:1, factor 0.2 on 2023-05-26",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "VSSL",
+   "ex_date": "2023-05-26",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2023-05-26",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "SHREERAMA",
+   "ex_date": "2023-05-30",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 1141:1000, factor 0.876424 on 2023-05-30",
+   "note": "factor 0.8764 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "LODHA",
+   "ex_date": "2023-05-31",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2023-05-31",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "DIL",
+   "ex_date": "2023-06-01",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 1031:1000, factor 0.969932 on 2023-06-01",
+   "note": "factor 0.9699 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "NECCLTD",
+   "ex_date": "2023-06-02",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 1079:1000, factor 0.926784 on 2023-06-02",
+   "note": "factor 0.9268 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "HARDWYN",
+   "ex_date": "2023-06-05",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 10:1, factor 0.1 on 2023-06-05",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "IONEXCHANG",
+   "ex_date": "2023-06-12",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 10:1, factor 0.1 on 2023-06-12",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "BLUESTARCO",
+   "ex_date": "2023-06-20",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2023-06-20",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "GULPOLY",
+   "ex_date": "2023-06-21",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 6:5, factor 0.833333 on 2023-06-21",
+   "note": "factor 0.8333 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "AKI",
+   "ex_date": "2023-06-22",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:1, factor 0.2 on 2023-06-22",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "DDEVPLSTIK",
+   "ex_date": "2023-06-30",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 11:10, factor 0.909091 on 2023-06-30",
+   "note": "factor 0.9091 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "KANSAINER",
+   "ex_date": "2023-07-04",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 3:2, factor 0.666667 on 2023-07-04",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "BEPL",
+   "ex_date": "2023-07-05",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 3:2, factor 0.666667 on 2023-07-05",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "SADHNANIQ",
+   "ex_date": "2023-07-05",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 11:9, factor 0.818182 on 2023-07-05",
+   "note": "factor 0.8182 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "SRPL",
+   "ex_date": "2023-07-06",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 6:5, factor 0.833333 on 2023-07-06",
+   "note": "factor 0.8333 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "MUFIN",
+   "ex_date": "2023-07-07",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 3:1, factor 0.333333 on 2023-07-07",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "APTECHT",
+   "ex_date": "2023-07-14",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 7:5, factor 0.714286 on 2023-07-14",
+   "note": "factor 0.7143 is not one of the detector's clean ratios"
+  },
+  {
+   "symbol": "THANGAMAYL",
+   "ex_date": "2023-07-17",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2023-07-17",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "ANMOL",
+   "ex_date": "2023-07-18",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:1, factor 0.2 on 2023-07-18",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "NDRAUTO",
+   "ex_date": "2023-07-24",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2023-07-24",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "SHRIPISTON",
+   "ex_date": "2023-07-24",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2023-07-24",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "VCL",
+   "ex_date": "2023-07-24",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 263:250, factor 0.95057 on 2023-07-24",
+   "note": "factor 0.9506 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "MAANALU",
+   "ex_date": "2023-07-27",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2023-07-27",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "SERVOTECH",
+   "ex_date": "2023-07-28",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2023-07-28",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "AKSHAR",
+   "ex_date": "2023-07-31",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 10:1, factor 0.1 on 2023-07-31",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "KAMOPAINTS",
+   "ex_date": "2023-08-01",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2023-08-01",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "PPLPHARMA",
+   "ex_date": "2023-08-02",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 1023:1000, factor 0.977517 on 2023-08-02",
+   "note": "factor 0.9775 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "IRISDOREME",
+   "ex_date": "2023-08-11",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:1, factor 0.2 on 2023-08-11",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "EFCIL",
+   "ex_date": "2023-08-18",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:1, factor 0.2 on 2023-08-18",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "GREENPOWER",
+   "ex_date": "2023-08-18",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 543:500, factor 0.92081 on 2023-08-18",
+   "note": "factor 0.9208 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "OSWALSEEDS",
+   "ex_date": "2023-08-18",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:1, factor 0.2 on 2023-08-18",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "GNA",
+   "ex_date": "2023-09-01",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2023-09-01",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "NGIL",
+   "ex_date": "2023-09-05",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 511:500, factor 0.978474 on 2023-09-05",
+   "note": "factor 0.9785 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "JTLIND",
+   "ex_date": "2023-09-07",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2023-09-07",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "ADFFOODS",
+   "ex_date": "2023-09-11",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:1, factor 0.2 on 2023-09-11",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "POWERGRID",
+   "ex_date": "2023-09-12",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 4:3, factor 0.75 on 2023-09-12",
+   "note": "factor 0.75 is not one of the detector's clean ratios"
+  },
+  {
+   "symbol": "SARVESHWAR",
+   "ex_date": "2023-09-15",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 3:1, factor 0.333333 on 2023-09-15",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "PFC",
+   "ex_date": "2023-09-21",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:4, factor 0.8 on 2023-09-21",
+   "note": "factor 0.8 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "BERGEPAINT",
+   "ex_date": "2023-09-22",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 6:5, factor 0.833333 on 2023-09-22",
+   "note": "factor 0.8333 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "BHANDARI",
+   "ex_date": "2023-09-22",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 259:250, factor 0.965251 on 2023-09-22",
+   "note": "factor 0.9653 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "FOCUS",
+   "ex_date": "2023-10-06",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:1, factor 0.2 on 2023-10-06",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "SURYAROSNI",
+   "ex_date": "2023-10-06",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2023-10-06",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "SIGACHI",
+   "ex_date": "2023-10-09",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 10:1, factor 0.1 on 2023-10-09",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "GENSOL",
+   "ex_date": "2023-10-17",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 3:1, factor 0.333333 on 2023-10-17",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "GEEKAYWIRE",
+   "ex_date": "2023-10-23",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:1, factor 0.2 on 2023-10-23",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "JAYBARMARU",
+   "ex_date": "2023-10-26",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:2, factor 0.4 on 2023-10-26",
+   "note": "factor 0.4 is not one of the detector's clean ratios"
+  },
+  {
+   "symbol": "TALBROAUTO",
+   "ex_date": "2023-10-27",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:1, factor 0.2 on 2023-10-27",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "CANTABIL",
+   "ex_date": "2023-11-02",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:1, factor 0.2 on 2023-11-02",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "UEL",
+   "ex_date": "2023-11-03",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "CONSOLIDATION 3:2000, factor 666.667 on 2023-11-03",
+   "note": "factor 666.7 is not one of the detector's clean ratios"
+  },
+  {
+   "symbol": "DPWIRES",
+   "ex_date": "2023-11-08",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 8:7, factor 0.875 on 2023-11-08",
+   "note": "factor 0.875 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "HINDCON",
+   "ex_date": "2023-11-10",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:1, factor 0.2 on 2023-11-10",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "ATALREAL",
+   "ex_date": "2023-11-16",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:1, factor 0.2 on 2023-11-16",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "SHAILY",
+   "ex_date": "2023-11-23",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:1, factor 0.2 on 2023-11-23",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "SAFARI",
+   "ex_date": "2023-12-12",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2023-12-12",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "SONATSOFTW",
+   "ex_date": "2023-12-12",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2023-12-12",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "LLOYDSENGG",
+   "ex_date": "2023-12-14",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 1039:1000, factor 0.962464 on 2023-12-14",
+   "note": "factor 0.9625 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "TPHQ",
+   "ex_date": "2023-12-14",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 10:1, factor 0.1 on 2023-12-14",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "KRITIKA",
+   "ex_date": "2023-12-19",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 3:1, factor 0.333333 on 2023-12-19",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "AXITA",
+   "ex_date": "2023-12-22",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 4:3, factor 0.75 on 2023-12-22",
+   "note": "factor 0.75 is not one of the detector's clean ratios"
+  },
+  {
+   "symbol": "HMAAGRO",
+   "ex_date": "2023-12-29",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 10:1, factor 0.1 on 2023-12-29",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "ALLCARGO",
+   "ex_date": "2024-01-02",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 4:1, factor 0.25 on 2024-01-02",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "PGIL",
+   "ex_date": "2024-01-05",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2024-01-05",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "COCHINSHIP",
+   "ex_date": "2024-01-10",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2024-01-10",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "ESSENTIA",
+   "ex_date": "2024-01-11",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2024-01-11",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "KAUSHALYA",
+   "ex_date": "2024-01-12",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "CONSOLIDATION 1:100, factor 100 on 2024-01-12",
+   "note": "factor 100 is not one of the detector's clean ratios"
+  },
+  {
+   "symbol": "NEWGEN",
+   "ex_date": "2024-01-12",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2024-01-12",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "SKIPPER",
+   "ex_date": "2024-01-12",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 1023:1000, factor 0.977517 on 2024-01-12",
+   "note": "factor 0.9775 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "ADROITINFO",
+   "ex_date": "2024-01-19",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 359:250, factor 0.696379 on 2024-01-19",
+   "note": "factor 0.6964 is not one of the detector's clean ratios"
+  },
+  {
+   "symbol": "SBC",
+   "ex_date": "2024-01-19",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 3:2, factor 0.666667 on 2024-01-19",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "ZEEL",
+   "ex_date": "2024-01-23",
+   "kind": "LEDGER_ONLY",
+   "ledger": "SPLIT_OR_BONUS price ratio 0.666667 (HIGH)",
+   "fmp": null,
+   "note": "no FMP share-count row for this instrument within 5 days"
+  },
+  {
+   "symbol": "AQYLON",
+   "ex_date": "2024-01-24",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "CONSOLIDATION 1:100, factor 100 on 2024-01-24",
+   "note": "factor 100 is not one of the detector's clean ratios"
+  },
+  {
+   "symbol": "DOLPHIN",
+   "ex_date": "2024-01-25",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 10:1, factor 0.1 on 2024-01-25",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "MAGNUM",
+   "ex_date": "2024-01-25",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 1047:1000, factor 0.95511 on 2024-01-25",
+   "note": "factor 0.9551 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "KANANIIND",
+   "ex_date": "2024-01-30",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2024-01-30",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "SALASAR",
+   "ex_date": "2024-02-01",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:1, factor 0.2 on 2024-02-01",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "SAMMAANCAP",
+   "ex_date": "2024-02-01",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 1121:1000, factor 0.892061 on 2024-02-01",
+   "note": "factor 0.8921 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "NPST",
+   "ex_date": "2024-02-02",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 3:1, factor 0.333333 on 2024-02-02",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "OSWALSEEDS",
+   "ex_date": "2024-02-02",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 6:5, factor 0.833333 on 2024-02-02",
+   "note": "factor 0.8333 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "SANDUMA",
+   "ex_date": "2024-02-02",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 6:1, factor 0.166667 on 2024-02-02",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "AKSHAR",
+   "ex_date": "2024-02-15",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 6:5, factor 0.833333 on 2024-02-15",
+   "note": "factor 0.8333 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "KPIGREEN",
+   "ex_date": "2024-02-15",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 3:2, factor 0.666667 on 2024-02-15",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "CHOICEIN",
+   "ex_date": "2024-02-20",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2024-02-20",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "MASFIN",
+   "ex_date": "2024-02-22",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 3:1, factor 0.333333 on 2024-02-22",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "RPPL",
+   "ex_date": "2024-02-26",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 3:1, factor 0.333333 on 2024-02-26",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "DRCSYSTEMS",
+   "ex_date": "2024-02-27",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 3:1, factor 0.333333 on 2024-02-27",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "FIEMIND",
+   "ex_date": "2024-02-28",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2024-02-28",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "CGCL",
+   "ex_date": "2024-03-05",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2024-03-05",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "MANORAMA",
+   "ex_date": "2024-03-07",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:1, factor 0.2 on 2024-03-07",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "BALKRISHNA",
+   "ex_date": "2024-03-15",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 1453:1000, factor 0.688231 on 2024-03-15",
+   "note": "factor 0.6882 is not one of the detector's clean ratios"
+  },
+  {
+   "symbol": "HCC",
+   "ex_date": "2024-03-15",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 1041:1000, factor 0.960615 on 2024-03-15",
+   "note": "factor 0.9606 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "MKPL",
+   "ex_date": "2024-03-15",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 3:1, factor 0.333333 on 2024-03-15",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "RAMASTEEL",
+   "ex_date": "2024-03-19",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 3:1, factor 0.333333 on 2024-03-19",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "ADVANIHOTR",
+   "ex_date": "2024-03-20",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2024-03-20",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "NRL",
+   "ex_date": "2024-03-20",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 3:2, factor 0.666667 on 2024-03-20",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "JYOTISTRUC",
+   "ex_date": "2024-03-21",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 1051:1000, factor 0.951475 on 2024-03-21",
+   "note": "factor 0.9515 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "REFEX",
+   "ex_date": "2024-03-22",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:1, factor 0.2 on 2024-03-22",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "TIL",
+   "ex_date": "2024-03-26",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 3619:1000, factor 0.276319 on 2024-03-26",
+   "note": "factor 0.2763 is not one of the detector's clean ratios"
+  },
+  {
+   "symbol": "LAL",
+   "ex_date": "2024-03-28",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 17:11, factor 0.647059 on 2024-03-28",
+   "note": "factor 0.6471 is not one of the detector's clean ratios"
+  },
+  {
+   "symbol": "CUPID",
+   "ex_date": "2024-04-04",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2024-04-04",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "SBGLP",
+   "ex_date": "2024-04-18",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 10:1, factor 0.1 on 2024-04-18",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "IIFL",
+   "ex_date": "2024-04-23",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 1029:1000, factor 0.971817 on 2024-04-23",
+   "note": "factor 0.9718 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "FMCGIETF",
+   "ex_date": "2024-05-10",
+   "kind": "LEDGER_ONLY",
+   "ledger": "SPLIT_OR_BONUS price ratio 0.1 (HIGH)",
+   "fmp": null,
+   "note": "no FMP share-count row for this instrument within 5 days"
+  },
+  {
+   "symbol": "SONAMLTD",
+   "ex_date": "2024-05-10",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2024-05-10",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "CANBK",
+   "ex_date": "2024-05-15",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:1, factor 0.2 on 2024-05-15",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "KEEPLEARN",
+   "ex_date": "2024-05-15",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 1581:1000, factor 0.632511 on 2024-05-15",
+   "note": "factor 0.6325 is not one of the detector's clean ratios"
+  },
+  {
+   "symbol": "SOLARA",
+   "ex_date": "2024-05-15",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 217:200, factor 0.921659 on 2024-05-15",
+   "note": "factor 0.9217 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "VARDMNPOLY",
+   "ex_date": "2024-05-17",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 10:1, factor 0.1 on 2024-05-17",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "BDL",
+   "ex_date": "2024-05-24",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2024-05-24",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "GMBREW",
+   "ex_date": "2024-05-24",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:4, factor 0.8 on 2024-05-24",
+   "note": "factor 0.8 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "INOXWIND",
+   "ex_date": "2024-05-24",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 4:1, factor 0.25 on 2024-05-24",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "SDBL",
+   "ex_date": "2024-05-24",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:2, factor 0.4 on 2024-05-24",
+   "note": "factor 0.4 is not one of the detector's clean ratios"
+  },
+  {
+   "symbol": "BALAXI",
+   "ex_date": "2024-05-30",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:1, factor 0.2 on 2024-05-30",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "DAVANGERE",
+   "ex_date": "2024-05-31",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 10:1, factor 0.1 on 2024-05-31",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "MOTILALOFS",
+   "ex_date": "2024-06-10",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 4:1, factor 0.25 on 2024-06-10",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "KAMOPAINTS",
+   "ex_date": "2024-06-14",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:1, factor 0.2 on 2024-06-14",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "KSHITIJPOL",
+   "ex_date": "2024-06-18",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 1081:1000, factor 0.925069 on 2024-06-18",
+   "note": "factor 0.9251 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "SOBHA",
+   "ex_date": "2024-06-19",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 1027:1000, factor 0.97371 on 2024-06-19",
+   "note": "factor 0.9737 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "PREMEXPLN",
+   "ex_date": "2024-06-21",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:1, factor 0.2 on 2024-06-21",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "SEPC",
+   "ex_date": "2024-06-25",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 1037:1000, factor 0.96432 on 2024-06-25",
+   "note": "factor 0.9643 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "AURIONPRO",
+   "ex_date": "2024-06-27",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2024-06-27",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "AVONMORE",
+   "ex_date": "2024-06-28",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 10:1, factor 0.1 on 2024-06-28",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "GPTINFRA",
+   "ex_date": "2024-07-03",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2024-07-03",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "REMSONSIND",
+   "ex_date": "2024-07-05",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:1, factor 0.2 on 2024-07-05",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "VERTOZ",
+   "ex_date": "2024-07-05",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2024-07-05",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "GATECH",
+   "ex_date": "2024-07-16",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 1159:1000, factor 0.862813 on 2024-07-16",
+   "note": "factor 0.8628 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "KPIGREEN",
+   "ex_date": "2024-07-18",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2024-07-18",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "ALMONDZ",
+   "ex_date": "2024-07-23",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 6:1, factor 0.166667 on 2024-07-23",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "AJMERA",
+   "ex_date": "2024-08-02",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 51:50, factor 0.980392 on 2024-08-02",
+   "note": "factor 0.9804 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "AARTECH",
+   "ex_date": "2024-08-09",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 3:2, factor 0.666667 on 2024-08-09",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "DJML",
+   "ex_date": "2024-08-09",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 3:1, factor 0.333333 on 2024-08-09",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "RUSHIL",
+   "ex_date": "2024-08-09",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 10:1, factor 0.1 on 2024-08-09",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "SAKUMA",
+   "ex_date": "2024-08-09",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:1, factor 0.2 on 2024-08-09",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "GRPLTD",
+   "ex_date": "2024-08-12",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 4:1, factor 0.25 on 2024-08-12",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "EIHAHOTELS",
+   "ex_date": "2024-08-13",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2024-08-13",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "CDSL",
+   "ex_date": "2024-08-23",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2024-08-23",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "VSTIND",
+   "ex_date": "2024-09-06",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 11:1, factor 0.0909091 on 2024-09-06",
+   "note": "factor 0.09091 is not one of the detector's clean ratios"
+  },
+  {
+   "symbol": "ANDHRAPAP",
+   "ex_date": "2024-09-11",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:1, factor 0.2 on 2024-09-11",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "SGIL",
+   "ex_date": "2024-09-11",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 128:125, factor 0.976562 on 2024-09-11",
+   "note": "factor 0.9766 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "BIGBLOC",
+   "ex_date": "2024-09-12",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2024-09-12",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "VBL",
+   "ex_date": "2024-09-12",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:2, factor 0.4 on 2024-09-12",
+   "note": "factor 0.4 is not one of the detector's clean ratios"
+  },
+  {
+   "symbol": "MONARCH",
+   "ex_date": "2024-09-13",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2024-09-13",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "SPORTKING",
+   "ex_date": "2024-09-13",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 10:1, factor 0.1 on 2024-09-13",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "RPPL",
+   "ex_date": "2024-09-17",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2024-09-17",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "NDL",
+   "ex_date": "2024-09-19",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 10:1, factor 0.1 on 2024-09-19",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "SAKSOFT",
+   "ex_date": "2024-09-19",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:4, factor 0.8 on 2024-09-19",
+   "note": "factor 0.8 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "AXITA",
+   "ex_date": "2024-09-20",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 4:3, factor 0.75 on 2024-09-20",
+   "note": "factor 0.75 is not one of the detector's clean ratios"
+  },
+  {
+   "symbol": "MINDTECK",
+   "ex_date": "2024-09-20",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:4, factor 0.8 on 2024-09-20",
+   "note": "factor 0.8 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "PHOENIXLTD",
+   "ex_date": "2024-09-20",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2024-09-20",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "RITES",
+   "ex_date": "2024-09-20",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2024-09-20",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "UEL",
+   "ex_date": "2024-09-20",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:4, factor 0.8 on 2024-09-20",
+   "note": "factor 0.8 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "SANGHVIMOV",
+   "ex_date": "2024-09-27",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2024-09-27",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "NBCC",
+   "ex_date": "2024-10-07",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 3:2, factor 0.666667 on 2024-10-07",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "HERCULES",
+   "ex_date": "2024-10-11",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 289:125, factor 0.432526 on 2024-10-11",
+   "note": "factor 0.4325 is not one of the detector's clean ratios"
+  },
+  {
+   "symbol": "VAISHALI",
+   "ex_date": "2024-10-15",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:1, factor 0.2 on 2024-10-15",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "HEG",
+   "ex_date": "2024-10-18",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:1, factor 0.2 on 2024-10-18",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "SUMEETINDS",
+   "ex_date": "2024-10-18",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "CONSOLIDATION 1:20, factor 20 on 2024-10-18",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "SUKHJITS",
+   "ex_date": "2024-10-25",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2024-10-25",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "PREMIERPOL",
+   "ex_date": "2024-11-05",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:1, factor 0.2 on 2024-11-05",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "MOTISONS",
+   "ex_date": "2024-11-08",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 10:1, factor 0.1 on 2024-11-08",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "ROTO",
+   "ex_date": "2024-11-08",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2024-11-08",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "WEL",
+   "ex_date": "2024-11-12",
+   "kind": "LEDGER_ONLY",
+   "ledger": "SPLIT_OR_BONUS price ratio 0.1 (HIGH)",
+   "fmp": null,
+   "note": "no FMP share-count row for this instrument within 5 days"
+  },
+  {
+   "symbol": "JTLIND",
+   "ex_date": "2024-11-14",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2024-11-14",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "SHAKTIPUMP",
+   "ex_date": "2024-11-25",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 6:1, factor 0.166667 on 2024-11-25",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "EASEMYTRIP",
+   "ex_date": "2024-11-29",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2024-11-29",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "DIACABS",
+   "ex_date": "2024-12-03",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 10:1, factor 0.1 on 2024-12-03",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "GLOBAL",
+   "ex_date": "2024-12-10",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:2, factor 0.4 on 2024-12-10",
+   "note": "factor 0.4 is not one of the detector's clean ratios"
+  },
+  {
+   "symbol": "SHRADHA",
+   "ex_date": "2024-12-10",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:2, factor 0.4 on 2024-12-10",
+   "note": "factor 0.4 is not one of the detector's clean ratios"
+  },
+  {
+   "symbol": "EXXARO",
+   "ex_date": "2024-12-13",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 10:1, factor 0.1 on 2024-12-13",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "PCJEWELLER",
+   "ex_date": "2024-12-16",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 10:1, factor 0.1 on 2024-12-16",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "SKYGOLD",
+   "ex_date": "2024-12-16",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 10:1, factor 0.1 on 2024-12-16",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "LINC",
+   "ex_date": "2024-12-20",
+   "kind": "RATIO_MISMATCH",
+   "ledger": "SPLIT_OR_BONUS price ratio 0.25 (HIGH)",
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2024-12-20",
+   "note": "same ex-date, factors differ by more than 2.5%"
+  },
+  {
+   "symbol": "MOKSH",
+   "ex_date": "2024-12-20",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 1139:1000, factor 0.877963 on 2024-12-20",
+   "note": "factor 0.878 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "HARDWYN",
+   "ex_date": "2024-12-27",
+   "kind": "RATIO_MISMATCH",
+   "ledger": "SPLIT_OR_BONUS price ratio 0.666667 (HIGH)",
+   "fmp": "SPLIT_OR_BONUS 7:5, factor 0.714286 on 2024-12-27",
+   "note": "same ex-date, factors differ by more than 2.5%"
+  },
+  {
+   "symbol": "NMDC",
+   "ex_date": "2024-12-27",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 3:1, factor 0.333333 on 2024-12-27",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "BANCOINDIA",
+   "ex_date": "2024-12-30",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2024-12-30",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "SURYAROSNI",
+   "ex_date": "2025-01-01",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2025-01-01",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "KPIGREEN",
+   "ex_date": "2025-01-03",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 3:2, factor 0.666667 on 2025-01-03",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "JAGSNPHARM",
+   "ex_date": "2025-01-08",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:2, factor 0.4 on 2025-01-08",
+   "note": "factor 0.4 is not one of the detector's clean ratios"
+  },
+  {
+   "symbol": "CALSOFT",
+   "ex_date": "2025-01-15",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 171:100, factor 0.584795 on 2025-01-15",
+   "note": "factor 0.5848 is not one of the detector's clean ratios"
+  },
+  {
+   "symbol": "KITEX",
+   "ex_date": "2025-01-17",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 3:1, factor 0.333333 on 2025-01-17",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "MAZDA",
+   "ex_date": "2025-01-28",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:1, factor 0.2 on 2025-01-28",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "BURNPUR",
+   "ex_date": "2025-01-30",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "CONSOLIDATION 1:5, factor 5 on 2025-01-30",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "JBMA",
+   "ex_date": "2025-01-31",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2025-01-31",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "REDTAPE",
+   "ex_date": "2025-02-04",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 4:1, factor 0.25 on 2025-02-04",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "KSOLVES",
+   "ex_date": "2025-02-06",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2025-02-06",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "AGIIL",
+   "ex_date": "2025-02-07",
+   "kind": "LEDGER_ONLY",
+   "ledger": "SPLIT_OR_BONUS price ratio 0.5 (HIGH)",
+   "fmp": null,
+   "note": "no FMP share-count row for this instrument within 5 days"
+  },
+  {
+   "symbol": "RAMAPHO",
+   "ex_date": "2025-02-07",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2025-02-07",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "EFCIL",
+   "ex_date": "2025-02-11",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2025-02-11",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "TTL",
+   "ex_date": "2025-02-12",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 10:1, factor 0.1 on 2025-02-12",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "TARIL",
+   "ex_date": "2025-02-14",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2025-02-14",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "KOTHARIPRO",
+   "ex_date": "2025-02-18",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2025-02-18",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "JINDWORLD",
+   "ex_date": "2025-02-28",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:1, factor 0.2 on 2025-02-28",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "COASTCORP",
+   "ex_date": "2025-03-04",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:1, factor 0.2 on 2025-03-04",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "MGEL",
+   "ex_date": "2025-03-04",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2025-03-04",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "ANANDRATHI",
+   "ex_date": "2025-03-05",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2025-03-05",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "IOLCP",
+   "ex_date": "2025-03-11",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:1, factor 0.2 on 2025-03-11",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "GREENLAM",
+   "ex_date": "2025-03-21",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2025-03-21",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "ACUTAAS",
+   "ex_date": "2025-04-25",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2025-04-25",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "BASML",
+   "ex_date": "2025-04-30",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 261:250, factor 0.957854 on 2025-04-30",
+   "note": "factor 0.9579 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "UNITEDPOLY",
+   "ex_date": "2025-05-02",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 10:1, factor 0.1 on 2025-05-02",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "ABFRL",
+   "ex_date": "2025-05-22",
+   "kind": "LEDGER_ONLY",
+   "ledger": "SPLIT_OR_BONUS price ratio 0.333333 (HIGH)",
+   "fmp": null,
+   "note": "no FMP share-count row for this instrument within 5 days"
+  },
+  {
+   "symbol": "VESUVIUS",
+   "ex_date": "2025-06-10",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 10:1, factor 0.1 on 2025-06-10",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "VIMTALABS",
+   "ex_date": "2025-06-13",
+   "kind": "LEDGER_ONLY",
+   "ledger": "SPLIT_OR_BONUS price ratio 0.5 (HIGH)",
+   "fmp": null,
+   "note": "no FMP share-count row for this instrument within 5 days"
+  },
+  {
+   "symbol": "BAJFINANCE",
+   "ex_date": "2025-06-16",
+   "kind": "RATIO_MISMATCH",
+   "ledger": "SPLIT_OR_BONUS price ratio 0.1 (HIGH)",
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2025-06-16",
+   "note": "same ex-date, factors differ by more than 2.5%"
+  },
+  {
+   "symbol": "VERTOZ",
+   "ex_date": "2025-06-25",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "CONSOLIDATION 1:10, factor 10 on 2025-06-25",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "CCAVENUE",
+   "ex_date": "2025-06-26",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 559:500, factor 0.894454 on 2025-06-26",
+   "note": "factor 0.8945 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "CONCOR",
+   "ex_date": "2025-07-04",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:4, factor 0.8 on 2025-07-04",
+   "note": "factor 0.8 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "IRISDOREME",
+   "ex_date": "2025-07-04",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2025-07-04",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "PARAS",
+   "ex_date": "2025-07-04",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2025-07-04",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "TTL",
+   "ex_date": "2025-07-04",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 513:500, factor 0.974659 on 2025-07-04",
+   "note": "factor 0.9747 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "ROTO",
+   "ex_date": "2025-07-11",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 3:1, factor 0.333333 on 2025-07-11",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "ANUHPHR",
+   "ex_date": "2025-07-15",
+   "kind": "LEDGER_ONLY",
+   "ledger": "SPLIT_OR_BONUS price ratio 0.5 (HIGH)",
+   "fmp": null,
+   "note": "no FMP share-count row for this instrument within 5 days"
+  },
+  {
+   "symbol": "KILITCH",
+   "ex_date": "2025-07-15",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 1021:1000, factor 0.979432 on 2025-07-15",
+   "note": "factor 0.9794 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "INDOTHAI",
+   "ex_date": "2025-07-18",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 10:1, factor 0.1 on 2025-07-18",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "JTEKTINDIA",
+   "ex_date": "2025-07-25",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 511:500, factor 0.978474 on 2025-07-25",
+   "note": "factor 0.9785 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "KELLTONTEC",
+   "ex_date": "2025-07-25",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:1, factor 0.2 on 2025-07-25",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "INOXWIND",
+   "ex_date": "2025-07-29",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 507:500, factor 0.986193 on 2025-07-29",
+   "note": "factor 0.9862 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "INDIAGLYCO",
+   "ex_date": "2025-08-12",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2025-08-12",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "DEVIT",
+   "ex_date": "2025-08-21",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:2, factor 0.4 on 2025-08-21",
+   "note": "factor 0.4 is not one of the detector's clean ratios"
+  },
+  {
+   "symbol": "AARON",
+   "ex_date": "2025-08-25",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2025-08-25",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "KARURVYSYA",
+   "ex_date": "2025-08-26",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 6:5, factor 0.833333 on 2025-08-26",
+   "note": "factor 0.8333 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "STEELCAS",
+   "ex_date": "2025-08-29",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:1, factor 0.2 on 2025-08-29",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "PAVNAIND",
+   "ex_date": "2025-09-01",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 10:1, factor 0.1 on 2025-09-01",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "FISCHER",
+   "ex_date": "2025-09-12",
+   "kind": "LEDGER_ONLY",
+   "ledger": "SPLIT_OR_BONUS price ratio 0.1 (HIGH)",
+   "fmp": null,
+   "note": "no FMP share-count row for this instrument within 5 days"
+  },
+  {
+   "symbol": "GODFRYPHLP",
+   "ex_date": "2025-09-16",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 3:1, factor 0.333333 on 2025-09-16",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "ADANIPOWER",
+   "ex_date": "2025-09-22",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:1, factor 0.2 on 2025-09-22",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "TIMETECHNO",
+   "ex_date": "2025-09-23",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2025-09-23",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "NAZARA",
+   "ex_date": "2025-09-26",
+   "kind": "RATIO_MISMATCH",
+   "ledger": "SPLIT_OR_BONUS price ratio 0.25 (MEDIUM)",
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2025-09-26",
+   "note": "same ex-date, factors differ by more than 2.5%"
+  },
+  {
+   "symbol": "SUMEETINDS",
+   "ex_date": "2025-10-03",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:1, factor 0.2 on 2025-10-03",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "SIGMA",
+   "ex_date": "2025-10-06",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 10:1, factor 0.1 on 2025-10-06",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "UNIVASTU",
+   "ex_date": "2025-10-13",
+   "kind": "LEDGER_ONLY",
+   "ledger": "SPLIT_OR_BONUS price ratio 0.333333 (HIGH)",
+   "fmp": null,
+   "note": "no FMP share-count row for this instrument within 5 days"
+  },
+  {
+   "symbol": "ABINFRA",
+   "ex_date": "2025-10-17",
+   "kind": "LEDGER_ONLY",
+   "ledger": "SPLIT_OR_BONUS price ratio 0.1 (HIGH)",
+   "fmp": null,
+   "note": "no FMP share-count row for this instrument within 5 days"
+  },
+  {
+   "symbol": "VIVIANA",
+   "ex_date": "2025-11-19",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 8:5, factor 0.625 on 2025-11-19",
+   "note": "factor 0.625 is not one of the detector's clean ratios"
+  },
+  {
+   "symbol": "HDFCAMC",
+   "ex_date": "2025-11-26",
+   "kind": "LEDGER_ONLY",
+   "ledger": "SPLIT_OR_BONUS price ratio 0.5 (MEDIUM)",
+   "fmp": null,
+   "note": "no FMP share-count row for this instrument within 5 days"
+  },
+  {
+   "symbol": "SIKKO",
+   "ex_date": "2025-11-27",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 10:1, factor 0.1 on 2025-11-27",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "SIKKO",
+   "ex_date": "2025-12-08",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2025-12-08",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "BECTORFOOD",
+   "ex_date": "2025-12-12",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:1, factor 0.2 on 2025-12-12",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "BHARATRAS",
+   "ex_date": "2025-12-12",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2025-12-12",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "MONEYBOXX",
+   "ex_date": "2025-12-15",
+   "kind": "LEDGER_ONLY",
+   "ledger": "SPLIT_OR_BONUS price ratio 0.5 (HIGH)",
+   "fmp": null,
+   "note": "no FMP share-count row for this instrument within 5 days"
+  },
+  {
+   "symbol": "ORIENTTECH",
+   "ex_date": "2026-01-05",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 11:10, factor 0.909091 on 2026-01-05",
+   "note": "factor 0.9091 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "SKMEGGPROD",
+   "ex_date": "2026-01-12",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2026-01-12",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "AIIL",
+   "ex_date": "2026-01-13",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:1, factor 0.2 on 2026-01-13",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "AJMERA",
+   "ex_date": "2026-01-14",
+   "kind": "DATE_MISMATCH",
+   "ledger": "SPLIT_OR_BONUS price ratio 0.2 (HIGH)",
+   "fmp": "SPLIT_OR_BONUS 5:1, factor 0.2 on 2026-01-15",
+   "note": "FMP's date is +1 calendar day(s) from the ledger's"
+  },
+  {
+   "symbol": "BESTAGRO",
+   "ex_date": "2026-01-16",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 15:1, factor 0.0666667 on 2026-01-16",
+   "note": "factor 0.06667 is not one of the detector's clean ratios"
+  },
+  {
+   "symbol": "AXITA",
+   "ex_date": "2026-02-13",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 11:10, factor 0.909091 on 2026-02-13",
+   "note": "factor 0.9091 is between 0.75 and 1.35: below the detector's threshold"
+  },
+  {
+   "symbol": "DELPHIFX",
+   "ex_date": "2026-02-13",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 3:1, factor 0.333333 on 2026-02-13",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "AQYLON",
+   "ex_date": "2026-03-05",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 10:1, factor 0.1 on 2026-03-05",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "SILVERTUC",
+   "ex_date": "2026-03-06",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2026-03-06",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "CUPID",
+   "ex_date": "2026-03-09",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:1, factor 0.2 on 2026-03-09",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "METROPOLIS",
+   "ex_date": "2026-03-20",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 4:1, factor 0.25 on 2026-03-20",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "KILITCH",
+   "ex_date": "2026-03-24",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2026-03-24",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "HIRECT",
+   "ex_date": "2026-03-27",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2026-03-27",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "IRB",
+   "ex_date": "2026-03-30",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2026-03-30",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "RNBDENIMS",
+   "ex_date": "2026-04-02",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2026-04-02",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "GRAUWEIL",
+   "ex_date": "2026-04-20",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 2:1, factor 0.5 on 2026-04-20",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "AVROIND",
+   "ex_date": "2026-05-05",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 10:1, factor 0.1 on 2026-05-05",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "LEMERITE",
+   "ex_date": "2026-05-29",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 5:1, factor 0.2 on 2026-05-29",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "E2E",
+   "ex_date": "2026-06-05",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 10:1, factor 0.1 on 2026-06-05",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "CUB",
+   "ex_date": "2026-06-12",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 4:3, factor 0.75 on 2026-06-12",
+   "note": "factor 0.75 is not one of the detector's clean ratios"
+  },
+  {
+   "symbol": "BRIGADE",
+   "ex_date": "2026-06-17",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 4:3, factor 0.75 on 2026-06-17",
+   "note": "factor 0.75 is not one of the detector's clean ratios"
+  },
+  {
+   "symbol": "KOTYARK",
+   "ex_date": "2026-06-24",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 11:1, factor 0.0909091 on 2026-06-24",
+   "note": "factor 0.09091 is not one of the detector's clean ratios"
+  },
+  {
+   "symbol": "GOLDIAM",
+   "ex_date": "2026-07-10",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 4:3, factor 0.75 on 2026-07-10",
+   "note": "factor 0.75 is not one of the detector's clean ratios"
+  },
+  {
+   "symbol": "HARDWYN",
+   "ex_date": "2026-07-28",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 7:5, factor 0.714286 on 2026-07-28",
+   "note": "factor 0.7143 is not one of the detector's clean ratios"
+  },
+  {
+   "symbol": "SABEVENTS",
+   "ex_date": "2026-08-05",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "CONSOLIDATION 1:20, factor 20 on 2026-08-05",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "KSE",
+   "ex_date": "2026-08-17",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 10:1, factor 0.1 on 2026-08-17",
+   "note": "the detector could have seen this move; check the NSE closes on that date"
+  },
+  {
+   "symbol": "DUCON",
+   "ex_date": "2026-08-25",
+   "kind": "FMP_ONLY",
+   "ledger": null,
+   "fmp": "SPLIT_OR_BONUS 707:500, factor 0.707214 on 2026-08-25",
+   "note": "factor 0.7072 is not one of the detector's clean ratios"
+  }
+ ],
+ "inputs": {
+  "ledger": {
+   "version": "v1",
+   "digest": "f2cef1499d9b5e84dc84db5dac8ee01712bdc20b3883801282e9293f5cc835c9",
+   "detector": "ca_detect/1",
+   "source_snapshot_id": "ds-55f743b2f32a4243",
+   "entries": 249
+  },
+  "ledger_path": "governance/corporate_actions/nse-ca-v1.json",
+  "fmp": {
+   "files": [
+    "market=NSE/part-0.parquet"
+   ],
+   "provider_dataset": "splits_in",
+   "curator_version": "1+instruments=b282c18839900634",
+   "table": "reference/corporate_actions/dataset=splits_in",
+   "ingest": [
+    "quarantine/fmp/dataset=splits_in/ingest_date=2026-12-22"
+   ]
+  },
+  "instrument_build": "b282c18839900634",
+  "universe": "docs/fmp/evidence/universes/in_universe.txt",
+  "gate_declared_utc": "2026-12-22T16:20:00Z"
+ },
+ "not_compared_examples": {
+  "the instrument has no FMP symbol": [
+   "UVSL 2019-10-07",
+   "UVSL 2019-10-09",
+   "UVSL 2019-10-10",
+   "UVSL 2019-10-14",
+   "UVSL 2019-10-30",
+   "UVSL 2019-11-06",
+   "UVSL 2019-12-18",
+   "UVSL 2019-12-20",
+   "UVSL 2019-12-30",
+   "UVSL 2020-01-09",
+   "UVSL 2020-01-10",
+   "UVSL 2020-01-13",
+   "UVSL 2020-01-14",
+   "UVSL 2020-01-15",
+   "UVSL 2020-01-17",
+   "UVSL 2020-02-03",
+   "UVSL 2020-02-04",
+   "UVSL 2020-02-10",
+   "UVSL 2020-02-14",
+   "UVSL 2020-02-20",
+   "UVSL 2020-02-24",
+   "UVSL 2020-02-26",
+   "UVSL 2020-02-27",
+   "UVSL 2020-03-02",
+   "UVSL 2020-03-03",
+   "KSERASERA 2020-03-09",
+   "KSERASERA 2020-03-17",
+   "IBULHSGFIN 2020-03-19",
+   "KSERASERA 2020-03-24",
+   "KSERASERA 2020-03-26",
+   "KSERASERA 2020-03-27",
+   "KSERASERA 2020-04-09",
+   "KSERASERA 2020-04-13",
+   "KSERASERA 2020-04-15",
+   "KSERASERA 2020-04-17",
+   "KSERASERA 2020-04-21",
+   "KSERASERA 2020-04-23",
+   "KSERASERA 2020-04-24",
+   "KSERASERA 2020-04-27",
+   "KSERASERA 2020-04-29",
+   "KSERASERA 2020-05-05",
+   "KSERASERA 2020-05-06",
+   "VISHAL 2020-12-16",
+   "HDFCNIFETF 2021-02-17",
+   "HDFCSENETF 2021-02-17",
+   "KOTAKGOLD 2021-07-22",
+   "ICICI500 2021-10-28",
+   "BSLSENETFG 2021-11-25",
+   "VISHAL 2022-03-10",
+   "COSMOFILMS 2022-06-16",
+   "MINDAIND 2022-07-07",
+   "SONAMCLOCK 2022-07-14",
+   "MOLOWVOL 2022-08-11",
+   "MOMOMENTUM 2022-08-11",
+   "ICICIMOM30 2022-08-12",
+   "ICICIBANKN 2022-09-01",
+   "ICICITECH 2022-09-01",
+   "TDPOWERSYS 2022-10-31",
+   "UTINIFTETF 2023-09-25",
+   "HDFCLOWVOL 2023-10-20",
+   "HDFCMID150 2023-10-20",
+   "HDFCMOMENT 2023-10-20",
+   "HDFCNEXT50 2023-10-20",
+   "HDFCNIF100 2023-10-20",
+   "KRISHANA 2023-10-25",
+   "HDFCNIFBAN 2024-02-02",
+   "HDFCNIFIT 2024-02-02",
+   "HDFCPVTBAN 2024-02-02",
+   "HDFCSENSEX 2024-02-02",
+   "LOWVOLIETF 2024-03-01",
+   "NV20IETF 2024-03-01",
+   "PVTBANIETF 2024-03-01",
+   "ALPL30IETF 2024-05-10",
+   "MIDCAPIETF 2024-05-10",
+   "MIDSELIETF 2024-05-10",
+   "NIF100IETF 2024-05-10",
+   "QUAL30IETF 2024-05-10",
+   "GROWWGOLD 2026-02-06",
+   "QNIFTY 2026-02-13",
+   "BANKNIFTY1 2026-02-27",
+   "CONS 2026-02-27",
+   "MIDCAP 2026-02-27",
+   "NV20 2026-02-27",
+   "MIDQ50ADD 2026-07-03",
+   "MWL 2026-07-10",
+   "IVZINNIFTY 2026-07-31",
+   "KIRLPNU 2026-08-18",
+   "TDPOWERSYS 2026-08-24",
+   "CORDELIA 2026-08-25",
+   "GOLDADD 2026-08-28",
+   "SILVERADD 2026-08-28"
+  ]
+ }
+}

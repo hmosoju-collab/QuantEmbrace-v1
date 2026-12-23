@@ -499,6 +499,122 @@ def validate_all(base: Path, symbols: list[str], start: date, end: date) -> dict
 
 
 # ── promote stage ─────────────────────────────────────────────────────────────
+#
+# A year partition is MERGED, never replaced. Until 2026-12-22 promote wrote
+# each year group of the run's [start, end] window straight over
+# year={Y}/part-0.parquet, so an incremental run (e.g. --start 2026-07-01)
+# replaced a full year with the window's rows only. That is how SPY/TLT/GLD
+# lost 2026-01-02 … 2026-06-30 on 2026-07-14 (docs/fmp/evidence/
+# E03-S1-us-restore.md). Now: existing rows + new rows, one row per NY date;
+# for a date already in the lake the existing source values win and every
+# difference is logged (stdout + quarantine/us_eod/_promote_log.json).
+# prev_close is derived, so it is recomputed over the merged year, seeded by
+# the previous year's last close. A partition whose content would not change
+# is not rewritten (pinned snapshots keep verifying).
+
+SOURCE_VALUE_COLS = ["open", "high", "low", "close", "adj_close", "volume"]
+
+
+def _ny_dates(ts: pd.Series) -> pd.Series:
+    return ts.dt.tz_convert(NY_TZ).dt.date
+
+
+def _prev_year_last_close(base: Path, symbol: str, year: int) -> float | None:
+    f = _lake_dir(base, symbol, year - 1) / "part-0.parquet"
+    if not f.exists():
+        return None
+    prev = pd.read_parquet(f, columns=["timestamp", "close"]).sort_values("timestamp")
+    return float(prev["close"].iloc[-1]) if len(prev) else None
+
+
+def _same(a: Any, b: Any) -> bool:
+    if pd.isna(a) and pd.isna(b):
+        return True
+    return bool(a == b)
+
+
+def merge_year_partition(existing: pd.DataFrame | None, new: pd.DataFrame,
+                         seed_close: float | None) -> tuple[pd.DataFrame, list[dict], bool]:
+    """Merge one symbol-year: ``existing`` (the lake file, or None) with ``new``
+    (this run's rows, canonical columns). Returns (merged, conflicts, changed).
+
+    * one row per NY date; dates only in ``new`` are added;
+    * on a date in both, the existing row is kept; each source column whose
+      value differs is reported in ``conflicts`` (never silently replaced);
+    * prev_close is recomputed over the merged rows (seeded by ``seed_close``);
+      a changed prev_close on an existing row is reported as kind="derived";
+    * ``changed`` is False when the merged frame equals ``existing``.
+    """
+    new = new.sort_values("timestamp").reset_index(drop=True)
+    conflicts: list[dict] = []
+    if existing is None or existing.empty:
+        merged = new.copy()
+        existing_dates: set = set()
+    else:
+        existing = existing[PARQUET_SCHEMA_COLS].astype(new.dtypes.to_dict())
+        existing = existing.sort_values("timestamp").reset_index(drop=True)
+        e_dates = _ny_dates(existing["timestamp"])
+        n_dates = _ny_dates(new["timestamp"])
+        existing_dates = set(e_dates)
+        e_by_date = existing.set_index(e_dates.values)
+        for i, d in enumerate(n_dates):
+            if d not in existing_dates:
+                continue
+            for col in SOURCE_VALUE_COLS:
+                ev, sv = e_by_date.at[d, col], new.at[i, col]
+                if not _same(ev, sv):
+                    conflicts.append({"date": d.isoformat(), "column": col, "kind": "source",
+                                      "existing": None if pd.isna(ev) else float(ev),
+                                      "source": None if pd.isna(sv) else float(sv),
+                                      "kept": "existing"})
+        added = new[~n_dates.isin(existing_dates).values]
+        merged = pd.concat([existing, added], ignore_index=True)
+    merged = merged.sort_values("timestamp").reset_index(drop=True)
+    old_prev = merged["prev_close"].copy()
+    merged["prev_close"] = merged["close"].shift(1)
+    if len(merged):
+        merged.loc[0, "prev_close"] = seed_close if seed_close is not None else float("nan")
+    merged = merged.astype(new.dtypes.to_dict())[PARQUET_SCHEMA_COLS]
+    m_dates = _ny_dates(merged["timestamp"])
+    for i, d in enumerate(m_dates):
+        if d in existing_dates and not _same(old_prev.iloc[i], merged.at[i, "prev_close"]):
+            conflicts.append({"date": d.isoformat(), "column": "prev_close", "kind": "derived",
+                              "existing": None if pd.isna(old_prev.iloc[i]) else float(old_prev.iloc[i]),
+                              "source": None if pd.isna(merged.at[i, "prev_close"])
+                              else float(merged.at[i, "prev_close"]),
+                              "kept": "recomputed"})
+    if existing is None or existing.empty:
+        changed = True
+    else:
+        changed = len(merged) != len(existing) or not merged.equals(existing)
+    return merged, conflicts, changed
+
+
+def _merge_universe_ref(path: Path, run: dict) -> dict:
+    """Fold this run's universe entries into the existing reference file: a
+    symbol-subset run must not drop the other symbols (the 2026-07-14 run
+    shrank us_universe.json from 97 symbols to 3)."""
+    if not path.exists():
+        return run
+    old = json.loads(path.read_text())
+    symbols = dict(old.get("symbols", {}))
+    for s, v in run["symbols"].items():
+        prev = symbols.get(s, {})
+        firsts = [x for x in (prev.get("first_date"), v.get("first_date")) if x]
+        lasts = [x for x in (prev.get("last_date"), v.get("last_date")) if x]
+        symbols[s] = {**prev, **v,
+                      "first_date": min(firsts) if firsts else None,
+                      "last_date": max(lasts) if lasts else None}
+    promoted = sorted(set(old.get("promoted", [])) | set(run["promoted"]))
+    excluded = sorted((set(old.get("excluded", [])) | set(run["excluded"])) - set(promoted))
+    old_range = old.get("range") or run["range"]
+    return {
+        "generated_at": run["generated_at"],
+        "range": {"start": min(old_range["start"], run["range"]["start"]),
+                  "end": max(old_range["end"], run["range"]["end"])},
+        "promoted": promoted, "excluded": excluded, "symbols": symbols,
+    }
+
 
 def promote_all(base: Path, start: date, end: date) -> dict:
     qdir = _quarantine_dir(base)
@@ -508,7 +624,8 @@ def promote_all(base: Path, start: date, end: date) -> dict:
     report = json.loads(report_file.read_text())
 
     promoted, skipped = [], []
-    files_written = 0
+    files_written = files_unchanged = 0
+    all_conflicts: list[dict] = []
     for sym, info in sorted(report["symbols"].items()):
         if info["verdict"] == "FAIL":
             skipped.append(sym)
@@ -530,25 +647,56 @@ def promote_all(base: Path, start: date, end: date) -> dict:
         df["market"] = "US"
         df["segment"] = "EQ"
         df["interval"] = "1d"
-        df["prev_close"] = df["close"].shift(1)
+        df["prev_close"] = df["close"].shift(1)  # recomputed per merged year below
         df["delivery_qty"] = None
         df["delivery_pct"] = None
         df["source"] = "yahoo"
         df["trust_level"] = "MEDIUM"  # free source, cross-validated vs nasdaq
         df = df[PARQUET_SCHEMA_COLS]
 
-        for year, grp in df.groupby(df["timestamp"].dt.year):
+        # Ascending years: a year's prev_close seed reads the previous year's
+        # partition, which this loop may just have written.
+        for year, grp in sorted(df.groupby(df["timestamp"].dt.year), key=lambda kv: kv[0]):
             lake_dir = _lake_dir(base, sym, int(year))
+            target = lake_dir / "part-0.parquet"
+            existing = pd.read_parquet(target) if target.exists() else None
+            merged, conflicts, changed = merge_year_partition(
+                existing, grp.reset_index(drop=True),
+                _prev_year_last_close(base, sym, int(year)))
+            n_existing = 0 if existing is None else len(existing)
+            for c in conflicts:
+                all_conflicts.append({"symbol": sym, "year": int(year), **c})
+            n_src = sum(1 for c in conflicts if c["kind"] == "source")
+            print(f"  {sym} {year}: existing {n_existing} + window {len(grp)} → "
+                  f"{len(merged)} rows; {n_src} source conflicts (existing kept), "
+                  f"{len(conflicts) - n_src} prev_close recomputed; "
+                  f"{'written' if changed else 'unchanged'}")
+            for c in conflicts[:5]:
+                print(f"    [{c['kind'].upper()}] {sym} {c['date']} {c['column']}: "
+                      f"existing={c['existing']} source={c['source']} → kept {c['kept']}")
+            if len(conflicts) > 5:
+                print(f"    … {len(conflicts) - 5} more in _promote_log.json")
+            if not changed:
+                files_unchanged += 1
+                continue
             lake_dir.mkdir(parents=True, exist_ok=True)
-            table = pa.Table.from_pandas(grp.reset_index(drop=True), preserve_index=False)
-            pq.write_table(table, lake_dir / "part-0.parquet", compression="snappy")
+            table = pa.Table.from_pandas(merged, preserve_index=False)
+            pq.write_table(table, target, compression="snappy")
             files_written += 1
         promoted.append(sym)
 
+    now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    (qdir / "_promote_log.json").write_text(json.dumps({
+        "generated_at": now,
+        "range": {"start": start.isoformat(), "end": end.isoformat()},
+        "files_written": files_written, "files_unchanged": files_unchanged,
+        "conflicts": all_conflicts,
+    }, indent=2, sort_keys=True))
+
     universe_ref = base / "reference" / "us_universe.json"
     universe_ref.parent.mkdir(parents=True, exist_ok=True)
-    universe_ref.write_text(json.dumps({
-        "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+    run_ref = {
+        "generated_at": now,
         "range": {"start": start.isoformat(), "end": end.isoformat()},
         "promoted": promoted, "excluded": skipped,
         "symbols": {s: {"type": report["symbols"][s]["type"],
@@ -556,12 +704,16 @@ def promote_all(base: Path, start: date, end: date) -> dict:
                         "first_date": report["symbols"][s].get("first_date"),
                         "last_date": report["symbols"][s].get("last_date")}
                     for s in promoted},
-    }, indent=2, sort_keys=True))
+    }
+    universe_ref.write_text(json.dumps(_merge_universe_ref(universe_ref, run_ref),
+                                       indent=2, sort_keys=True))
 
-    print(f"  Promoted {len(promoted)} symbols ({files_written} parquet files); "
+    print(f"  Promoted {len(promoted)} symbols ({files_written} parquet files written, "
+          f"{files_unchanged} unchanged, {len(all_conflicts)} logged differences); "
           f"excluded {len(skipped)}: {', '.join(skipped) or '—'}")
     print(f"  Universe reference → {universe_ref}")
-    return {"promoted": promoted, "excluded": skipped, "files": files_written}
+    return {"promoted": promoted, "excluded": skipped, "files": files_written,
+            "files_unchanged": files_unchanged, "conflicts": all_conflicts}
 
 
 # ── snapshot stage ────────────────────────────────────────────────────────────

@@ -2,3 +2,7 @@
 #
 # Runtime, test, and lint dependencies are currently consolidated in
 # services/requirements.txt for Phase 1 CI stability.
+
+# qe / qe.ai tests: tests/qe/ai/test_ai_fusion.py is property-based. Same floor as
+# services/requirements.txt (CI's test-qe job installs it inline).
+hypothesis>=6.98.0

@@ -1,0 +1,6810 @@
+{
+ "generated_utc": "2026-12-22T23:05:29+00:00",
+ "command": "python scripts/backtest/sec_restatement_check.py run --fetch",
+ "builds": {
+  "income": {
+   "dataset": "income_statement",
+   "build_id": "38589d0e972f2ac4",
+   "approval": {
+    "approved_by": "Hari Mosoju",
+    "approved_on": "2026-12-22",
+    "backtest_eligible": false,
+    "eligibility_note": "FILED available_at from filing dates; restated values may sit under original filing dates (review finding #8) \u2014 not backtest-eligible until checked against SEC originals.",
+    "trust_state": "PROMOTED"
+   }
+  },
+  "balance": {
+   "dataset": "balance_sheet_statement",
+   "build_id": "04c6bfa65b6e4e01",
+   "approval": {
+    "approved_by": "Hari Mosoju",
+    "approved_on": "2026-12-22",
+    "backtest_eligible": false,
+    "eligibility_note": "As income_statement.",
+    "trust_state": "PROMOTED"
+   }
+  },
+  "cashflow": {
+   "dataset": "cash_flow_statement",
+   "build_id": "d71704886687e0ef",
+   "approval": {
+    "approved_by": "Hari Mosoju",
+    "approved_on": "2026-12-22",
+    "backtest_eligible": false,
+    "eligibility_note": "As income_statement.",
+    "trust_state": "PROMOTED"
+   }
+  }
+ },
+ "ingest_dir": "backtest-data/raw/sec_companyfacts/ingest=20261222T230418Z",
+ "seed": "e11-s1-sec-restatement",
+ "freqs": [
+  "annual",
+  "quarter"
+ ],
+ "companies": 60,
+ "companies_with_facts": 60,
+ "companies_without_facts": [],
+ "sample": [
+  {
+   "symbol": "AAPL",
+   "cik": 320193,
+   "sector": "Technology",
+   "history": "FMP history >= 30 y",
+   "annual_rows": 42
+  },
+  {
+   "symbol": "NG",
+   "cik": 1173420,
+   "sector": "Basic Materials",
+   "history": "FMP history 17-29 y",
+   "annual_rows": 22
+  },
+  {
+   "symbol": "AA",
+   "cik": 1675149,
+   "sector": "Basic Materials",
+   "history": "FMP history <= 16 y",
+   "annual_rows": 10
+  },
+  {
+   "symbol": "IP",
+   "cik": 51434,
+   "sector": "Basic Materials",
+   "history": "FMP history >= 30 y",
+   "annual_rows": 41
+  },
+  {
+   "symbol": "ECHO",
+   "cik": 1415404,
+   "sector": "Communication Services",
+   "history": "FMP history 17-29 y",
+   "annual_rows": 18
+  },
+  {
+   "symbol": "FOXA",
+   "cik": 1754301,
+   "sector": "Communication Services",
+   "history": "FMP history <= 16 y",
+   "annual_rows": 8
+  },
+  {
+   "symbol": "OMC",
+   "cik": 29989,
+   "sector": "Communication Services",
+   "history": "FMP history >= 30 y",
+   "annual_rows": 41
+  },
+  {
+   "symbol": "TPR",
+   "cik": 1116132,
+   "sector": "Consumer Cyclical",
+   "history": "FMP history 17-29 y",
+   "annual_rows": 26
+  },
+  {
+   "symbol": "BFI",
+   "cik": 1723580,
+   "sector": "Consumer Cyclical",
+   "history": "FMP history <= 16 y",
+   "annual_rows": 6
+  },
+  {
+   "symbol": "ANF",
+   "cik": 1018840,
+   "sector": "Consumer Cyclical",
+   "history": "FMP history >= 30 y",
+   "annual_rows": 30
+  },
+  {
+   "symbol": "INGR",
+   "cik": 1046257,
+   "sector": "Consumer Defensive",
+   "history": "FMP history 17-29 y",
+   "annual_rows": 29
+  },
+  {
+   "symbol": "KVUE",
+   "cik": 1944048,
+   "sector": "Consumer Defensive",
+   "history": "FMP history <= 16 y",
+   "annual_rows": 3
+  },
+  {
+   "symbol": "KMB",
+   "cik": 55785,
+   "sector": "Consumer Defensive",
+   "history": "FMP history >= 30 y",
+   "annual_rows": 41
+  },
+  {
+   "symbol": "PXD",
+   "cik": 1038357,
+   "sector": "Energy",
+   "history": "FMP history 17-29 y",
+   "annual_rows": 27
+  },
+  {
+   "symbol": "AR",
+   "cik": 1433270,
+   "sector": "Energy",
+   "history": "FMP history <= 16 y",
+   "annual_rows": 13
+  },
+  {
+   "symbol": "CTRA",
+   "cik": 858470,
+   "sector": "Energy",
+   "history": "FMP history >= 30 y",
+   "annual_rows": 36
+  },
+  {
+   "symbol": "PRU",
+   "cik": 1137774,
+   "sector": "Financial Services",
+   "history": "FMP history 17-29 y",
+   "annual_rows": 25
+  },
+  {
+   "symbol": "TW",
+   "cik": 1758730,
+   "sector": "Financial Services",
+   "history": "FMP history <= 16 y",
+   "annual_rows": 7
+  },
+  {
+   "symbol": "RJF",
+   "cik": 720005,
+   "sector": "Financial Services",
+   "history": "FMP history >= 30 y",
+   "annual_rows": 42
+  },
+  {
+   "symbol": "DXCM",
+   "cik": 1093557,
+   "sector": "Healthcare",
+   "history": "FMP history 17-29 y",
+   "annual_rows": 21
+  },
+  {
+   "symbol": "OM",
+   "cik": 1484612,
+   "sector": "Healthcare",
+   "history": "FMP history <= 16 y",
+   "annual_rows": 6
+  },
+  {
+   "symbol": "IDXX",
+   "cik": 874716,
+   "sector": "Healthcare",
+   "history": "FMP history >= 30 y",
+   "annual_rows": 35
+  },
+  {
+   "symbol": "RSG",
+   "cik": 1060391,
+   "sector": "Industrials",
+   "history": "FMP history 17-29 y",
+   "annual_rows": 28
+  },
+  {
+   "symbol": "OTIS",
+   "cik": 1781335,
+   "sector": "Industrials",
+   "history": "FMP history <= 16 y",
+   "annual_rows": 6
+  },
+  {
+   "symbol": "GWW",
+   "cik": 277135,
+   "sector": "Industrials",
+   "history": "FMP history >= 30 y",
+   "annual_rows": 41
+  },
+  {
+   "symbol": "EQIX",
+   "cik": 1101239,
+   "sector": "Real Estate",
+   "history": "FMP history 17-29 y",
+   "annual_rows": 26
+  },
+  {
+   "symbol": "CBL",
+   "cik": 910612,
+   "sector": "Real Estate",
+   "history": "FMP history <= 16 y",
+   "annual_rows": 5
+  },
+  {
+   "symbol": "WELL",
+   "cik": 766704,
+   "sector": "Real Estate",
+   "history": "FMP history >= 30 y",
+   "annual_rows": 41
+  },
+  {
+   "symbol": "VRSK",
+   "cik": 1442145,
+   "sector": "Technology",
+   "history": "FMP history 17-29 y",
+   "annual_rows": 17
+  },
+  {
+   "symbol": "ML",
+   "cik": 1807846,
+   "sector": "Technology",
+   "history": "FMP history <= 16 y",
+   "annual_rows": 5
+  },
+  {
+   "symbol": "CIEN",
+   "cik": 936395,
+   "sector": "Technology",
+   "history": "FMP history >= 30 y",
+   "annual_rows": 30
+  },
+  {
+   "symbol": "NRG",
+   "cik": 1013871,
+   "sector": "Utilities",
+   "history": "FMP history 17-29 y",
+   "annual_rows": 23
+  },
+  {
+   "symbol": "EVRG",
+   "cik": 1711269,
+   "sector": "Utilities",
+   "history": "FMP history <= 16 y",
+   "annual_rows": 8
+  },
+  {
+   "symbol": "ES",
+   "cik": 72741,
+   "sector": "Utilities",
+   "history": "FMP history >= 30 y",
+   "annual_rows": 41
+  },
+  {
+   "symbol": "OC",
+   "cik": 1370946,
+   "sector": "Basic Materials",
+   "history": "FMP history 17-29 y",
+   "annual_rows": 20
+  },
+  {
+   "symbol": "FBIN",
+   "cik": 1519751,
+   "sector": "Basic Materials",
+   "history": "FMP history <= 16 y",
+   "annual_rows": 15
+  },
+  {
+   "symbol": "MOS",
+   "cik": 1285785,
+   "sector": "Basic Materials",
+   "history": "FMP history >= 30 y",
+   "annual_rows": 39
+  },
+  {
+   "symbol": "NFLX",
+   "cik": 1065280,
+   "sector": "Communication Services",
+   "history": "FMP history 17-29 y",
+   "annual_rows": 26
+  },
+  {
+   "symbol": "TWTR",
+   "cik": 1418091,
+   "sector": "Communication Services",
+   "history": "FMP history <= 16 y",
+   "annual_rows": 9
+  },
+  {
+   "symbol": "VZ",
+   "cik": 732712,
+   "sector": "Communication Services",
+   "history": "FMP history >= 30 y",
+   "annual_rows": 41
+  },
+  {
+   "symbol": "EBAY",
+   "cik": 1065088,
+   "sector": "Consumer Cyclical",
+   "history": "FMP history 17-29 y",
+   "annual_rows": 28
+  },
+  {
+   "symbol": "WH",
+   "cik": 1722684,
+   "sector": "Consumer Cyclical",
+   "history": "FMP history <= 16 y",
+   "annual_rows": 8
+  },
+  {
+   "symbol": "WHR",
+   "cik": 106640,
+   "sector": "Consumer Cyclical",
+   "history": "FMP history >= 30 y",
+   "annual_rows": 41
+  },
+  {
+   "symbol": "BG",
+   "cik": 1996862,
+   "sector": "Consumer Defensive",
+   "history": "FMP history 17-29 y",
+   "annual_rows": 25
+  },
+  {
+   "symbol": "GO",
+   "cik": 1771515,
+   "sector": "Consumer Defensive",
+   "history": "FMP history <= 16 y",
+   "annual_rows": 7
+  },
+  {
+   "symbol": "ADM",
+   "cik": 7084,
+   "sector": "Consumer Defensive",
+   "history": "FMP history >= 30 y",
+   "annual_rows": 40
+  },
+  {
+   "symbol": "CNX",
+   "cik": 1070412,
+   "sector": "Energy",
+   "history": "FMP history 17-29 y",
+   "annual_rows": 26
+  },
+  {
+   "symbol": "CHK",
+   "cik": 895126,
+   "sector": "Energy",
+   "history": "FMP history <= 16 y",
+   "annual_rows": 3
+  },
+  {
+   "symbol": "VLO",
+   "cik": 1035002,
+   "sector": "Energy",
+   "history": "FMP history >= 30 y",
+   "annual_rows": 41
+  },
+  {
+   "symbol": "BLK",
+   "cik": 2012383,
+   "sector": "Financial Services",
+   "history": "FMP history 17-29 y",
+   "annual_rows": 28
+  },
+  {
+   "symbol": "FG",
+   "cik": 1934850,
+   "sector": "Financial Services",
+   "history": "FMP history <= 16 y",
+   "annual_rows": 4
+  },
+  {
+   "symbol": "AGM",
+   "cik": 845877,
+   "sector": "Financial Services",
+   "history": "FMP history >= 30 y",
+   "annual_rows": 32
+  },
+  {
+   "symbol": "CNC",
+   "cik": 1071739,
+   "sector": "Healthcare",
+   "history": "FMP history 17-29 y",
+   "annual_rows": 25
+  },
+  {
+   "symbol": "EQ",
+   "cik": 1746466,
+   "sector": "Healthcare",
+   "history": "FMP history <= 16 y",
+   "annual_rows": 8
+  },
+  {
+   "symbol": "CAH",
+   "cik": 721371,
+   "sector": "Healthcare",
+   "history": "FMP history >= 30 y",
+   "annual_rows": 41
+  },
+  {
+   "symbol": "ATI",
+   "cik": 1018963,
+   "sector": "Industrials",
+   "history": "FMP history 17-29 y",
+   "annual_rows": 27
+  },
+  {
+   "symbol": "STI",
+   "cik": 1881551,
+   "sector": "Industrials",
+   "history": "FMP history <= 16 y",
+   "annual_rows": 4
+  },
+  {
+   "symbol": "WAB",
+   "cik": 943452,
+   "sector": "Industrials",
+   "history": "FMP history >= 30 y",
+   "annual_rows": 31
+  },
+  {
+   "symbol": "KW",
+   "cik": 1408100,
+   "sector": "Real Estate",
+   "history": "FMP history 17-29 y",
+   "annual_rows": 19
+  },
+  {
+   "symbol": "RCA",
+   "cik": 1527590,
+   "sector": "Real Estate",
+   "history": "FMP history <= 16 y",
+   "annual_rows": 11
+  }
+ ],
+ "sample_problems": [],
+ "sample_sectors": {
+  "Basic Materials": 6,
+  "Communication Services": 6,
+  "Consumer Cyclical": 6,
+  "Consumer Defensive": 6,
+  "Energy": 6,
+  "Financial Services": 6,
+  "Healthcare": 6,
+  "Industrials": 6,
+  "Real Estate": 5,
+  "Technology": 4,
+  "Utilities": 3
+ },
+ "sample_history": {
+  "FMP history >= 30 y": 20,
+  "FMP history 17-29 y": 20,
+  "FMP history <= 16 y": 20
+ },
+ "skipped_pre_xbrl": 7230,
+ "cik_conflicts": [],
+ "records": 40077,
+ "tags": {
+  "revenue": [
+   "revenuefromcontractwithcustomerexcludingassessedtax",
+   "salesrevenuenet",
+   "revenuefromcontractwithcustomerincludingassessedtax",
+   "salesrevenuegoodsnet",
+   "revenues"
+  ],
+  "gross_profit": [
+   "grossprofit"
+  ],
+  "operating_income": [
+   "operatingincomeloss"
+  ],
+  "net_income": [
+   "netincomeloss",
+   "profitloss"
+  ],
+  "eps_diluted": [
+   "earningspersharediluted",
+   "earningspersharebasicanddiluted"
+  ],
+  "total_assets": [
+   "assets"
+  ],
+  "shareholders_equity": [
+   "stockholdersequity"
+  ],
+  "operating_cash_flow": [
+   "netcashprovidedbyusedinoperatingactivities",
+   "netcashprovidedbyusedinoperatingactivitiescontinuingoperations"
+  ],
+  "capex": [
+   "paymentstoacquirepropertyplantandequipment"
+  ]
+ },
+ "unmapped_items": [
+  "total_debt"
+ ],
+ "agree_rel_tol": 0.005,
+ "classes": {
+  "OK": 21143,
+  "LOOKAHEAD_RISK": 618,
+  "RESTATED_BUT_DATED": 2,
+  "SPLIT_ADJUSTED": 199,
+  "DEFINITION_OTHER": 2155,
+  "NO_SEC_FACT": 14228,
+  "NO_SEC_ORIGINAL": 1732,
+  "NO_FMP_VALUE": 0
+ },
+ "filed": {
+  "overall": {
+   "counts": {
+    "OK": 21083,
+    "LOOKAHEAD_RISK": 609,
+    "RESTATED_BUT_DATED": 2,
+    "SPLIT_ADJUSTED": 199,
+    "DEFINITION_OTHER": 2140,
+    "NO_SEC_FACT": 14020,
+    "NO_SEC_ORIGINAL": 1701
+   },
+   "comparable": 24033,
+   "ok_rate": 0.8773,
+   "lookahead_rate": 0.0253,
+   "dated_rate": 0.0001,
+   "split_rate": 0.0083,
+   "other_rate": 0.089,
+   "restated_periods": 1688
+  },
+  "by_item": {
+   "capex": {
+    "counts": {
+     "OK": 973,
+     "LOOKAHEAD_RISK": 8,
+     "DEFINITION_OTHER": 136,
+     "NO_SEC_FACT": 3188,
+     "NO_SEC_ORIGINAL": 113
+    },
+    "comparable": 1117,
+    "ok_rate": 0.8711,
+    "lookahead_rate": 0.0072,
+    "dated_rate": 0.0,
+    "split_rate": 0.0,
+    "other_rate": 0.1218,
+    "restated_periods": 49
+   },
+   "eps_diluted": {
+    "counts": {
+     "OK": 2617,
+     "LOOKAHEAD_RISK": 61,
+     "SPLIT_ADJUSTED": 199,
+     "DEFINITION_OTHER": 502,
+     "NO_SEC_FACT": 746,
+     "NO_SEC_ORIGINAL": 293
+    },
+    "comparable": 3379,
+    "ok_rate": 0.7745,
+    "lookahead_rate": 0.0181,
+    "dated_rate": 0.0,
+    "split_rate": 0.0589,
+    "other_rate": 0.1486,
+    "restated_periods": 247
+   },
+   "gross_profit": {
+    "counts": {
+     "OK": 1250,
+     "LOOKAHEAD_RISK": 54,
+     "DEFINITION_OTHER": 121,
+     "NO_SEC_FACT": 2721,
+     "NO_SEC_ORIGINAL": 272
+    },
+    "comparable": 1425,
+    "ok_rate": 0.8772,
+    "lookahead_rate": 0.0379,
+    "dated_rate": 0.0,
+    "split_rate": 0.0,
+    "other_rate": 0.0849,
+    "restated_periods": 96
+   },
+   "net_income": {
+    "counts": {
+     "OK": 2984,
+     "LOOKAHEAD_RISK": 107,
+     "DEFINITION_OTHER": 357,
+     "NO_SEC_FACT": 722,
+     "NO_SEC_ORIGINAL": 248
+    },
+    "comparable": 3448,
+    "ok_rate": 0.8654,
+    "lookahead_rate": 0.031,
+    "dated_rate": 0.0,
+    "split_rate": 0.0,
+    "other_rate": 0.1035,
+    "restated_periods": 385
+   },
+   "operating_cash_flow": {
+    "counts": {
+     "OK": 1553,
+     "LOOKAHEAD_RISK": 21,
+     "DEFINITION_OTHER": 23,
+     "NO_SEC_FACT": 2700,
+     "NO_SEC_ORIGINAL": 121
+    },
+    "comparable": 1597,
+    "ok_rate": 0.9724,
+    "lookahead_rate": 0.0131,
+    "dated_rate": 0.0,
+    "split_rate": 0.0,
+    "other_rate": 0.0144,
+    "restated_periods": 115
+   },
+   "operating_income": {
+    "counts": {
+     "OK": 2084,
+     "LOOKAHEAD_RISK": 133,
+     "DEFINITION_OTHER": 351,
+     "NO_SEC_FACT": 1667,
+     "NO_SEC_ORIGINAL": 183
+    },
+    "comparable": 2568,
+    "ok_rate": 0.8115,
+    "lookahead_rate": 0.0518,
+    "dated_rate": 0.0,
+    "split_rate": 0.0,
+    "other_rate": 0.1367,
+    "restated_periods": 269
+   },
+   "revenue": {
+    "counts": {
+     "OK": 2466,
+     "LOOKAHEAD_RISK": 184,
+     "DEFINITION_OTHER": 498,
+     "NO_SEC_FACT": 1019,
+     "NO_SEC_ORIGINAL": 251
+    },
+    "comparable": 3148,
+    "ok_rate": 0.7834,
+    "lookahead_rate": 0.0584,
+    "dated_rate": 0.0,
+    "split_rate": 0.0,
+    "other_rate": 0.1582,
+    "restated_periods": 373
+   },
+   "shareholders_equity": {
+    "counts": {
+     "OK": 3324,
+     "LOOKAHEAD_RISK": 21,
+     "DEFINITION_OTHER": 111,
+     "NO_SEC_FACT": 829,
+     "NO_SEC_ORIGINAL": 129
+    },
+    "comparable": 3456,
+    "ok_rate": 0.9618,
+    "lookahead_rate": 0.0061,
+    "dated_rate": 0.0,
+    "split_rate": 0.0,
+    "other_rate": 0.0321,
+    "restated_periods": 77
+   },
+   "total_assets": {
+    "counts": {
+     "OK": 3832,
+     "LOOKAHEAD_RISK": 20,
+     "RESTATED_BUT_DATED": 2,
+     "DEFINITION_OTHER": 41,
+     "NO_SEC_FACT": 428,
+     "NO_SEC_ORIGINAL": 91
+    },
+    "comparable": 3895,
+    "ok_rate": 0.9838,
+    "lookahead_rate": 0.0051,
+    "dated_rate": 0.0005,
+    "split_rate": 0.0,
+    "other_rate": 0.0105,
+    "restated_periods": 77
+   }
+  },
+  "by_era": {
+   "2008-2010": {
+    "counts": {
+     "OK": 1087,
+     "LOOKAHEAD_RISK": 36,
+     "SPLIT_ADJUSTED": 18,
+     "DEFINITION_OTHER": 95,
+     "NO_SEC_FACT": 2877,
+     "NO_SEC_ORIGINAL": 1125
+    },
+    "comparable": 1236,
+    "ok_rate": 0.8794,
+    "lookahead_rate": 0.0291,
+    "dated_rate": 0.0,
+    "split_rate": 0.0146,
+    "other_rate": 0.0769,
+    "restated_periods": 113
+   },
+   "2011-2013": {
+    "counts": {
+     "OK": 3147,
+     "LOOKAHEAD_RISK": 141,
+     "SPLIT_ADJUSTED": 64,
+     "DEFINITION_OTHER": 304,
+     "NO_SEC_FACT": 1760,
+     "NO_SEC_ORIGINAL": 146
+    },
+    "comparable": 3656,
+    "ok_rate": 0.8608,
+    "lookahead_rate": 0.0386,
+    "dated_rate": 0.0,
+    "split_rate": 0.0175,
+    "other_rate": 0.0832,
+    "restated_periods": 382
+   },
+   "2014-2016": {
+    "counts": {
+     "OK": 3555,
+     "LOOKAHEAD_RISK": 95,
+     "SPLIT_ADJUSTED": 41,
+     "DEFINITION_OTHER": 324,
+     "NO_SEC_FACT": 1844,
+     "NO_SEC_ORIGINAL": 90
+    },
+    "comparable": 4015,
+    "ok_rate": 0.8854,
+    "lookahead_rate": 0.0237,
+    "dated_rate": 0.0,
+    "split_rate": 0.0102,
+    "other_rate": 0.0807,
+    "restated_periods": 332
+   },
+   "2017-2019": {
+    "counts": {
+     "OK": 3795,
+     "LOOKAHEAD_RISK": 139,
+     "SPLIT_ADJUSTED": 44,
+     "DEFINITION_OTHER": 423,
+     "NO_SEC_FACT": 1974,
+     "NO_SEC_ORIGINAL": 123
+    },
+    "comparable": 4401,
+    "ok_rate": 0.8623,
+    "lookahead_rate": 0.0316,
+    "dated_rate": 0.0,
+    "split_rate": 0.01,
+    "other_rate": 0.0961,
+    "restated_periods": 354
+   },
+   "2020-2022": {
+    "counts": {
+     "OK": 4175,
+     "LOOKAHEAD_RISK": 128,
+     "RESTATED_BUT_DATED": 2,
+     "SPLIT_ADJUSTED": 20,
+     "DEFINITION_OTHER": 461,
+     "NO_SEC_FACT": 2581,
+     "NO_SEC_ORIGINAL": 148
+    },
+    "comparable": 4786,
+    "ok_rate": 0.8723,
+    "lookahead_rate": 0.0267,
+    "dated_rate": 0.0004,
+    "split_rate": 0.0042,
+    "other_rate": 0.0963,
+    "restated_periods": 295
+   },
+   "2023+": {
+    "counts": {
+     "OK": 5324,
+     "LOOKAHEAD_RISK": 70,
+     "SPLIT_ADJUSTED": 12,
+     "DEFINITION_OTHER": 533,
+     "NO_SEC_FACT": 2984,
+     "NO_SEC_ORIGINAL": 69
+    },
+    "comparable": 5939,
+    "ok_rate": 0.8964,
+    "lookahead_rate": 0.0118,
+    "dated_rate": 0.0,
+    "split_rate": 0.002,
+    "other_rate": 0.0897,
+    "restated_periods": 212
+   }
+  },
+  "by_filing_year": {
+   "2008": {
+    "counts": {
+     "NO_SEC_FACT": 927,
+     "NO_SEC_ORIGINAL": 189
+    },
+    "comparable": 0,
+    "ok_rate": null,
+    "lookahead_rate": null,
+    "dated_rate": null,
+    "split_rate": null,
+    "other_rate": null,
+    "restated_periods": 0
+   },
+   "2009": {
+    "counts": {
+     "OK": 180,
+     "LOOKAHEAD_RISK": 9,
+     "SPLIT_ADJUSTED": 3,
+     "DEFINITION_OTHER": 23,
+     "NO_SEC_FACT": 1020,
+     "NO_SEC_ORIGINAL": 502
+    },
+    "comparable": 215,
+    "ok_rate": 0.8372,
+    "lookahead_rate": 0.0419,
+    "dated_rate": 0.0,
+    "split_rate": 0.014,
+    "other_rate": 0.107,
+    "restated_periods": 26
+   },
+   "2010": {
+    "counts": {
+     "OK": 638,
+     "LOOKAHEAD_RISK": 20,
+     "SPLIT_ADJUSTED": 10,
+     "DEFINITION_OTHER": 40,
+     "NO_SEC_FACT": 701,
+     "NO_SEC_ORIGINAL": 350
+    },
+    "comparable": 708,
+    "ok_rate": 0.9011,
+    "lookahead_rate": 0.0282,
+    "dated_rate": 0.0,
+    "split_rate": 0.0141,
+    "other_rate": 0.0565,
+    "restated_periods": 67
+   },
+   "2011": {
+    "counts": {
+     "OK": 941,
+     "LOOKAHEAD_RISK": 26,
+     "SPLIT_ADJUSTED": 18,
+     "DEFINITION_OTHER": 87,
+     "NO_SEC_FACT": 588,
+     "NO_SEC_ORIGINAL": 131
+    },
+    "comparable": 1072,
+    "ok_rate": 0.8778,
+    "lookahead_rate": 0.0243,
+    "dated_rate": 0.0,
+    "split_rate": 0.0168,
+    "other_rate": 0.0812,
+    "restated_periods": 80
+   },
+   "2012": {
+    "counts": {
+     "OK": 1056,
+     "LOOKAHEAD_RISK": 40,
+     "SPLIT_ADJUSTED": 25,
+     "DEFINITION_OTHER": 99,
+     "NO_SEC_FACT": 561,
+     "NO_SEC_ORIGINAL": 42
+    },
+    "comparable": 1220,
+    "ok_rate": 0.8656,
+    "lookahead_rate": 0.0328,
+    "dated_rate": 0.0,
+    "split_rate": 0.0205,
+    "other_rate": 0.0811,
+    "restated_periods": 133
+   },
+   "2013": {
+    "counts": {
+     "OK": 1030,
+     "LOOKAHEAD_RISK": 71,
+     "SPLIT_ADJUSTED": 19,
+     "DEFINITION_OTHER": 99,
+     "NO_SEC_FACT": 588,
+     "NO_SEC_ORIGINAL": 47
+    },
+    "comparable": 1219,
+    "ok_rate": 0.845,
+    "lookahead_rate": 0.0582,
+    "dated_rate": 0.0,
+    "split_rate": 0.0156,
+    "other_rate": 0.0812,
+    "restated_periods": 150
+   },
+   "2014": {
+    "counts": {
+     "OK": 1165,
+     "LOOKAHEAD_RISK": 37,
+     "SPLIT_ADJUSTED": 17,
+     "DEFINITION_OTHER": 103,
+     "NO_SEC_FACT": 625,
+     "NO_SEC_ORIGINAL": 33
+    },
+    "comparable": 1322,
+    "ok_rate": 0.8812,
+    "lookahead_rate": 0.028,
+    "dated_rate": 0.0,
+    "split_rate": 0.0129,
+    "other_rate": 0.0779,
+    "restated_periods": 104
+   },
+   "2015": {
+    "counts": {
+     "OK": 1182,
+     "LOOKAHEAD_RISK": 22,
+     "SPLIT_ADJUSTED": 17,
+     "DEFINITION_OTHER": 109,
+     "NO_SEC_FACT": 613,
+     "NO_SEC_ORIGINAL": 28
+    },
+    "comparable": 1330,
+    "ok_rate": 0.8887,
+    "lookahead_rate": 0.0165,
+    "dated_rate": 0.0,
+    "split_rate": 0.0128,
+    "other_rate": 0.082,
+    "restated_periods": 77
+   },
+   "2016": {
+    "counts": {
+     "OK": 1186,
+     "LOOKAHEAD_RISK": 30,
+     "SPLIT_ADJUSTED": 9,
+     "DEFINITION_OTHER": 117,
+     "NO_SEC_FACT": 613,
+     "NO_SEC_ORIGINAL": 25
+    },
+    "comparable": 1342,
+    "ok_rate": 0.8838,
+    "lookahead_rate": 0.0224,
+    "dated_rate": 0.0,
+    "split_rate": 0.0067,
+    "other_rate": 0.0872,
+    "restated_periods": 130
+   },
+   "2017": {
+    "counts": {
+     "OK": 1167,
+     "LOOKAHEAD_RISK": 60,
+     "SPLIT_ADJUSTED": 15,
+     "DEFINITION_OTHER": 123,
+     "NO_SEC_FACT": 606,
+     "NO_SEC_ORIGINAL": 45
+    },
+    "comparable": 1365,
+    "ok_rate": 0.8549,
+    "lookahead_rate": 0.044,
+    "dated_rate": 0.0,
+    "split_rate": 0.011,
+    "other_rate": 0.0901,
+    "restated_periods": 159
+   },
+   "2018": {
+    "counts": {
+     "OK": 1216,
+     "LOOKAHEAD_RISK": 44,
+     "SPLIT_ADJUSTED": 17,
+     "DEFINITION_OTHER": 140,
+     "NO_SEC_FACT": 632,
+     "NO_SEC_ORIGINAL": 39
+    },
+    "comparable": 1417,
+    "ok_rate": 0.8582,
+    "lookahead_rate": 0.0311,
+    "dated_rate": 0.0,
+    "split_rate": 0.012,
+    "other_rate": 0.0988,
+    "restated_periods": 121
+   },
+   "2019": {
+    "counts": {
+     "OK": 1333,
+     "LOOKAHEAD_RISK": 45,
+     "SPLIT_ADJUSTED": 13,
+     "DEFINITION_OTHER": 142,
+     "NO_SEC_FACT": 704,
+     "NO_SEC_ORIGINAL": 40
+    },
+    "comparable": 1533,
+    "ok_rate": 0.8695,
+    "lookahead_rate": 0.0294,
+    "dated_rate": 0.0,
+    "split_rate": 0.0085,
+    "other_rate": 0.0926,
+    "restated_periods": 102
+   },
+   "2020": {
+    "counts": {
+     "OK": 1426,
+     "LOOKAHEAD_RISK": 33,
+     "SPLIT_ADJUSTED": 12,
+     "DEFINITION_OTHER": 156,
+     "NO_SEC_FACT": 716,
+     "NO_SEC_ORIGINAL": 42
+    },
+    "comparable": 1627,
+    "ok_rate": 0.8765,
+    "lookahead_rate": 0.0203,
+    "dated_rate": 0.0,
+    "split_rate": 0.0074,
+    "other_rate": 0.0959,
+    "restated_periods": 104
+   },
+   "2021": {
+    "counts": {
+     "OK": 1451,
+     "LOOKAHEAD_RISK": 35,
+     "SPLIT_ADJUSTED": 6,
+     "DEFINITION_OTHER": 165,
+     "NO_SEC_FACT": 819,
+     "NO_SEC_ORIGINAL": 26
+    },
+    "comparable": 1657,
+    "ok_rate": 0.8757,
+    "lookahead_rate": 0.0211,
+    "dated_rate": 0.0,
+    "split_rate": 0.0036,
+    "other_rate": 0.0996,
+    "restated_periods": 88
+   },
+   "2022": {
+    "counts": {
+     "OK": 1378,
+     "LOOKAHEAD_RISK": 46,
+     "RESTATED_BUT_DATED": 2,
+     "SPLIT_ADJUSTED": 5,
+     "DEFINITION_OTHER": 157,
+     "NO_SEC_FACT": 916,
+     "NO_SEC_ORIGINAL": 52
+    },
+    "comparable": 1588,
+    "ok_rate": 0.8678,
+    "lookahead_rate": 0.029,
+    "dated_rate": 0.0013,
+    "split_rate": 0.0031,
+    "other_rate": 0.0989,
+    "restated_periods": 98
+   },
+   "2023": {
+    "counts": {
+     "OK": 1398,
+     "LOOKAHEAD_RISK": 44,
+     "SPLIT_ADJUSTED": 4,
+     "DEFINITION_OTHER": 171,
+     "NO_SEC_FACT": 882,
+     "NO_SEC_ORIGINAL": 71
+    },
+    "comparable": 1617,
+    "ok_rate": 0.8646,
+    "lookahead_rate": 0.0272,
+    "dated_rate": 0.0,
+    "split_rate": 0.0025,
+    "other_rate": 0.1058,
+    "restated_periods": 87
+   },
+   "2024": {
+    "counts": {
+     "OK": 1465,
+     "LOOKAHEAD_RISK": 35,
+     "SPLIT_ADJUSTED": 4,
+     "DEFINITION_OTHER": 153,
+     "NO_SEC_FACT": 839,
+     "NO_SEC_ORIGINAL": 29
+    },
+    "comparable": 1657,
+    "ok_rate": 0.8841,
+    "lookahead_rate": 0.0211,
+    "dated_rate": 0.0,
+    "split_rate": 0.0024,
+    "other_rate": 0.0923,
+    "restated_periods": 84
+   },
+   "2025": {
+    "counts": {
+     "OK": 1434,
+     "LOOKAHEAD_RISK": 10,
+     "SPLIT_ADJUSTED": 5,
+     "DEFINITION_OTHER": 141,
+     "NO_SEC_FACT": 830,
+     "NO_SEC_ORIGINAL": 10
+    },
+    "comparable": 1590,
+    "ok_rate": 0.9019,
+    "lookahead_rate": 0.0063,
+    "dated_rate": 0.0,
+    "split_rate": 0.0031,
+    "other_rate": 0.0887,
+    "restated_periods": 63
+   },
+   "2026": {
+    "counts": {
+     "OK": 1437,
+     "LOOKAHEAD_RISK": 2,
+     "DEFINITION_OTHER": 115,
+     "NO_SEC_FACT": 840
+    },
+    "comparable": 1554,
+    "ok_rate": 0.9247,
+    "lookahead_rate": 0.0013,
+    "dated_rate": 0.0,
+    "split_rate": 0.0,
+    "other_rate": 0.074,
+    "restated_periods": 15
+   }
+  },
+  "by_freq": {
+   "annual": {
+    "counts": {
+     "OK": 4962,
+     "LOOKAHEAD_RISK": 193,
+     "RESTATED_BUT_DATED": 1,
+     "SPLIT_ADJUSTED": 48,
+     "DEFINITION_OTHER": 556,
+     "NO_SEC_FACT": 1495,
+     "NO_SEC_ORIGINAL": 537
+    },
+    "comparable": 5760,
+    "ok_rate": 0.8615,
+    "lookahead_rate": 0.0335,
+    "dated_rate": 0.0002,
+    "split_rate": 0.0083,
+    "other_rate": 0.0965,
+    "restated_periods": 488
+   },
+   "quarter": {
+    "counts": {
+     "OK": 16121,
+     "LOOKAHEAD_RISK": 416,
+     "RESTATED_BUT_DATED": 1,
+     "SPLIT_ADJUSTED": 151,
+     "DEFINITION_OTHER": 1584,
+     "NO_SEC_FACT": 12525,
+     "NO_SEC_ORIGINAL": 1164
+    },
+    "comparable": 18273,
+    "ok_rate": 0.8822,
+    "lookahead_rate": 0.0228,
+    "dated_rate": 0.0001,
+    "split_rate": 0.0083,
+    "other_rate": 0.0867,
+    "restated_periods": 1200
+   }
+  },
+  "by_fiscal_period": {
+   "FY": {
+    "counts": {
+     "OK": 4962,
+     "LOOKAHEAD_RISK": 193,
+     "RESTATED_BUT_DATED": 1,
+     "SPLIT_ADJUSTED": 48,
+     "DEFINITION_OTHER": 556,
+     "NO_SEC_FACT": 1495,
+     "NO_SEC_ORIGINAL": 537
+    },
+    "comparable": 5760,
+    "ok_rate": 0.8615,
+    "lookahead_rate": 0.0335,
+    "dated_rate": 0.0002,
+    "split_rate": 0.0083,
+    "other_rate": 0.0965,
+    "restated_periods": 488
+   },
+   "Q1": {
+    "counts": {
+     "OK": 5167,
+     "LOOKAHEAD_RISK": 134,
+     "SPLIT_ADJUSTED": 41,
+     "DEFINITION_OTHER": 455,
+     "NO_SEC_FACT": 1900,
+     "NO_SEC_ORIGINAL": 340
+    },
+    "comparable": 5797,
+    "ok_rate": 0.8913,
+    "lookahead_rate": 0.0231,
+    "dated_rate": 0.0,
+    "split_rate": 0.0071,
+    "other_rate": 0.0785,
+    "restated_periods": 418
+   },
+   "Q2": {
+    "counts": {
+     "OK": 4170,
+     "LOOKAHEAD_RISK": 122,
+     "SPLIT_ADJUSTED": 39,
+     "DEFINITION_OTHER": 455,
+     "NO_SEC_FACT": 2994,
+     "NO_SEC_ORIGINAL": 264
+    },
+    "comparable": 4786,
+    "ok_rate": 0.8713,
+    "lookahead_rate": 0.0255,
+    "dated_rate": 0.0,
+    "split_rate": 0.0081,
+    "other_rate": 0.0951,
+    "restated_periods": 338
+   },
+   "Q3": {
+    "counts": {
+     "OK": 4245,
+     "LOOKAHEAD_RISK": 131,
+     "SPLIT_ADJUSTED": 42,
+     "DEFINITION_OTHER": 428,
+     "NO_SEC_FACT": 2975,
+     "NO_SEC_ORIGINAL": 277
+    },
+    "comparable": 4846,
+    "ok_rate": 0.876,
+    "lookahead_rate": 0.027,
+    "dated_rate": 0.0,
+    "split_rate": 0.0087,
+    "other_rate": 0.0883,
+    "restated_periods": 291
+   },
+   "Q4": {
+    "counts": {
+     "OK": 2539,
+     "LOOKAHEAD_RISK": 29,
+     "RESTATED_BUT_DATED": 1,
+     "SPLIT_ADJUSTED": 29,
+     "DEFINITION_OTHER": 246,
+     "NO_SEC_FACT": 4656,
+     "NO_SEC_ORIGINAL": 283
+    },
+    "comparable": 2844,
+    "ok_rate": 0.8928,
+    "lookahead_rate": 0.0102,
+    "dated_rate": 0.0004,
+    "split_rate": 0.0102,
+    "other_rate": 0.0865,
+    "restated_periods": 153
+   }
+  },
+  "by_sector": {
+   "Basic Materials": {
+    "counts": {
+     "OK": 2299,
+     "LOOKAHEAD_RISK": 70,
+     "DEFINITION_OTHER": 345,
+     "NO_SEC_FACT": 1425,
+     "NO_SEC_ORIGINAL": 217
+    },
+    "comparable": 2714,
+    "ok_rate": 0.8471,
+    "lookahead_rate": 0.0258,
+    "dated_rate": 0.0,
+    "split_rate": 0.0,
+    "other_rate": 0.1271,
+    "restated_periods": 195
+   },
+   "Communication Services": {
+    "counts": {
+     "OK": 2290,
+     "LOOKAHEAD_RISK": 62,
+     "SPLIT_ADJUSTED": 72,
+     "DEFINITION_OTHER": 202,
+     "NO_SEC_FACT": 1293,
+     "NO_SEC_ORIGINAL": 158
+    },
+    "comparable": 2626,
+    "ok_rate": 0.872,
+    "lookahead_rate": 0.0236,
+    "dated_rate": 0.0,
+    "split_rate": 0.0274,
+    "other_rate": 0.0769,
+    "restated_periods": 188
+   },
+   "Consumer Cyclical": {
+    "counts": {
+     "OK": 2595,
+     "LOOKAHEAD_RISK": 103,
+     "SPLIT_ADJUSTED": 1,
+     "DEFINITION_OTHER": 185,
+     "NO_SEC_FACT": 969,
+     "NO_SEC_ORIGINAL": 179
+    },
+    "comparable": 2884,
+    "ok_rate": 0.8998,
+    "lookahead_rate": 0.0357,
+    "dated_rate": 0.0,
+    "split_rate": 0.0003,
+    "other_rate": 0.0641,
+    "restated_periods": 237
+   },
+   "Consumer Defensive": {
+    "counts": {
+     "OK": 1925,
+     "LOOKAHEAD_RISK": 61,
+     "DEFINITION_OTHER": 129,
+     "NO_SEC_FACT": 1529,
+     "NO_SEC_ORIGINAL": 164
+    },
+    "comparable": 2115,
+    "ok_rate": 0.9102,
+    "lookahead_rate": 0.0288,
+    "dated_rate": 0.0,
+    "split_rate": 0.0,
+    "other_rate": 0.061,
+    "restated_periods": 138
+   },
+   "Energy": {
+    "counts": {
+     "OK": 1883,
+     "LOOKAHEAD_RISK": 42,
+     "SPLIT_ADJUSTED": 8,
+     "DEFINITION_OTHER": 314,
+     "NO_SEC_FACT": 1574,
+     "NO_SEC_ORIGINAL": 139
+    },
+    "comparable": 2247,
+    "ok_rate": 0.838,
+    "lookahead_rate": 0.0187,
+    "dated_rate": 0.0,
+    "split_rate": 0.0036,
+    "other_rate": 0.1397,
+    "restated_periods": 210
+   },
+   "Financial Services": {
+    "counts": {
+     "OK": 1329,
+     "LOOKAHEAD_RISK": 49,
+     "RESTATED_BUT_DATED": 2,
+     "SPLIT_ADJUSTED": 1,
+     "DEFINITION_OTHER": 169,
+     "NO_SEC_FACT": 2189,
+     "NO_SEC_ORIGINAL": 122
+    },
+    "comparable": 1550,
+    "ok_rate": 0.8574,
+    "lookahead_rate": 0.0316,
+    "dated_rate": 0.0013,
+    "split_rate": 0.0006,
+    "other_rate": 0.109,
+    "restated_periods": 109
+   },
+   "Healthcare": {
+    "counts": {
+     "OK": 2400,
+     "LOOKAHEAD_RISK": 68,
+     "SPLIT_ADJUSTED": 58,
+     "DEFINITION_OTHER": 121,
+     "NO_SEC_FACT": 1151,
+     "NO_SEC_ORIGINAL": 180
+    },
+    "comparable": 2647,
+    "ok_rate": 0.9067,
+    "lookahead_rate": 0.0257,
+    "dated_rate": 0.0,
+    "split_rate": 0.0219,
+    "other_rate": 0.0457,
+    "restated_periods": 154
+   },
+   "Industrials": {
+    "counts": {
+     "OK": 2467,
+     "LOOKAHEAD_RISK": 28,
+     "SPLIT_ADJUSTED": 10,
+     "DEFINITION_OTHER": 137,
+     "NO_SEC_FACT": 938,
+     "NO_SEC_ORIGINAL": 173
+    },
+    "comparable": 2642,
+    "ok_rate": 0.9338,
+    "lookahead_rate": 0.0106,
+    "dated_rate": 0.0,
+    "split_rate": 0.0038,
+    "other_rate": 0.0519,
+    "restated_periods": 93
+   },
+   "Real Estate": {
+    "counts": {
+     "OK": 1311,
+     "LOOKAHEAD_RISK": 39,
+     "SPLIT_ADJUSTED": 1,
+     "DEFINITION_OTHER": 296,
+     "NO_SEC_FACT": 1424,
+     "NO_SEC_ORIGINAL": 133
+    },
+    "comparable": 1647,
+    "ok_rate": 0.796,
+    "lookahead_rate": 0.0237,
+    "dated_rate": 0.0,
+    "split_rate": 0.0006,
+    "other_rate": 0.1797,
+    "restated_periods": 164
+   },
+   "Technology": {
+    "counts": {
+     "OK": 1592,
+     "LOOKAHEAD_RISK": 39,
+     "SPLIT_ADJUSTED": 48,
+     "DEFINITION_OTHER": 69,
+     "NO_SEC_FACT": 762,
+     "NO_SEC_ORIGINAL": 163
+    },
+    "comparable": 1748,
+    "ok_rate": 0.9108,
+    "lookahead_rate": 0.0223,
+    "dated_rate": 0.0,
+    "split_rate": 0.0275,
+    "other_rate": 0.0395,
+    "restated_periods": 80
+   },
+   "Utilities": {
+    "counts": {
+     "OK": 992,
+     "LOOKAHEAD_RISK": 48,
+     "DEFINITION_OTHER": 173,
+     "NO_SEC_FACT": 766,
+     "NO_SEC_ORIGINAL": 73
+    },
+    "comparable": 1213,
+    "ok_rate": 0.8178,
+    "lookahead_rate": 0.0396,
+    "dated_rate": 0.0,
+    "split_rate": 0.0,
+    "other_rate": 0.1426,
+    "restated_periods": 120
+   }
+  },
+  "by_symbol": {
+   "AA": {
+    "counts": {
+     "OK": 212,
+     "LOOKAHEAD_RISK": 9,
+     "DEFINITION_OTHER": 42,
+     "NO_SEC_FACT": 183,
+     "NO_SEC_ORIGINAL": 4
+    },
+    "comparable": 263,
+    "ok_rate": 0.8061,
+    "lookahead_rate": 0.0342,
+    "dated_rate": 0.0,
+    "split_rate": 0.0,
+    "other_rate": 0.1597,
+    "restated_periods": 24
+   },
+   "AAPL": {
+    "counts": {
+     "OK": 550,
+     "LOOKAHEAD_RISK": 12,
+     "SPLIT_ADJUSTED": 47,
+     "DEFINITION_OTHER": 20,
+     "NO_SEC_FACT": 184,
+     "NO_SEC_ORIGINAL": 33
+    },
+    "comparable": 629,
+    "ok_rate": 0.8744,
+    "lookahead_rate": 0.0191,
+    "dated_rate": 0.0,
+    "split_rate": 0.0747,
+    "other_rate": 0.0318,
+    "restated_periods": 34
+   },
+   "ADM": {
+    "counts": {
+     "OK": 435,
+     "LOOKAHEAD_RISK": 8,
+     "DEFINITION_OTHER": 30,
+     "NO_SEC_FACT": 318,
+     "NO_SEC_ORIGINAL": 37
+    },
+    "comparable": 473,
+    "ok_rate": 0.9197,
+    "lookahead_rate": 0.0169,
+    "dated_rate": 0.0,
+    "split_rate": 0.0,
+    "other_rate": 0.0634,
+    "restated_periods": 21
+   },
+   "AGM": {
+    "counts": {
+     "OK": 283,
+     "LOOKAHEAD_RISK": 8,
+     "RESTATED_BUT_DATED": 2,
+     "DEFINITION_OTHER": 3,
+     "NO_SEC_FACT": 513,
+     "NO_SEC_ORIGINAL": 28
+    },
+    "comparable": 296,
+    "ok_rate": 0.9561,
+    "lookahead_rate": 0.027,
+    "dated_rate": 0.0068,
+    "split_rate": 0.0,
+    "other_rate": 0.0101,
+    "restated_periods": 19
+   },
+   "ANF": {
+    "counts": {
+     "OK": 548,
+     "LOOKAHEAD_RISK": 25,
+     "DEFINITION_OTHER": 9,
+     "NO_SEC_FACT": 230,
+     "NO_SEC_ORIGINAL": 43
+    },
+    "comparable": 582,
+    "ok_rate": 0.9416,
+    "lookahead_rate": 0.043,
+    "dated_rate": 0.0,
+    "split_rate": 0.0,
+    "other_rate": 0.0155,
+    "restated_periods": 52
+   },
+   "AR": {
+    "counts": {
+     "OK": 257,
+     "LOOKAHEAD_RISK": 15,
+     "DEFINITION_OTHER": 145,
+     "NO_SEC_FACT": 157,
+     "NO_SEC_ORIGINAL": 11
+    },
+    "comparable": 417,
+    "ok_rate": 0.6163,
+    "lookahead_rate": 0.036,
+    "dated_rate": 0.0,
+    "split_rate": 0.0,
+    "other_rate": 0.3477,
+    "restated_periods": 39
+   },
+   "ATI": {
+    "counts": {
+     "OK": 497,
+     "LOOKAHEAD_RISK": 22,
+     "DEFINITION_OTHER": 48,
+     "NO_SEC_FACT": 205,
+     "NO_SEC_ORIGINAL": 65
+    },
+    "comparable": 567,
+    "ok_rate": 0.8765,
+    "lookahead_rate": 0.0388,
+    "dated_rate": 0.0,
+    "split_rate": 0.0,
+    "other_rate": 0.0847,
+    "restated_periods": 27
+   },
+   "BFI": {
+    "counts": {
+     "OK": 125,
+     "LOOKAHEAD_RISK": 1,
+     "SPLIT_ADJUSTED": 1,
+     "DEFINITION_OTHER": 39,
+     "NO_SEC_FACT": 107,
+     "NO_SEC_ORIGINAL": 6
+    },
+    "comparable": 166,
+    "ok_rate": 0.753,
+    "lookahead_rate": 0.006,
+    "dated_rate": 0.0,
+    "split_rate": 0.006,
+    "other_rate": 0.2349,
+    "restated_periods": 16
+   },
+   "BG": {
+    "counts": {
+     "OK": 88,
+     "LOOKAHEAD_RISK": 6,
+     "DEFINITION_OTHER": 8,
+     "NO_SEC_FACT": 684,
+     "NO_SEC_ORIGINAL": 51
+    },
+    "comparable": 102,
+    "ok_rate": 0.8627,
+    "lookahead_rate": 0.0588,
+    "dated_rate": 0.0,
+    "split_rate": 0.0,
+    "other_rate": 0.0784,
+    "restated_periods": 6
+   },
+   "BLK": {
+    "counts": {
+     "OK": 62,
+     "DEFINITION_OTHER": 4,
+     "NO_SEC_FACT": 740,
+     "NO_SEC_ORIGINAL": 31
+    },
+    "comparable": 66,
+    "ok_rate": 0.9394,
+    "lookahead_rate": 0.0,
+    "dated_rate": 0.0,
+    "split_rate": 0.0,
+    "other_rate": 0.0606,
+    "restated_periods": 0
+   },
+   "CAH": {
+    "counts": {
+     "OK": 570,
+     "LOOKAHEAD_RISK": 18,
+     "DEFINITION_OTHER": 3,
+     "NO_SEC_FACT": 211,
+     "NO_SEC_ORIGINAL": 44
+    },
+    "comparable": 591,
+    "ok_rate": 0.9645,
+    "lookahead_rate": 0.0305,
+    "dated_rate": 0.0,
+    "split_rate": 0.0,
+    "other_rate": 0.0051,
+    "restated_periods": 38
+   },
+   "CBL": {
+    "counts": {
+     "OK": 93,
+     "LOOKAHEAD_RISK": 1,
+     "DEFINITION_OTHER": 22,
+     "NO_SEC_FACT": 109
+    },
+    "comparable": 116,
+    "ok_rate": 0.8017,
+    "lookahead_rate": 0.0086,
+    "dated_rate": 0.0,
+    "split_rate": 0.0,
+    "other_rate": 0.1897,
+    "restated_periods": 5
+   },
+   "CHK": {
+    "counts": {
+     "OK": 90,
+     "DEFINITION_OTHER": 8,
+     "NO_SEC_FACT": 63,
+     "NO_SEC_ORIGINAL": 1
+    },
+    "comparable": 98,
+    "ok_rate": 0.9184,
+    "lookahead_rate": 0.0,
+    "dated_rate": 0.0,
+    "split_rate": 0.0,
+    "other_rate": 0.0816,
+    "restated_periods": 0
+   },
+   "CIEN": {
+    "counts": {
+     "OK": 517,
+     "DEFINITION_OTHER": 6,
+     "NO_SEC_FACT": 258,
+     "NO_SEC_ORIGINAL": 74
+    },
+    "comparable": 523,
+    "ok_rate": 0.9885,
+    "lookahead_rate": 0.0,
+    "dated_rate": 0.0,
+    "split_rate": 0.0,
+    "other_rate": 0.0115,
+    "restated_periods": 0
+   },
+   "CNC": {
+    "counts": {
+     "OK": 422,
+     "LOOKAHEAD_RISK": 22,
+     "SPLIT_ADJUSTED": 25,
+     "DEFINITION_OTHER": 65,
+     "NO_SEC_FACT": 264,
+     "NO_SEC_ORIGINAL": 39
+    },
+    "comparable": 534,
+    "ok_rate": 0.7903,
+    "lookahead_rate": 0.0412,
+    "dated_rate": 0.0,
+    "split_rate": 0.0468,
+    "other_rate": 0.1217,
+    "restated_periods": 57
+   },
+   "CNX": {
+    "counts": {
+     "OK": 398,
+     "LOOKAHEAD_RISK": 7,
+     "DEFINITION_OTHER": 71,
+     "NO_SEC_FACT": 334,
+     "NO_SEC_ORIGINAL": 27
+    },
+    "comparable": 476,
+    "ok_rate": 0.8361,
+    "lookahead_rate": 0.0147,
+    "dated_rate": 0.0,
+    "split_rate": 0.0,
+    "other_rate": 0.1492,
+    "restated_periods": 99
+   },
+   "CTRA": {
+    "counts": {
+     "OK": 384,
+     "LOOKAHEAD_RISK": 17,
+     "SPLIT_ADJUSTED": 8,
+     "DEFINITION_OTHER": 47,
+     "NO_SEC_FACT": 332,
+     "NO_SEC_ORIGINAL": 31
+    },
+    "comparable": 456,
+    "ok_rate": 0.8421,
+    "lookahead_rate": 0.0373,
+    "dated_rate": 0.0,
+    "split_rate": 0.0175,
+    "other_rate": 0.1031,
+    "restated_periods": 34
+   },
+   "DXCM": {
+    "counts": {
+     "OK": 424,
+     "LOOKAHEAD_RISK": 23,
+     "SPLIT_ADJUSTED": 17,
+     "DEFINITION_OTHER": 21,
+     "NO_SEC_FACT": 279,
+     "NO_SEC_ORIGINAL": 55
+    },
+    "comparable": 485,
+    "ok_rate": 0.8742,
+    "lookahead_rate": 0.0474,
+    "dated_rate": 0.0,
+    "split_rate": 0.0351,
+    "other_rate": 0.0433,
+    "restated_periods": 38
+   },
+   "EBAY": {
+    "counts": {
+     "OK": 557,
+     "LOOKAHEAD_RISK": 62,
+     "DEFINITION_OTHER": 16,
+     "NO_SEC_FACT": 167,
+     "NO_SEC_ORIGINAL": 35
+    },
+    "comparable": 635,
+    "ok_rate": 0.8772,
+    "lookahead_rate": 0.0976,
+    "dated_rate": 0.0,
+    "split_rate": 0.0,
+    "other_rate": 0.0252,
+    "restated_periods": 100
+   },
+   "ECHO": {
+    "counts": {
+     "OK": 425,
+     "LOOKAHEAD_RISK": 31,
+     "DEFINITION_OTHER": 65,
+     "NO_SEC_FACT": 256,
+     "NO_SEC_ORIGINAL": 42
+    },
+    "comparable": 521,
+    "ok_rate": 0.8157,
+    "lookahead_rate": 0.0595,
+    "dated_rate": 0.0,
+    "split_rate": 0.0,
+    "other_rate": 0.1248,
+    "restated_periods": 89
+   },
+   "EQ": {
+    "counts": {
+     "OK": 212,
+     "DEFINITION_OTHER": 9,
+     "NO_SEC_FACT": 139
+    },
+    "comparable": 221,
+    "ok_rate": 0.9593,
+    "lookahead_rate": 0.0,
+    "dated_rate": 0.0,
+    "split_rate": 0.0,
+    "other_rate": 0.0407,
+    "restated_periods": 0
+   },
+   "EQIX": {
+    "counts": {
+     "OK": 492,
+     "LOOKAHEAD_RISK": 13,
+     "DEFINITION_OTHER": 6,
+     "NO_SEC_FACT": 263,
+     "NO_SEC_ORIGINAL": 63
+    },
+    "comparable": 511,
+    "ok_rate": 0.9628,
+    "lookahead_rate": 0.0254,
+    "dated_rate": 0.0,
+    "split_rate": 0.0,
+    "other_rate": 0.0117,
+    "restated_periods": 46
+   },
+   "ES": {
+    "counts": {
+     "OK": 401,
+     "LOOKAHEAD_RISK": 4,
+     "DEFINITION_OTHER": 86,
+     "NO_SEC_FACT": 304,
+     "NO_SEC_ORIGINAL": 42
+    },
+    "comparable": 491,
+    "ok_rate": 0.8167,
+    "lookahead_rate": 0.0081,
+    "dated_rate": 0.0,
+    "split_rate": 0.0,
+    "other_rate": 0.1752,
+    "restated_periods": 20
+   },
+   "EVRG": {
+    "counts": {
+     "OK": 201,
+     "LOOKAHEAD_RISK": 7,
+     "DEFINITION_OTHER": 43,
+     "NO_SEC_FACT": 126,
+     "NO_SEC_ORIGINAL": 1
+    },
+    "comparable": 251,
+    "ok_rate": 0.8008,
+    "lookahead_rate": 0.0279,
+    "dated_rate": 0.0,
+    "split_rate": 0.0,
+    "other_rate": 0.1713,
+    "restated_periods": 22
+   },
+   "FBIN": {
+    "counts": {
+     "OK": 417,
+     "LOOKAHEAD_RISK": 32,
+     "DEFINITION_OTHER": 35,
+     "NO_SEC_FACT": 158,
+     "NO_SEC_ORIGINAL": 42
+    },
+    "comparable": 484,
+    "ok_rate": 0.8616,
+    "lookahead_rate": 0.0661,
+    "dated_rate": 0.0,
+    "split_rate": 0.0,
+    "other_rate": 0.0723,
+    "restated_periods": 55
+   },
+   "FG": {
+    "counts": {
+     "OK": 75,
+     "LOOKAHEAD_RISK": 6,
+     "DEFINITION_OTHER": 15,
+     "NO_SEC_FACT": 84
+    },
+    "comparable": 96,
+    "ok_rate": 0.7812,
+    "lookahead_rate": 0.0625,
+    "dated_rate": 0.0,
+    "split_rate": 0.0,
+    "other_rate": 0.1562,
+    "restated_periods": 7
+   },
+   "FOXA": {
+    "counts": {
+     "OK": 177,
+     "LOOKAHEAD_RISK": 5,
+     "DEFINITION_OTHER": 27,
+     "NO_SEC_FACT": 142
+    },
+    "comparable": 209,
+    "ok_rate": 0.8469,
+    "lookahead_rate": 0.0239,
+    "dated_rate": 0.0,
+    "split_rate": 0.0,
+    "other_rate": 0.1292,
+    "restated_periods": 5
+   },
+   "GO": {
+    "counts": {
+     "OK": 256,
+     "DEFINITION_OTHER": 6,
+     "NO_SEC_FACT": 71
+    },
+    "comparable": 262,
+    "ok_rate": 0.9771,
+    "lookahead_rate": 0.0,
+    "dated_rate": 0.0,
+    "split_rate": 0.0,
+    "other_rate": 0.0229,
+    "restated_periods": 0
+   },
+   "GWW": {
+    "counts": {
+     "OK": 624,
+     "DEFINITION_OTHER": 22,
+     "NO_SEC_FACT": 157,
+     "NO_SEC_ORIGINAL": 34
+    },
+    "comparable": 646,
+    "ok_rate": 0.9659,
+    "lookahead_rate": 0.0,
+    "dated_rate": 0.0,
+    "split_rate": 0.0,
+    "other_rate": 0.0341,
+    "restated_periods": 28
+   },
+   "IDXX": {
+    "counts": {
+     "OK": 567,
+     "LOOKAHEAD_RISK": 1,
+     "SPLIT_ADJUSTED": 16,
+     "DEFINITION_OTHER": 17,
+     "NO_SEC_FACT": 194,
+     "NO_SEC_ORIGINAL": 42
+    },
+    "comparable": 601,
+    "ok_rate": 0.9434,
+    "lookahead_rate": 0.0017,
+    "dated_rate": 0.0,
+    "split_rate": 0.0266,
+    "other_rate": 0.0283,
+    "restated_periods": 16
+   },
+   "INGR": {
+    "counts": {
+     "OK": 521,
+     "LOOKAHEAD_RISK": 22,
+     "DEFINITION_OTHER": 62,
+     "NO_SEC_FACT": 192,
+     "NO_SEC_ORIGINAL": 40
+    },
+    "comparable": 605,
+    "ok_rate": 0.8612,
+    "lookahead_rate": 0.0364,
+    "dated_rate": 0.0,
+    "split_rate": 0.0,
+    "other_rate": 0.1025,
+    "restated_periods": 42
+   },
+   "IP": {
+    "counts": {
+     "OK": 407,
+     "LOOKAHEAD_RISK": 24,
+     "DEFINITION_OTHER": 68,
+     "NO_SEC_FACT": 273,
+     "NO_SEC_ORIGINAL": 65
+    },
+    "comparable": 499,
+    "ok_rate": 0.8156,
+    "lookahead_rate": 0.0481,
+    "dated_rate": 0.0,
+    "split_rate": 0.0,
+    "other_rate": 0.1363,
+    "restated_periods": 77
+   },
+   "KMB": {
+    "counts": {
+     "OK": 514,
+     "LOOKAHEAD_RISK": 25,
+     "DEFINITION_OTHER": 22,
+     "NO_SEC_FACT": 231,
+     "NO_SEC_ORIGINAL": 36
+    },
+    "comparable": 561,
+    "ok_rate": 0.9162,
+    "lookahead_rate": 0.0446,
+    "dated_rate": 0.0,
+    "split_rate": 0.0,
+    "other_rate": 0.0392,
+    "restated_periods": 68
+   },
+   "KVUE": {
+    "counts": {
+     "OK": 111,
+     "DEFINITION_OTHER": 1,
+     "NO_SEC_FACT": 33
+    },
+    "comparable": 112,
+    "ok_rate": 0.9911,
+    "lookahead_rate": 0.0,
+    "dated_rate": 0.0,
+    "split_rate": 0.0,
+    "other_rate": 0.0089,
+    "restated_periods": 1
+   },
+   "KW": {
+    "counts": {
+     "OK": 287,
+     "LOOKAHEAD_RISK": 6,
+     "SPLIT_ADJUSTED": 1,
+     "DEFINITION_OTHER": 93,
+     "NO_SEC_FACT": 397,
+     "NO_SEC_ORIGINAL": 35
+    },
+    "comparable": 387,
+    "ok_rate": 0.7416,
+    "lookahead_rate": 0.0155,
+    "dated_rate": 0.0,
+    "split_rate": 0.0026,
+    "other_rate": 0.2403,
+    "restated_periods": 45
+   },
+   "ML": {
+    "counts": {
+     "OK": 78,
+     "LOOKAHEAD_RISK": 4,
+     "SPLIT_ADJUSTED": 1,
+     "DEFINITION_OTHER": 43,
+     "NO_SEC_FACT": 61,
+     "NO_SEC_ORIGINAL": 20
+    },
+    "comparable": 126,
+    "ok_rate": 0.619,
+    "lookahead_rate": 0.0317,
+    "dated_rate": 0.0,
+    "split_rate": 0.0079,
+    "other_rate": 0.3413,
+    "restated_periods": 23
+   },
+   "MOS": {
+    "counts": {
+     "OK": 561,
+     "LOOKAHEAD_RISK": 1,
+     "DEFINITION_OTHER": 11,
+     "NO_SEC_FACT": 237,
+     "NO_SEC_ORIGINAL": 36
+    },
+    "comparable": 573,
+    "ok_rate": 0.9791,
+    "lookahead_rate": 0.0017,
+    "dated_rate": 0.0,
+    "split_rate": 0.0,
+    "other_rate": 0.0192,
+    "restated_periods": 4
+   },
+   "NFLX": {
+    "counts": {
+     "OK": 541,
+     "LOOKAHEAD_RISK": 2,
+     "SPLIT_ADJUSTED": 72,
+     "DEFINITION_OTHER": 39,
+     "NO_SEC_FACT": 126,
+     "NO_SEC_ORIGINAL": 57
+    },
+    "comparable": 654,
+    "ok_rate": 0.8272,
+    "lookahead_rate": 0.0031,
+    "dated_rate": 0.0,
+    "split_rate": 0.1101,
+    "other_rate": 0.0596,
+    "restated_periods": 27
+   },
+   "NG": {
+    "counts": {
+     "OK": 245,
+     "DEFINITION_OTHER": 117,
+     "NO_SEC_FACT": 306,
+     "NO_SEC_ORIGINAL": 34
+    },
+    "comparable": 362,
+    "ok_rate": 0.6768,
+    "lookahead_rate": 0.0,
+    "dated_rate": 0.0,
+    "split_rate": 0.0,
+    "other_rate": 0.3232,
+    "restated_periods": 12
+   },
+   "NRG": {
+    "counts": {
+     "OK": 390,
+     "LOOKAHEAD_RISK": 37,
+     "DEFINITION_OTHER": 44,
+     "NO_SEC_FACT": 336,
+     "NO_SEC_ORIGINAL": 30
+    },
+    "comparable": 471,
+    "ok_rate": 0.828,
+    "lookahead_rate": 0.0786,
+    "dated_rate": 0.0,
+    "split_rate": 0.0,
+    "other_rate": 0.0934,
+    "restated_periods": 78
+   },
+   "OC": {
+    "counts": {
+     "OK": 457,
+     "LOOKAHEAD_RISK": 4,
+     "DEFINITION_OTHER": 72,
+     "NO_SEC_FACT": 268,
+     "NO_SEC_ORIGINAL": 36
+    },
+    "comparable": 533,
+    "ok_rate": 0.8574,
+    "lookahead_rate": 0.0075,
+    "dated_rate": 0.0,
+    "split_rate": 0.0,
+    "other_rate": 0.1351,
+    "restated_periods": 23
+   },
+   "OM": {
+    "counts": {
+     "OK": 205,
+     "LOOKAHEAD_RISK": 4,
+     "DEFINITION_OTHER": 6,
+     "NO_SEC_FACT": 64
+    },
+    "comparable": 215,
+    "ok_rate": 0.9535,
+    "lookahead_rate": 0.0186,
+    "dated_rate": 0.0,
+    "split_rate": 0.0,
+    "other_rate": 0.0279,
+    "restated_periods": 5
+   },
+   "OMC": {
+    "counts": {
+     "OK": 531,
+     "LOOKAHEAD_RISK": 4,
+     "DEFINITION_OTHER": 27,
+     "NO_SEC_FACT": 247,
+     "NO_SEC_ORIGINAL": 28
+    },
+    "comparable": 562,
+    "ok_rate": 0.9448,
+    "lookahead_rate": 0.0071,
+    "dated_rate": 0.0,
+    "split_rate": 0.0,
+    "other_rate": 0.048,
+    "restated_periods": 13
+   },
+   "OTIS": {
+    "counts": {
+     "OK": 184,
+     "LOOKAHEAD_RISK": 2,
+     "DEFINITION_OTHER": 4,
+     "NO_SEC_FACT": 104,
+     "NO_SEC_ORIGINAL": 3
+    },
+    "comparable": 190,
+    "ok_rate": 0.9684,
+    "lookahead_rate": 0.0105,
+    "dated_rate": 0.0,
+    "split_rate": 0.0,
+    "other_rate": 0.0211,
+    "restated_periods": 2
+   },
+   "PRU": {
+    "counts": {
+     "OK": 367,
+     "LOOKAHEAD_RISK": 27,
+     "SPLIT_ADJUSTED": 1,
+     "DEFINITION_OTHER": 46,
+     "NO_SEC_FACT": 362,
+     "NO_SEC_ORIGINAL": 34
+    },
+    "comparable": 441,
+    "ok_rate": 0.8322,
+    "lookahead_rate": 0.0612,
+    "dated_rate": 0.0,
+    "split_rate": 0.0023,
+    "other_rate": 0.1043,
+    "restated_periods": 57
+   },
+   "PXD": {
+    "counts": {
+     "OK": 265,
+     "LOOKAHEAD_RISK": 2,
+     "DEFINITION_OTHER": 35,
+     "NO_SEC_FACT": 397,
+     "NO_SEC_ORIGINAL": 21
+    },
+    "comparable": 302,
+    "ok_rate": 0.8775,
+    "lookahead_rate": 0.0066,
+    "dated_rate": 0.0,
+    "split_rate": 0.0,
+    "other_rate": 0.1159,
+    "restated_periods": 24
+   },
+   "RCA": {
+    "counts": {
+     "OK": 146,
+     "DEFINITION_OTHER": 78,
+     "NO_SEC_FACT": 252,
+     "NO_SEC_ORIGINAL": 10
+    },
+    "comparable": 224,
+    "ok_rate": 0.6518,
+    "lookahead_rate": 0.0,
+    "dated_rate": 0.0,
+    "split_rate": 0.0,
+    "other_rate": 0.3482,
+    "restated_periods": 34
+   },
+   "RJF": {
+    "counts": {
+     "OK": 320,
+     "LOOKAHEAD_RISK": 8,
+     "DEFINITION_OTHER": 97,
+     "NO_SEC_FACT": 387,
+     "NO_SEC_ORIGINAL": 25
+    },
+    "comparable": 425,
+    "ok_rate": 0.7529,
+    "lookahead_rate": 0.0188,
+    "dated_rate": 0.0,
+    "split_rate": 0.0,
+    "other_rate": 0.2282,
+    "restated_periods": 11
+   },
+   "RSG": {
+    "counts": {
+     "OK": 527,
+     "DEFINITION_OTHER": 39,
+     "NO_SEC_FACT": 243,
+     "NO_SEC_ORIGINAL": 28
+    },
+    "comparable": 566,
+    "ok_rate": 0.9311,
+    "lookahead_rate": 0.0,
+    "dated_rate": 0.0,
+    "split_rate": 0.0,
+    "other_rate": 0.0689,
+    "restated_periods": 2
+   },
+   "STI": {
+    "counts": {
+     "OK": 51,
+     "LOOKAHEAD_RISK": 3,
+     "DEFINITION_OTHER": 16,
+     "NO_SEC_FACT": 37,
+     "NO_SEC_ORIGINAL": 1
+    },
+    "comparable": 70,
+    "ok_rate": 0.7286,
+    "lookahead_rate": 0.0429,
+    "dated_rate": 0.0,
+    "split_rate": 0.0,
+    "other_rate": 0.2286,
+    "restated_periods": 9
+   },
+   "TPR": {
+    "counts": {
+     "OK": 611,
+     "LOOKAHEAD_RISK": 4,
+     "DEFINITION_OTHER": 4,
+     "NO_SEC_FACT": 176,
+     "NO_SEC_ORIGINAL": 51
+    },
+    "comparable": 619,
+    "ok_rate": 0.9871,
+    "lookahead_rate": 0.0065,
+    "dated_rate": 0.0,
+    "split_rate": 0.0,
+    "other_rate": 0.0065,
+    "restated_periods": 7
+   },
+   "TW": {
+    "counts": {
+     "OK": 222,
+     "DEFINITION_OTHER": 4,
+     "NO_SEC_FACT": 103,
+     "NO_SEC_ORIGINAL": 4
+    },
+    "comparable": 226,
+    "ok_rate": 0.9823,
+    "lookahead_rate": 0.0,
+    "dated_rate": 0.0,
+    "split_rate": 0.0,
+    "other_rate": 0.0177,
+    "restated_periods": 15
+   },
+   "TWTR": {
+    "counts": {
+     "OK": 226,
+     "DEFINITION_OTHER": 13,
+     "NO_SEC_FACT": 150,
+     "NO_SEC_ORIGINAL": 7
+    },
+    "comparable": 239,
+    "ok_rate": 0.9456,
+    "lookahead_rate": 0.0,
+    "dated_rate": 0.0,
+    "split_rate": 0.0,
+    "other_rate": 0.0544,
+    "restated_periods": 0
+   },
+   "VLO": {
+    "counts": {
+     "OK": 489,
+     "LOOKAHEAD_RISK": 1,
+     "DEFINITION_OTHER": 8,
+     "NO_SEC_FACT": 291,
+     "NO_SEC_ORIGINAL": 48
+    },
+    "comparable": 498,
+    "ok_rate": 0.9819,
+    "lookahead_rate": 0.002,
+    "dated_rate": 0.0,
+    "split_rate": 0.0,
+    "other_rate": 0.0161,
+    "restated_periods": 14
+   },
+   "VRSK": {
+    "counts": {
+     "OK": 447,
+     "LOOKAHEAD_RISK": 23,
+     "NO_SEC_FACT": 259,
+     "NO_SEC_ORIGINAL": 36
+    },
+    "comparable": 470,
+    "ok_rate": 0.9511,
+    "lookahead_rate": 0.0489,
+    "dated_rate": 0.0,
+    "split_rate": 0.0,
+    "other_rate": 0.0,
+    "restated_periods": 23
+   },
+   "VZ": {
+    "counts": {
+     "OK": 390,
+     "LOOKAHEAD_RISK": 20,
+     "DEFINITION_OTHER": 31,
+     "NO_SEC_FACT": 372,
+     "NO_SEC_ORIGINAL": 24
+    },
+    "comparable": 441,
+    "ok_rate": 0.8844,
+    "lookahead_rate": 0.0454,
+    "dated_rate": 0.0,
+    "split_rate": 0.0,
+    "other_rate": 0.0703,
+    "restated_periods": 54
+   },
+   "WAB": {
+    "counts": {
+     "OK": 584,
+     "LOOKAHEAD_RISK": 1,
+     "SPLIT_ADJUSTED": 10,
+     "DEFINITION_OTHER": 8,
+     "NO_SEC_FACT": 192,
+     "NO_SEC_ORIGINAL": 42
+    },
+    "comparable": 603,
+    "ok_rate": 0.9685,
+    "lookahead_rate": 0.0017,
+    "dated_rate": 0.0,
+    "split_rate": 0.0166,
+    "other_rate": 0.0133,
+    "restated_periods": 25
+   },
+   "WELL": {
+    "counts": {
+     "OK": 293,
+     "LOOKAHEAD_RISK": 19,
+     "DEFINITION_OTHER": 97,
+     "NO_SEC_FACT": 403,
+     "NO_SEC_ORIGINAL": 25
+    },
+    "comparable": 409,
+    "ok_rate": 0.7164,
+    "lookahead_rate": 0.0465,
+    "dated_rate": 0.0,
+    "split_rate": 0.0,
+    "other_rate": 0.2372,
+    "restated_periods": 34
+   },
+   "WH": {
+    "counts": {
+     "OK": 244,
+     "DEFINITION_OTHER": 20,
+     "NO_SEC_FACT": 114
+    },
+    "comparable": 264,
+    "ok_rate": 0.9242,
+    "lookahead_rate": 0.0,
+    "dated_rate": 0.0,
+    "split_rate": 0.0,
+    "other_rate": 0.0758,
+    "restated_periods": 7
+   },
+   "WHR": {
+    "counts": {
+     "OK": 510,
+     "LOOKAHEAD_RISK": 11,
+     "DEFINITION_OTHER": 97,
+     "NO_SEC_FACT": 175,
+     "NO_SEC_ORIGINAL": 44
+    },
+    "comparable": 618,
+    "ok_rate": 0.8252,
+    "lookahead_rate": 0.0178,
+    "dated_rate": 0.0,
+    "split_rate": 0.0,
+    "other_rate": 0.157,
+    "restated_periods": 55
+   }
+  }
+ },
+ "all_qualities": {
+  "by_quality": {
+   "ESTIMATED": {
+    "counts": {
+     "OK": 60,
+     "LOOKAHEAD_RISK": 9,
+     "DEFINITION_OTHER": 15,
+     "NO_SEC_FACT": 208,
+     "NO_SEC_ORIGINAL": 31
+    },
+    "comparable": 84,
+    "ok_rate": 0.7143,
+    "lookahead_rate": 0.1071,
+    "dated_rate": 0.0,
+    "split_rate": 0.0,
+    "other_rate": 0.1786,
+    "restated_periods": 15
+   },
+   "FILED": {
+    "counts": {
+     "OK": 21083,
+     "LOOKAHEAD_RISK": 609,
+     "RESTATED_BUT_DATED": 2,
+     "SPLIT_ADJUSTED": 199,
+     "DEFINITION_OTHER": 2140,
+     "NO_SEC_FACT": 14020,
+     "NO_SEC_ORIGINAL": 1701
+    },
+    "comparable": 24033,
+    "ok_rate": 0.8773,
+    "lookahead_rate": 0.0253,
+    "dated_rate": 0.0001,
+    "split_rate": 0.0083,
+    "other_rate": 0.089,
+    "restated_periods": 1688
+   }
+  },
+  "by_item": {
+   "capex": {
+    "counts": {
+     "OK": 975,
+     "LOOKAHEAD_RISK": 8,
+     "DEFINITION_OTHER": 136,
+     "NO_SEC_FACT": 3222,
+     "NO_SEC_ORIGINAL": 113
+    },
+    "comparable": 1119,
+    "ok_rate": 0.8713,
+    "lookahead_rate": 0.0071,
+    "dated_rate": 0.0,
+    "split_rate": 0.0,
+    "other_rate": 0.1215,
+    "restated_periods": 49
+   },
+   "eps_diluted": {
+    "counts": {
+     "OK": 2621,
+     "LOOKAHEAD_RISK": 62,
+     "SPLIT_ADJUSTED": 199,
+     "DEFINITION_OTHER": 504,
+     "NO_SEC_FACT": 765,
+     "NO_SEC_ORIGINAL": 302
+    },
+    "comparable": 3386,
+    "ok_rate": 0.7741,
+    "lookahead_rate": 0.0183,
+    "dated_rate": 0.0,
+    "split_rate": 0.0588,
+    "other_rate": 0.1488,
+    "restated_periods": 248
+   },
+   "gross_profit": {
+    "counts": {
+     "OK": 1252,
+     "LOOKAHEAD_RISK": 54,
+     "DEFINITION_OTHER": 121,
+     "NO_SEC_FACT": 2751,
+     "NO_SEC_ORIGINAL": 275
+    },
+    "comparable": 1427,
+    "ok_rate": 0.8774,
+    "lookahead_rate": 0.0378,
+    "dated_rate": 0.0,
+    "split_rate": 0.0,
+    "other_rate": 0.0848,
+    "restated_periods": 96
+   },
+   "net_income": {
+    "counts": {
+     "OK": 2991,
+     "LOOKAHEAD_RISK": 113,
+     "DEFINITION_OTHER": 358,
+     "NO_SEC_FACT": 737,
+     "NO_SEC_ORIGINAL": 254
+    },
+    "comparable": 3462,
+    "ok_rate": 0.864,
+    "lookahead_rate": 0.0326,
+    "dated_rate": 0.0,
+    "split_rate": 0.0,
+    "other_rate": 0.1034,
+    "restated_periods": 391
+   },
+   "operating_cash_flow": {
+    "counts": {
+     "OK": 1559,
+     "LOOKAHEAD_RISK": 23,
+     "DEFINITION_OTHER": 23,
+     "NO_SEC_FACT": 2727,
+     "NO_SEC_ORIGINAL": 122
+    },
+    "comparable": 1605,
+    "ok_rate": 0.9713,
+    "lookahead_rate": 0.0143,
+    "dated_rate": 0.0,
+    "split_rate": 0.0,
+    "other_rate": 0.0143,
+    "restated_periods": 117
+   },
+   "operating_income": {
+    "counts": {
+     "OK": 2088,
+     "LOOKAHEAD_RISK": 133,
+     "DEFINITION_OTHER": 352,
+     "NO_SEC_FACT": 1690,
+     "NO_SEC_ORIGINAL": 190
+    },
+    "comparable": 2573,
+    "ok_rate": 0.8115,
+    "lookahead_rate": 0.0517,
+    "dated_rate": 0.0,
+    "split_rate": 0.0,
+    "other_rate": 0.1368,
+    "restated_periods": 269
+   },
+   "revenue": {
+    "counts": {
+     "OK": 2469,
+     "LOOKAHEAD_RISK": 184,
+     "DEFINITION_OTHER": 501,
+     "NO_SEC_FACT": 1045,
+     "NO_SEC_ORIGINAL": 254
+    },
+    "comparable": 3154,
+    "ok_rate": 0.7828,
+    "lookahead_rate": 0.0583,
+    "dated_rate": 0.0,
+    "split_rate": 0.0,
+    "other_rate": 0.1588,
+    "restated_periods": 373
+   },
+   "shareholders_equity": {
+    "counts": {
+     "OK": 3337,
+     "LOOKAHEAD_RISK": 21,
+     "DEFINITION_OTHER": 118,
+     "NO_SEC_FACT": 846,
+     "NO_SEC_ORIGINAL": 130
+    },
+    "comparable": 3476,
+    "ok_rate": 0.96,
+    "lookahead_rate": 0.006,
+    "dated_rate": 0.0,
+    "split_rate": 0.0,
+    "other_rate": 0.0339,
+    "restated_periods": 83
+   },
+   "total_assets": {
+    "counts": {
+     "OK": 3851,
+     "LOOKAHEAD_RISK": 20,
+     "RESTATED_BUT_DATED": 2,
+     "DEFINITION_OTHER": 42,
+     "NO_SEC_FACT": 445,
+     "NO_SEC_ORIGINAL": 92
+    },
+    "comparable": 3915,
+    "ok_rate": 0.9837,
+    "lookahead_rate": 0.0051,
+    "dated_rate": 0.0005,
+    "split_rate": 0.0,
+    "other_rate": 0.0107,
+    "restated_periods": 77
+   }
+  },
+  "by_era": {
+   "2008-2010": {
+    "counts": {
+     "OK": 1087,
+     "LOOKAHEAD_RISK": 36,
+     "SPLIT_ADJUSTED": 18,
+     "DEFINITION_OTHER": 95,
+     "NO_SEC_FACT": 2958,
+     "NO_SEC_ORIGINAL": 1125
+    },
+    "comparable": 1236,
+    "ok_rate": 0.8794,
+    "lookahead_rate": 0.0291,
+    "dated_rate": 0.0,
+    "split_rate": 0.0146,
+    "other_rate": 0.0769,
+    "restated_periods": 113
+   },
+   "2011-2013": {
+    "counts": {
+     "OK": 3155,
+     "LOOKAHEAD_RISK": 141,
+     "SPLIT_ADJUSTED": 64,
+     "DEFINITION_OTHER": 304,
+     "NO_SEC_FACT": 1826,
+     "NO_SEC_ORIGINAL": 162
+    },
+    "comparable": 3664,
+    "ok_rate": 0.8611,
+    "lookahead_rate": 0.0385,
+    "dated_rate": 0.0,
+    "split_rate": 0.0175,
+    "other_rate": 0.083,
+    "restated_periods": 382
+   },
+   "2014-2016": {
+    "counts": {
+     "OK": 3560,
+     "LOOKAHEAD_RISK": 95,
+     "SPLIT_ADJUSTED": 41,
+     "DEFINITION_OTHER": 325,
+     "NO_SEC_FACT": 1847,
+     "NO_SEC_ORIGINAL": 90
+    },
+    "comparable": 4021,
+    "ok_rate": 0.8854,
+    "lookahead_rate": 0.0236,
+    "dated_rate": 0.0,
+    "split_rate": 0.0102,
+    "other_rate": 0.0808,
+    "restated_periods": 332
+   },
+   "2017-2019": {
+    "counts": {
+     "OK": 3798,
+     "LOOKAHEAD_RISK": 139,
+     "SPLIT_ADJUSTED": 44,
+     "DEFINITION_OTHER": 425,
+     "NO_SEC_FACT": 1978,
+     "NO_SEC_ORIGINAL": 123
+    },
+    "comparable": 4406,
+    "ok_rate": 0.862,
+    "lookahead_rate": 0.0315,
+    "dated_rate": 0.0,
+    "split_rate": 0.01,
+    "other_rate": 0.0965,
+    "restated_periods": 354
+   },
+   "2020-2022": {
+    "counts": {
+     "OK": 4183,
+     "LOOKAHEAD_RISK": 128,
+     "RESTATED_BUT_DATED": 2,
+     "SPLIT_ADJUSTED": 20,
+     "DEFINITION_OTHER": 465,
+     "NO_SEC_FACT": 2605,
+     "NO_SEC_ORIGINAL": 148
+    },
+    "comparable": 4798,
+    "ok_rate": 0.8718,
+    "lookahead_rate": 0.0267,
+    "dated_rate": 0.0004,
+    "split_rate": 0.0042,
+    "other_rate": 0.0969,
+    "restated_periods": 297
+   },
+   "2023+": {
+    "counts": {
+     "OK": 5360,
+     "LOOKAHEAD_RISK": 79,
+     "SPLIT_ADJUSTED": 12,
+     "DEFINITION_OTHER": 541,
+     "NO_SEC_FACT": 3014,
+     "NO_SEC_ORIGINAL": 84
+    },
+    "comparable": 5992,
+    "ok_rate": 0.8945,
+    "lookahead_rate": 0.0132,
+    "dated_rate": 0.0,
+    "split_rate": 0.002,
+    "other_rate": 0.0903,
+    "restated_periods": 225
+   }
+  }
+ },
+ "filing_date_vs_sec_original": {
+  "same_day": 8967,
+  "fmp_later": 41,
+  "fmp_earlier": 40,
+  "within_3_days": 17
+ },
+ "lookahead_days_early": {
+  "n": 618,
+  "median": 364,
+  "max": 1514
+ },
+ "verdict": {
+  "status": "LOOKAHEAD_MATERIAL",
+  "rule": {
+   "population": "FILED rows; comparable classes",
+   "pooled_max": 0.01,
+   "item_max": 0.02,
+   "min_comparable": 1000,
+   "min_item_comparable": 100,
+   "other_caveat": 0.25
+  },
+  "pooled_lookahead_rate": 0.0253,
+  "items_over_limit": [
+   "gross_profit",
+   "net_income",
+   "operating_income",
+   "revenue"
+  ],
+  "backtest_eligible_meaning": [
+   "Keep backtest_eligible = false for the US statement builds: FMP serves values that were not public on the filing date the lake uses as available_at.",
+   "Options, each a person's decision and each a new curator or build version, never an edit: (1) re-date restated periods to the SEC filing where FMP's value first appeared (needs SEC company facts as an approved dataset); (2) serve SEC first-filed values for the mapped core items instead of FMP's; (3) restrict eligibility to the items and eras below the rule.",
+   "Line items over the per-item limit: gross_profit, net_income, operating_income, revenue."
+  ]
+ },
+ "lookahead_examples": [
+  {
+   "symbol": "WELL",
+   "cik": 766704,
+   "sector": "Real Estate",
+   "history": "FMP history >= 30 y",
+   "statement": "income",
+   "item": "net_income",
+   "freq": "annual",
+   "fiscal_year": 2021,
+   "fiscal_period": "FY",
+   "period_end": "2021-12-31",
+   "era": "2020-2022",
+   "filing_date": "2022-02-16",
+   "filing_year": "2022",
+   "quality": "FILED",
+   "class": "LOOKAHEAD_RISK",
+   "restated": true,
+   "fmp_value": 336138000.0,
+   "sec_original": {
+    "value": 374479000.0,
+    "filed": "2022-02-16",
+    "form": "10-K",
+    "accn": "0000766704-22-000013",
+    "tag": "profitloss",
+    "start": "2021-01-01",
+    "end": "2021-12-31"
+   },
+   "sec_first_match": {
+    "value": 336138000.0,
+    "filed": "2026-04-10",
+    "form": "DEF 14A",
+    "accn": "0000766704-26-000014",
+    "tag": "netincomeloss",
+    "start": "2021-01-01",
+    "end": "2021-12-31"
+   },
+   "sec_latest": {
+    "value": 336138000.0,
+    "filed": "2026-04-10",
+    "form": "DEF 14A",
+    "accn": "0000766704-26-000014",
+    "tag": "netincomeloss",
+    "start": "2021-01-01",
+    "end": "2021-12-31"
+   },
+   "days_early": 1514,
+   "equals_latest": true
+  },
+  {
+   "symbol": "FOXA",
+   "cik": 1754301,
+   "sector": "Communication Services",
+   "history": "FMP history <= 16 y",
+   "statement": "income",
+   "item": "net_income",
+   "freq": "annual",
+   "fiscal_year": 2022,
+   "fiscal_period": "FY",
+   "period_end": "2022-06-30",
+   "era": "2020-2022",
+   "filing_date": "2022-08-12",
+   "filing_year": "2022",
+   "quality": "FILED",
+   "class": "LOOKAHEAD_RISK",
+   "restated": true,
+   "fmp_value": 1205000000.0,
+   "sec_original": {
+    "value": 1233000000.0,
+    "filed": "2022-08-12",
+    "form": "10-K",
+    "accn": "0001628280-22-022584",
+    "tag": "profitloss",
+    "start": "2021-07-01",
+    "end": "2022-06-30"
+   },
+   "sec_first_match": {
+    "value": 1205000000.0,
+    "filed": "2026-09-17",
+    "form": "DEF 14A",
+    "accn": "0001628280-26-062480",
+    "tag": "netincomeloss",
+    "start": "2021-07-01",
+    "end": "2022-06-30"
+   },
+   "sec_latest": {
+    "value": 1205000000.0,
+    "filed": "2026-09-17",
+    "form": "DEF 14A",
+    "accn": "0001628280-26-062480",
+    "tag": "netincomeloss",
+    "start": "2021-07-01",
+    "end": "2022-06-30"
+   },
+   "days_early": 1497,
+   "equals_latest": true
+  },
+  {
+   "symbol": "WELL",
+   "cik": 766704,
+   "sector": "Real Estate",
+   "history": "FMP history >= 30 y",
+   "statement": "income",
+   "item": "net_income",
+   "freq": "annual",
+   "fiscal_year": 2022,
+   "fiscal_period": "FY",
+   "period_end": "2022-12-31",
+   "era": "2020-2022",
+   "filing_date": "2023-02-21",
+   "filing_year": "2023",
+   "quality": "FILED",
+   "class": "LOOKAHEAD_RISK",
+   "restated": true,
+   "fmp_value": 141214000.0,
+   "sec_original": {
+    "value": 160568000.0,
+    "filed": "2023-02-21",
+    "form": "10-K",
+    "accn": "0000766704-23-000010",
+    "tag": "profitloss",
+    "start": "2022-01-01",
+    "end": "2022-12-31"
+   },
+   "sec_first_match": {
+    "value": 141214000.0,
+    "filed": "2026-04-10",
+    "form": "DEF 14A",
+    "accn": "0000766704-26-000014",
+    "tag": "netincomeloss",
+    "start": "2022-01-01",
+    "end": "2022-12-31"
+   },
+   "sec_latest": {
+    "value": 141214000.0,
+    "filed": "2026-04-10",
+    "form": "DEF 14A",
+    "accn": "0000766704-26-000014",
+    "tag": "netincomeloss",
+    "start": "2022-01-01",
+    "end": "2022-12-31"
+   },
+   "days_early": 1144,
+   "equals_latest": true
+  },
+  {
+   "symbol": "FOXA",
+   "cik": 1754301,
+   "sector": "Communication Services",
+   "history": "FMP history <= 16 y",
+   "statement": "income",
+   "item": "net_income",
+   "freq": "annual",
+   "fiscal_year": 2023,
+   "fiscal_period": "FY",
+   "period_end": "2023-06-30",
+   "era": "2023+",
+   "filing_date": "2023-08-11",
+   "filing_year": "2023",
+   "quality": "FILED",
+   "class": "LOOKAHEAD_RISK",
+   "restated": true,
+   "fmp_value": 1239000000.0,
+   "sec_original": {
+    "value": 1253000000.0,
+    "filed": "2023-08-11",
+    "form": "10-K",
+    "accn": "0001628280-23-029065",
+    "tag": "profitloss",
+    "start": "2022-07-01",
+    "end": "2023-06-30"
+   },
+   "sec_first_match": {
+    "value": 1239000000.0,
+    "filed": "2026-09-17",
+    "form": "DEF 14A",
+    "accn": "0001628280-26-062480",
+    "tag": "netincomeloss",
+    "start": "2022-07-01",
+    "end": "2023-06-30"
+   },
+   "sec_latest": {
+    "value": 1239000000.0,
+    "filed": "2026-09-17",
+    "form": "DEF 14A",
+    "accn": "0001628280-26-062480",
+    "tag": "netincomeloss",
+    "start": "2022-07-01",
+    "end": "2023-06-30"
+   },
+   "days_early": 1133,
+   "equals_latest": true
+  },
+  {
+   "symbol": "WELL",
+   "cik": 766704,
+   "sector": "Real Estate",
+   "history": "FMP history >= 30 y",
+   "statement": "income",
+   "item": "revenue",
+   "freq": "annual",
+   "fiscal_year": 2010,
+   "fiscal_period": "FY",
+   "period_end": "2010-12-31",
+   "era": "2008-2010",
+   "filing_date": "2011-02-25",
+   "filing_year": "2011",
+   "quality": "FILED",
+   "class": "LOOKAHEAD_RISK",
+   "restated": true,
+   "fmp_value": 571326000.0,
+   "sec_original": {
+    "value": 680530000.0,
+    "filed": "2011-03-24",
+    "form": "10-K/A",
+    "accn": "0000950123-11-028671",
+    "tag": "revenues",
+    "start": "2010-01-01",
+    "end": "2010-12-31"
+   },
+   "sec_first_match": {
+    "value": 569371000.0,
+    "filed": "2013-11-05",
+    "form": "8-K",
+    "accn": "0000766704-13-000036",
+    "tag": "revenues",
+    "start": "2010-01-01",
+    "end": "2010-12-31"
+   },
+   "sec_latest": {
+    "value": 569371000.0,
+    "filed": "2013-11-05",
+    "form": "8-K",
+    "accn": "0000766704-13-000036",
+    "tag": "revenues",
+    "start": "2010-01-01",
+    "end": "2010-12-31"
+   },
+   "days_early": 984,
+   "equals_latest": true
+  },
+  {
+   "symbol": "ECHO",
+   "cik": 1415404,
+   "sector": "Communication Services",
+   "history": "FMP history 17-29 y",
+   "statement": "income",
+   "item": "net_income",
+   "freq": "annual",
+   "fiscal_year": 2023,
+   "fiscal_period": "FY",
+   "period_end": "2023-12-31",
+   "era": "2023+",
+   "filing_date": "2023-12-31",
+   "filing_year": "2023",
+   "quality": "ESTIMATED",
+   "class": "LOOKAHEAD_RISK",
+   "restated": true,
+   "fmp_value": -1702057000.0,
+   "sec_original": {
+    "value": -1634824000.0,
+    "filed": "2024-02-29",
+    "form": "10-K",
+    "accn": "0001558370-24-002209",
+    "tag": "profitloss",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "sec_first_match": {
+    "value": -1702057000.0,
+    "filed": "2026-03-02",
+    "form": "10-K",
+    "accn": "0001104659-26-021817",
+    "tag": "netincomeloss",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "sec_latest": {
+    "value": -496100000.0,
+    "filed": "2026-09-18",
+    "form": "DEF 14A",
+    "accn": "0001104659-26-108960",
+    "tag": "netincomeloss",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "days_early": 792,
+   "equals_latest": false
+  },
+  {
+   "symbol": "WELL",
+   "cik": 766704,
+   "sector": "Real Estate",
+   "history": "FMP history >= 30 y",
+   "statement": "income",
+   "item": "net_income",
+   "freq": "annual",
+   "fiscal_year": 2023,
+   "fiscal_period": "FY",
+   "period_end": "2023-12-31",
+   "era": "2023+",
+   "filing_date": "2024-02-15",
+   "filing_year": "2024",
+   "quality": "FILED",
+   "class": "LOOKAHEAD_RISK",
+   "restated": true,
+   "fmp_value": 340094000.0,
+   "sec_original": {
+    "value": 358139000.0,
+    "filed": "2024-02-15",
+    "form": "10-K",
+    "accn": "0000766704-24-000008",
+    "tag": "profitloss",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "sec_first_match": {
+    "value": 340094000.0,
+    "filed": "2026-04-10",
+    "form": "DEF 14A",
+    "accn": "0000766704-26-000014",
+    "tag": "netincomeloss",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "sec_latest": {
+    "value": 340094000.0,
+    "filed": "2026-04-10",
+    "form": "DEF 14A",
+    "accn": "0000766704-26-000014",
+    "tag": "netincomeloss",
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "days_early": 785,
+   "equals_latest": true
+  },
+  {
+   "symbol": "FOXA",
+   "cik": 1754301,
+   "sector": "Communication Services",
+   "history": "FMP history <= 16 y",
+   "statement": "income",
+   "item": "net_income",
+   "freq": "annual",
+   "fiscal_year": 2024,
+   "fiscal_period": "FY",
+   "period_end": "2024-06-30",
+   "era": "2023+",
+   "filing_date": "2024-08-08",
+   "filing_year": "2024",
+   "quality": "FILED",
+   "class": "LOOKAHEAD_RISK",
+   "restated": true,
+   "fmp_value": 1501000000.0,
+   "sec_original": {
+    "value": 1554000000.0,
+    "filed": "2024-08-08",
+    "form": "10-K",
+    "accn": "0001628280-24-036123",
+    "tag": "profitloss",
+    "start": "2023-07-01",
+    "end": "2024-06-30"
+   },
+   "sec_first_match": {
+    "value": 1501000000.0,
+    "filed": "2026-09-17",
+    "form": "DEF 14A",
+    "accn": "0001628280-26-062480",
+    "tag": "netincomeloss",
+    "start": "2023-07-01",
+    "end": "2024-06-30"
+   },
+   "sec_latest": {
+    "value": 1501000000.0,
+    "filed": "2026-09-17",
+    "form": "DEF 14A",
+    "accn": "0001628280-26-062480",
+    "tag": "netincomeloss",
+    "start": "2023-07-01",
+    "end": "2024-06-30"
+   },
+   "days_early": 770,
+   "equals_latest": true
+  },
+  {
+   "symbol": "EBAY",
+   "cik": 1065088,
+   "sector": "Consumer Cyclical",
+   "history": "FMP history 17-29 y",
+   "statement": "income",
+   "item": "revenue",
+   "freq": "annual",
+   "fiscal_year": 2019,
+   "fiscal_period": "FY",
+   "period_end": "2019-12-31",
+   "era": "2017-2019",
+   "filing_date": "2020-01-31",
+   "filing_year": "2020",
+   "quality": "FILED",
+   "class": "LOOKAHEAD_RISK",
+   "restated": true,
+   "fmp_value": 7429000000.0,
+   "sec_original": {
+    "value": 10800000000.0,
+    "filed": "2020-01-31",
+    "form": "10-K",
+    "accn": "0001065088-20-000006",
+    "tag": "revenuefromcontractwithcustomerexcludingassessedtax",
+    "start": "2019-01-01",
+    "end": "2019-12-31"
+   },
+   "sec_first_match": {
+    "value": 7429000000.0,
+    "filed": "2022-02-24",
+    "form": "10-K",
+    "accn": "0001065088-22-000006",
+    "tag": "revenuefromcontractwithcustomerexcludingassessedtax",
+    "start": "2019-01-01",
+    "end": "2019-12-31"
+   },
+   "sec_latest": {
+    "value": 7429000000.0,
+    "filed": "2022-02-24",
+    "form": "10-K",
+    "accn": "0001065088-22-000006",
+    "tag": "revenuefromcontractwithcustomerexcludingassessedtax",
+    "start": "2019-01-01",
+    "end": "2019-12-31"
+   },
+   "days_early": 755,
+   "equals_latest": true
+  },
+  {
+   "symbol": "EBAY",
+   "cik": 1065088,
+   "sector": "Consumer Cyclical",
+   "history": "FMP history 17-29 y",
+   "statement": "income",
+   "item": "gross_profit",
+   "freq": "annual",
+   "fiscal_year": 2019,
+   "fiscal_period": "FY",
+   "period_end": "2019-12-31",
+   "era": "2017-2019",
+   "filing_date": "2020-01-31",
+   "filing_year": "2020",
+   "quality": "FILED",
+   "class": "LOOKAHEAD_RISK",
+   "restated": true,
+   "fmp_value": 5844000000.0,
+   "sec_original": {
+    "value": 8292000000.0,
+    "filed": "2020-01-31",
+    "form": "10-K",
+    "accn": "0001065088-20-000006",
+    "tag": "grossprofit",
+    "start": "2019-01-01",
+    "end": "2019-12-31"
+   },
+   "sec_first_match": {
+    "value": 5844000000.0,
+    "filed": "2022-02-24",
+    "form": "10-K",
+    "accn": "0001065088-22-000006",
+    "tag": "grossprofit",
+    "start": "2019-01-01",
+    "end": "2019-12-31"
+   },
+   "sec_latest": {
+    "value": 5844000000.0,
+    "filed": "2022-02-24",
+    "form": "10-K",
+    "accn": "0001065088-22-000006",
+    "tag": "grossprofit",
+    "start": "2019-01-01",
+    "end": "2019-12-31"
+   },
+   "days_early": 755,
+   "equals_latest": true
+  },
+  {
+   "symbol": "EBAY",
+   "cik": 1065088,
+   "sector": "Consumer Cyclical",
+   "history": "FMP history 17-29 y",
+   "statement": "income",
+   "item": "operating_income",
+   "freq": "annual",
+   "fiscal_year": 2019,
+   "fiscal_period": "FY",
+   "period_end": "2019-12-31",
+   "era": "2017-2019",
+   "filing_date": "2020-01-31",
+   "filing_year": "2020",
+   "quality": "FILED",
+   "class": "LOOKAHEAD_RISK",
+   "restated": true,
+   "fmp_value": 1770000000.0,
+   "sec_original": {
+    "value": 2321000000.0,
+    "filed": "2020-01-31",
+    "form": "10-K",
+    "accn": "0001065088-20-000006",
+    "tag": "operatingincomeloss",
+    "start": "2019-01-01",
+    "end": "2019-12-31"
+   },
+   "sec_first_match": {
+    "value": 1770000000.0,
+    "filed": "2022-02-24",
+    "form": "10-K",
+    "accn": "0001065088-22-000006",
+    "tag": "operatingincomeloss",
+    "start": "2019-01-01",
+    "end": "2019-12-31"
+   },
+   "sec_latest": {
+    "value": 1770000000.0,
+    "filed": "2022-02-24",
+    "form": "10-K",
+    "accn": "0001065088-22-000006",
+    "tag": "operatingincomeloss",
+    "start": "2019-01-01",
+    "end": "2019-12-31"
+   },
+   "days_early": 755,
+   "equals_latest": true
+  },
+  {
+   "symbol": "AAPL",
+   "cik": 320193,
+   "sector": "Technology",
+   "history": "FMP history >= 30 y",
+   "statement": "cashflow",
+   "item": "operating_cash_flow",
+   "freq": "annual",
+   "fiscal_year": 2016,
+   "fiscal_period": "FY",
+   "period_end": "2016-09-24",
+   "era": "2014-2016",
+   "filing_date": "2016-10-26",
+   "filing_year": "2016",
+   "quality": "FILED",
+   "class": "LOOKAHEAD_RISK",
+   "restated": true,
+   "fmp_value": 66231000000.0,
+   "sec_original": {
+    "value": 65824000000.0,
+    "filed": "2016-10-26",
+    "form": "10-K",
+    "accn": "0001628280-16-020309",
+    "tag": "netcashprovidedbyusedinoperatingactivitiescontinuingoperations",
+    "start": "2015-09-27",
+    "end": "2016-09-24"
+   },
+   "sec_first_match": {
+    "value": 66231000000.0,
+    "filed": "2018-11-05",
+    "form": "10-K",
+    "accn": "0000320193-18-000145",
+    "tag": "netcashprovidedbyusedinoperatingactivities",
+    "start": "2015-09-27",
+    "end": "2016-09-24"
+   },
+   "sec_latest": {
+    "value": 66231000000.0,
+    "filed": "2018-11-05",
+    "form": "10-K",
+    "accn": "0000320193-18-000145",
+    "tag": "netcashprovidedbyusedinoperatingactivities",
+    "start": "2015-09-27",
+    "end": "2016-09-24"
+   },
+   "days_early": 740,
+   "equals_latest": true
+  },
+  {
+   "symbol": "CTRA",
+   "cik": 858470,
+   "sector": "Energy",
+   "history": "FMP history >= 30 y",
+   "statement": "income",
+   "item": "operating_income",
+   "freq": "annual",
+   "fiscal_year": 2015,
+   "fiscal_period": "FY",
+   "period_end": "2015-12-31",
+   "era": "2014-2016",
+   "filing_date": "2016-02-22",
+   "filing_year": "2016",
+   "quality": "FILED",
+   "class": "LOOKAHEAD_RISK",
+   "restated": true,
+   "fmp_value": -88914000.0,
+   "sec_original": {
+    "value": -90362000.0,
+    "filed": "2016-02-22",
+    "form": "10-K",
+    "accn": "0000858470-16-000036",
+    "tag": "operatingincomeloss",
+    "start": "2015-01-01",
+    "end": "2015-12-31"
+   },
+   "sec_first_match": {
+    "value": -88914000.0,
+    "filed": "2018-03-01",
+    "form": "10-K",
+    "accn": "0000858470-18-000006",
+    "tag": "operatingincomeloss",
+    "start": "2015-01-01",
+    "end": "2015-12-31"
+   },
+   "sec_latest": {
+    "value": -88914000.0,
+    "filed": "2018-03-02",
+    "form": "10-K",
+    "accn": "0000858470-18-000009",
+    "tag": "operatingincomeloss",
+    "start": "2015-01-01",
+    "end": "2015-12-31"
+   },
+   "days_early": 738,
+   "equals_latest": true
+  },
+  {
+   "symbol": "EBAY",
+   "cik": 1065088,
+   "sector": "Consumer Cyclical",
+   "history": "FMP history 17-29 y",
+   "statement": "income",
+   "item": "revenue",
+   "freq": "annual",
+   "fiscal_year": 2018,
+   "fiscal_period": "FY",
+   "period_end": "2018-12-31",
+   "era": "2017-2019",
+   "filing_date": "2019-01-30",
+   "filing_year": "2019",
+   "quality": "FILED",
+   "class": "LOOKAHEAD_RISK",
+   "restated": true,
+   "fmp_value": 8650000000.0,
+   "sec_original": {
+    "value": 10746000000.0,
+    "filed": "2019-01-30",
+    "form": "10-K",
+    "accn": "0001065088-19-000006",
+    "tag": "revenuefromcontractwithcustomerexcludingassessedtax",
+    "start": "2018-01-01",
+    "end": "2018-12-31"
+   },
+   "sec_first_match": {
+    "value": 8650000000.0,
+    "filed": "2021-02-04",
+    "form": "10-K",
+    "accn": "0001065088-21-000006",
+    "tag": "revenuefromcontractwithcustomerexcludingassessedtax",
+    "start": "2018-01-01",
+    "end": "2018-12-31"
+   },
+   "sec_latest": {
+    "value": 8650000000.0,
+    "filed": "2021-02-04",
+    "form": "10-K",
+    "accn": "0001065088-21-000006",
+    "tag": "revenuefromcontractwithcustomerexcludingassessedtax",
+    "start": "2018-01-01",
+    "end": "2018-12-31"
+   },
+   "days_early": 736,
+   "equals_latest": true
+  },
+  {
+   "symbol": "EBAY",
+   "cik": 1065088,
+   "sector": "Consumer Cyclical",
+   "history": "FMP history 17-29 y",
+   "statement": "income",
+   "item": "gross_profit",
+   "freq": "annual",
+   "fiscal_year": 2018,
+   "fiscal_period": "FY",
+   "period_end": "2018-12-31",
+   "era": "2017-2019",
+   "filing_date": "2019-01-30",
+   "filing_year": "2019",
+   "quality": "FILED",
+   "class": "LOOKAHEAD_RISK",
+   "restated": true,
+   "fmp_value": 6627000000.0,
+   "sec_original": {
+    "value": 8364000000.0,
+    "filed": "2019-01-30",
+    "form": "10-K",
+    "accn": "0001065088-19-000006",
+    "tag": "grossprofit",
+    "start": "2018-01-01",
+    "end": "2018-12-31"
+   },
+   "sec_first_match": {
+    "value": 6627000000.0,
+    "filed": "2021-02-04",
+    "form": "10-K",
+    "accn": "0001065088-21-000006",
+    "tag": "grossprofit",
+    "start": "2018-01-01",
+    "end": "2018-12-31"
+   },
+   "sec_latest": {
+    "value": 6627000000.0,
+    "filed": "2021-02-04",
+    "form": "10-K",
+    "accn": "0001065088-21-000006",
+    "tag": "grossprofit",
+    "start": "2018-01-01",
+    "end": "2018-12-31"
+   },
+   "days_early": 736,
+   "equals_latest": true
+  },
+  {
+   "symbol": "EBAY",
+   "cik": 1065088,
+   "sector": "Consumer Cyclical",
+   "history": "FMP history 17-29 y",
+   "statement": "income",
+   "item": "operating_income",
+   "freq": "annual",
+   "fiscal_year": 2018,
+   "fiscal_period": "FY",
+   "period_end": "2018-12-31",
+   "era": "2017-2019",
+   "filing_date": "2019-01-30",
+   "filing_year": "2019",
+   "quality": "FILED",
+   "class": "LOOKAHEAD_RISK",
+   "restated": true,
+   "fmp_value": 1752000000.0,
+   "sec_original": {
+    "value": 2222000000.0,
+    "filed": "2019-01-30",
+    "form": "10-K",
+    "accn": "0001065088-19-000006",
+    "tag": "operatingincomeloss",
+    "start": "2018-01-01",
+    "end": "2018-12-31"
+   },
+   "sec_first_match": {
+    "value": 1752000000.0,
+    "filed": "2021-02-04",
+    "form": "10-K",
+    "accn": "0001065088-21-000006",
+    "tag": "operatingincomeloss",
+    "start": "2018-01-01",
+    "end": "2018-12-31"
+   },
+   "sec_latest": {
+    "value": 1752000000.0,
+    "filed": "2021-02-04",
+    "form": "10-K",
+    "accn": "0001065088-21-000006",
+    "tag": "operatingincomeloss",
+    "start": "2018-01-01",
+    "end": "2018-12-31"
+   },
+   "days_early": 736,
+   "equals_latest": true
+  },
+  {
+   "symbol": "ANF",
+   "cik": 1018840,
+   "sector": "Consumer Cyclical",
+   "history": "FMP history >= 30 y",
+   "statement": "income",
+   "item": "operating_income",
+   "freq": "annual",
+   "fiscal_year": 2010,
+   "fiscal_period": "FY",
+   "period_end": "2011-01-31",
+   "era": "2011-2013",
+   "filing_date": "2011-03-29",
+   "filing_year": "2011",
+   "quality": "FILED",
+   "class": "LOOKAHEAD_RISK",
+   "restated": true,
+   "fmp_value": 237180000.0,
+   "sec_original": {
+    "value": 231932000.0,
+    "filed": "2011-03-29",
+    "form": "10-K",
+    "accn": "0000950123-11-030172",
+    "tag": "operatingincomeloss",
+    "start": "2010-01-31",
+    "end": "2011-01-29"
+   },
+   "sec_first_match": {
+    "value": 237180000.0,
+    "filed": "2013-04-02",
+    "form": "10-K",
+    "accn": "0001018840-13-000012",
+    "tag": "operatingincomeloss",
+    "start": "2010-01-31",
+    "end": "2011-01-29"
+   },
+   "sec_latest": {
+    "value": 237180000.0,
+    "filed": "2013-04-02",
+    "form": "10-K",
+    "accn": "0001018840-13-000012",
+    "tag": "operatingincomeloss",
+    "start": "2010-01-31",
+    "end": "2011-01-29"
+   },
+   "days_early": 735,
+   "equals_latest": true
+  },
+  {
+   "symbol": "ANF",
+   "cik": 1018840,
+   "sector": "Consumer Cyclical",
+   "history": "FMP history >= 30 y",
+   "statement": "income",
+   "item": "net_income",
+   "freq": "annual",
+   "fiscal_year": 2010,
+   "fiscal_period": "FY",
+   "period_end": "2011-01-31",
+   "era": "2011-2013",
+   "filing_date": "2011-03-29",
+   "filing_year": "2011",
+   "quality": "FILED",
+   "class": "LOOKAHEAD_RISK",
+   "restated": true,
+   "fmp_value": 155709000.0,
+   "sec_original": {
+    "value": 150283000.0,
+    "filed": "2011-03-29",
+    "form": "10-K",
+    "accn": "0000950123-11-030172",
+    "tag": "profitloss",
+    "start": "2010-01-31",
+    "end": "2011-01-29"
+   },
+   "sec_first_match": {
+    "value": 155709000.0,
+    "filed": "2013-04-02",
+    "form": "10-K",
+    "accn": "0001018840-13-000012",
+    "tag": "profitloss",
+    "start": "2010-01-31",
+    "end": "2011-01-29"
+   },
+   "sec_latest": {
+    "value": 155709000.0,
+    "filed": "2013-04-02",
+    "form": "10-K",
+    "accn": "0001018840-13-000012",
+    "tag": "profitloss",
+    "start": "2010-01-31",
+    "end": "2011-01-29"
+   },
+   "days_early": 735,
+   "equals_latest": true
+  },
+  {
+   "symbol": "ANF",
+   "cik": 1018840,
+   "sector": "Consumer Cyclical",
+   "history": "FMP history >= 30 y",
+   "statement": "income",
+   "item": "eps_diluted",
+   "freq": "annual",
+   "fiscal_year": 2010,
+   "fiscal_period": "FY",
+   "period_end": "2011-01-31",
+   "era": "2011-2013",
+   "filing_date": "2011-03-29",
+   "filing_year": "2011",
+   "quality": "FILED",
+   "class": "LOOKAHEAD_RISK",
+   "restated": true,
+   "fmp_value": 1.73,
+   "sec_original": {
+    "value": 1.67,
+    "filed": "2011-03-29",
+    "form": "10-K",
+    "accn": "0000950123-11-030172",
+    "tag": "earningspersharediluted",
+    "start": "2010-01-31",
+    "end": "2011-01-29"
+   },
+   "sec_first_match": {
+    "value": 1.73,
+    "filed": "2013-04-02",
+    "form": "10-K",
+    "accn": "0001018840-13-000012",
+    "tag": "earningspersharediluted",
+    "start": "2010-01-31",
+    "end": "2011-01-29"
+   },
+   "sec_latest": {
+    "value": 1.73,
+    "filed": "2013-04-02",
+    "form": "10-K",
+    "accn": "0001018840-13-000012",
+    "tag": "earningspersharediluted",
+    "start": "2010-01-31",
+    "end": "2011-01-29"
+   },
+   "days_early": 735,
+   "equals_latest": true
+  },
+  {
+   "symbol": "ANF",
+   "cik": 1018840,
+   "sector": "Consumer Cyclical",
+   "history": "FMP history >= 30 y",
+   "statement": "income",
+   "item": "net_income",
+   "freq": "annual",
+   "fiscal_year": 2021,
+   "fiscal_period": "FY",
+   "period_end": "2022-01-29",
+   "era": "2020-2022",
+   "filing_date": "2022-03-28",
+   "filing_year": "2022",
+   "quality": "FILED",
+   "class": "LOOKAHEAD_RISK",
+   "restated": true,
+   "fmp_value": 263010000.0,
+   "sec_original": {
+    "value": 270066000.0,
+    "filed": "2022-03-28",
+    "form": "10-K",
+    "accn": "0001018840-22-000011",
+    "tag": "profitloss",
+    "start": "2021-01-31",
+    "end": "2022-01-29"
+   },
+   "sec_first_match": {
+    "value": 263010000.0,
+    "filed": "2024-04-01",
+    "form": "10-K",
+    "accn": "0001018840-24-000019",
+    "tag": "netincomeloss",
+    "start": "2021-01-31",
+    "end": "2022-01-29"
+   },
+   "sec_latest": {
+    "value": 263010000.0,
+    "filed": "2026-04-20",
+    "form": "DEF 14A",
+    "accn": "0001018840-26-000022",
+    "tag": "netincomeloss",
+    "start": "2021-01-31",
+    "end": "2022-01-29"
+   },
+   "days_early": 735,
+   "equals_latest": true
+  },
+  {
+   "symbol": "ECHO",
+   "cik": 1415404,
+   "sector": "Communication Services",
+   "history": "FMP history 17-29 y",
+   "statement": "income",
+   "item": "revenue",
+   "freq": "annual",
+   "fiscal_year": 2021,
+   "fiscal_period": "FY",
+   "period_end": "2021-12-31",
+   "era": "2020-2022",
+   "filing_date": "2022-02-24",
+   "filing_year": "2022",
+   "quality": "FILED",
+   "class": "LOOKAHEAD_RISK",
+   "restated": true,
+   "fmp_value": 19818678000.0,
+   "sec_original": {
+    "value": 1985720000.0,
+    "filed": "2022-02-24",
+    "form": "10-K",
+    "accn": "0001415404-22-000005",
+    "tag": "revenuefromcontractwithcustomerexcludingassessedtax",
+    "start": "2021-01-01",
+    "end": "2021-12-31"
+   },
+   "sec_first_match": {
+    "value": 19818678000.0,
+    "filed": "2024-02-29",
+    "form": "10-K",
+    "accn": "0001558370-24-002209",
+    "tag": "revenuefromcontractwithcustomerexcludingassessedtax",
+    "start": "2021-01-01",
+    "end": "2021-12-31"
+   },
+   "sec_latest": {
+    "value": 19818678000.0,
+    "filed": "2024-02-29",
+    "form": "10-K",
+    "accn": "0001558370-24-002209",
+    "tag": "revenuefromcontractwithcustomerexcludingassessedtax",
+    "start": "2021-01-01",
+    "end": "2021-12-31"
+   },
+   "days_early": 735,
+   "equals_latest": true
+  },
+  {
+   "symbol": "ECHO",
+   "cik": 1415404,
+   "sector": "Communication Services",
+   "history": "FMP history 17-29 y",
+   "statement": "income",
+   "item": "operating_income",
+   "freq": "annual",
+   "fiscal_year": 2021,
+   "fiscal_period": "FY",
+   "period_end": "2021-12-31",
+   "era": "2020-2022",
+   "filing_date": "2022-02-24",
+   "filing_year": "2022",
+   "quality": "FILED",
+   "class": "LOOKAHEAD_RISK",
+   "restated": true,
+   "fmp_value": 3422404000.0,
+   "sec_original": {
+    "value": 217010000.0,
+    "filed": "2022-02-24",
+    "form": "10-K",
+    "accn": "0001415404-22-000005",
+    "tag": "operatingincomeloss",
+    "start": "2021-01-01",
+    "end": "2021-12-31"
+   },
+   "sec_first_match": {
+    "value": 3422404000.0,
+    "filed": "2024-02-29",
+    "form": "10-K",
+    "accn": "0001558370-24-002209",
+    "tag": "operatingincomeloss",
+    "start": "2021-01-01",
+    "end": "2021-12-31"
+   },
+   "sec_latest": {
+    "value": 3422404000.0,
+    "filed": "2024-02-29",
+    "form": "10-K",
+    "accn": "0001558370-24-002209",
+    "tag": "operatingincomeloss",
+    "start": "2021-01-01",
+    "end": "2021-12-31"
+   },
+   "days_early": 735,
+   "equals_latest": true
+  },
+  {
+   "symbol": "EQIX",
+   "cik": 1101239,
+   "sector": "Real Estate",
+   "history": "FMP history 17-29 y",
+   "statement": "income",
+   "item": "eps_diluted",
+   "freq": "annual",
+   "fiscal_year": 2011,
+   "fiscal_period": "FY",
+   "period_end": "2011-12-31",
+   "era": "2011-2013",
+   "filing_date": "2012-02-24",
+   "filing_year": "2012",
+   "quality": "FILED",
+   "class": "LOOKAHEAD_RISK",
+   "restated": true,
+   "fmp_value": 1.74,
+   "sec_original": {
+    "value": 1.72,
+    "filed": "2012-02-24",
+    "form": "10-K",
+    "accn": "0001193125-12-077943",
+    "tag": "earningspersharediluted",
+    "start": "2011-01-01",
+    "end": "2011-12-31"
+   },
+   "sec_first_match": {
+    "value": 1.74,
+    "filed": "2014-02-28",
+    "form": "10-K",
+    "accn": "0001193125-14-076710",
+    "tag": "earningspersharediluted",
+    "start": "2011-01-01",
+    "end": "2011-12-31"
+   },
+   "sec_latest": {
+    "value": 1.74,
+    "filed": "2014-02-28",
+    "form": "10-K",
+    "accn": "0001193125-14-076710",
+    "tag": "earningspersharediluted",
+    "start": "2011-01-01",
+    "end": "2011-12-31"
+   },
+   "days_early": 735,
+   "equals_latest": true
+  },
+  {
+   "symbol": "VRSK",
+   "cik": 1442145,
+   "sector": "Technology",
+   "history": "FMP history 17-29 y",
+   "statement": "income",
+   "item": "revenue",
+   "freq": "annual",
+   "fiscal_year": 2020,
+   "fiscal_period": "FY",
+   "period_end": "2020-12-31",
+   "era": "2020-2022",
+   "filing_date": "2021-02-23",
+   "filing_year": "2021",
+   "quality": "FILED",
+   "class": "LOOKAHEAD_RISK",
+   "restated": true,
+   "fmp_value": 2269400000.0,
+   "sec_original": {
+    "value": 2784600000.0,
+    "filed": "2021-02-23",
+    "form": "10-K",
+    "accn": "0001437749-21-003789",
+    "tag": "revenuefromcontractwithcustomerexcludingassessedtax",
+    "start": "2020-01-01",
+    "end": "2020-12-31"
+   },
+   "sec_first_match": {
+    "value": 2269400000.0,
+    "filed": "2023-02-28",
+    "form": "10-K",
+    "accn": "0001437749-23-004945",
+    "tag": "revenuefromcontractwithcustomerexcludingassessedtax",
+    "start": "2020-01-01",
+    "end": "2020-12-31"
+   },
+   "sec_latest": {
+    "value": 2269400000.0,
+    "filed": "2023-02-28",
+    "form": "10-K",
+    "accn": "0001437749-23-004945",
+    "tag": "revenuefromcontractwithcustomerexcludingassessedtax",
+    "start": "2020-01-01",
+    "end": "2020-12-31"
+   },
+   "days_early": 735,
+   "equals_latest": true
+  },
+  {
+   "symbol": "VRSK",
+   "cik": 1442145,
+   "sector": "Technology",
+   "history": "FMP history 17-29 y",
+   "statement": "income",
+   "item": "operating_income",
+   "freq": "annual",
+   "fiscal_year": 2020,
+   "fiscal_period": "FY",
+   "period_end": "2020-12-31",
+   "era": "2020-2022",
+   "filing_date": "2021-02-23",
+   "filing_year": "2021",
+   "quality": "FILED",
+   "class": "LOOKAHEAD_RISK",
+   "restated": true,
+   "fmp_value": 956300000.0,
+   "sec_original": {
+    "value": 1038100000.0,
+    "filed": "2021-02-23",
+    "form": "10-K",
+    "accn": "0001437749-21-003789",
+    "tag": "operatingincomeloss",
+    "start": "2020-01-01",
+    "end": "2020-12-31"
+   },
+   "sec_first_match": {
+    "value": 956300000.0,
+    "filed": "2023-02-28",
+    "form": "10-K",
+    "accn": "0001437749-23-004945",
+    "tag": "operatingincomeloss",
+    "start": "2020-01-01",
+    "end": "2020-12-31"
+   },
+   "sec_latest": {
+    "value": 956300000.0,
+    "filed": "2023-02-28",
+    "form": "10-K",
+    "accn": "0001437749-23-004945",
+    "tag": "operatingincomeloss",
+    "start": "2020-01-01",
+    "end": "2020-12-31"
+   },
+   "days_early": 735,
+   "equals_latest": true
+  },
+  {
+   "symbol": "ATI",
+   "cik": 1018963,
+   "sector": "Industrials",
+   "history": "FMP history 17-29 y",
+   "statement": "income",
+   "item": "operating_income",
+   "freq": "annual",
+   "fiscal_year": 2016,
+   "fiscal_period": "FY",
+   "period_end": "2016-12-31",
+   "era": "2014-2016",
+   "filing_date": "2017-02-24",
+   "filing_year": "2017",
+   "quality": "FILED",
+   "class": "LOOKAHEAD_RISK",
+   "restated": true,
+   "fmp_value": -541800000.0,
+   "sec_original": {
+    "value": -612400000.0,
+    "filed": "2017-02-24",
+    "form": "10-K",
+    "accn": "0001018963-17-000007",
+    "tag": "operatingincomeloss",
+    "start": "2016-01-01",
+    "end": "2016-12-31"
+   },
+   "sec_first_match": {
+    "value": -541800000.0,
+    "filed": "2019-02-28",
+    "form": "10-K",
+    "accn": "0001018963-19-000007",
+    "tag": "operatingincomeloss",
+    "start": "2016-01-01",
+    "end": "2016-12-31"
+   },
+   "sec_latest": {
+    "value": -541800000.0,
+    "filed": "2019-02-28",
+    "form": "10-K",
+    "accn": "0001018963-19-000007",
+    "tag": "operatingincomeloss",
+    "start": "2016-01-01",
+    "end": "2016-12-31"
+   },
+   "days_early": 734,
+   "equals_latest": true
+  },
+  {
+   "symbol": "CAH",
+   "cik": 721371,
+   "sector": "Healthcare",
+   "history": "FMP history >= 30 y",
+   "statement": "income",
+   "item": "gross_profit",
+   "freq": "annual",
+   "fiscal_year": 2022,
+   "fiscal_period": "FY",
+   "period_end": "2022-06-30",
+   "era": "2020-2022",
+   "filing_date": "2022-08-11",
+   "filing_year": "2022",
+   "quality": "FILED",
+   "class": "LOOKAHEAD_RISK",
+   "restated": true,
+   "fmp_value": 6484000000.0,
+   "sec_original": {
+    "value": 6545000000.0,
+    "filed": "2022-08-11",
+    "form": "10-K",
+    "accn": "0000721371-22-000058",
+    "tag": "grossprofit",
+    "start": "2021-07-01",
+    "end": "2022-06-30"
+   },
+   "sec_first_match": {
+    "value": 6484000000.0,
+    "filed": "2024-08-14",
+    "form": "10-K",
+    "accn": "0000721371-24-000056",
+    "tag": "grossprofit",
+    "start": "2021-07-01",
+    "end": "2022-06-30"
+   },
+   "sec_latest": {
+    "value": 6484000000.0,
+    "filed": "2024-08-14",
+    "form": "10-K",
+    "accn": "0000721371-24-000056",
+    "tag": "grossprofit",
+    "start": "2021-07-01",
+    "end": "2022-06-30"
+   },
+   "days_early": 734,
+   "equals_latest": true
+  },
+  {
+   "symbol": "CAH",
+   "cik": 721371,
+   "sector": "Healthcare",
+   "history": "FMP history >= 30 y",
+   "statement": "income",
+   "item": "operating_income",
+   "freq": "annual",
+   "fiscal_year": 2022,
+   "fiscal_period": "FY",
+   "period_end": "2022-06-30",
+   "era": "2020-2022",
+   "filing_date": "2022-08-11",
+   "filing_year": "2022",
+   "quality": "FILED",
+   "class": "LOOKAHEAD_RISK",
+   "restated": true,
+   "fmp_value": -607000000.0,
+   "sec_original": {
+    "value": -596000000.0,
+    "filed": "2022-08-11",
+    "form": "10-K",
+    "accn": "0000721371-22-000058",
+    "tag": "operatingincomeloss",
+    "start": "2021-07-01",
+    "end": "2022-06-30"
+   },
+   "sec_first_match": {
+    "value": -607000000.0,
+    "filed": "2024-08-14",
+    "form": "10-K",
+    "accn": "0000721371-24-000056",
+    "tag": "operatingincomeloss",
+    "start": "2021-07-01",
+    "end": "2022-06-30"
+   },
+   "sec_latest": {
+    "value": -607000000.0,
+    "filed": "2024-08-14",
+    "form": "10-K",
+    "accn": "0000721371-24-000056",
+    "tag": "operatingincomeloss",
+    "start": "2021-07-01",
+    "end": "2022-06-30"
+   },
+   "days_early": 734,
+   "equals_latest": true
+  },
+  {
+   "symbol": "CAH",
+   "cik": 721371,
+   "sector": "Healthcare",
+   "history": "FMP history >= 30 y",
+   "statement": "income",
+   "item": "net_income",
+   "freq": "annual",
+   "fiscal_year": 2022,
+   "fiscal_period": "FY",
+   "period_end": "2022-06-30",
+   "era": "2020-2022",
+   "filing_date": "2022-08-11",
+   "filing_year": "2022",
+   "quality": "FILED",
+   "class": "LOOKAHEAD_RISK",
+   "restated": true,
+   "fmp_value": -938000000.0,
+   "sec_original": {
+    "value": -933000000.0,
+    "filed": "2022-08-11",
+    "form": "10-K",
+    "accn": "0000721371-22-000058",
+    "tag": "netincomeloss",
+    "start": "2021-07-01",
+    "end": "2022-06-30"
+   },
+   "sec_first_match": {
+    "value": -938000000.0,
+    "filed": "2024-08-14",
+    "form": "10-K",
+    "accn": "0000721371-24-000056",
+    "tag": "netincomeloss",
+    "start": "2021-07-01",
+    "end": "2022-06-30"
+   },
+   "sec_latest": {
+    "value": -937000000.0,
+    "filed": "2026-09-21",
+    "form": "DEF 14A",
+    "accn": "0001308179-26-000402",
+    "tag": "profitloss",
+    "start": "2021-07-01",
+    "end": "2022-06-30"
+   },
+   "days_early": 734,
+   "equals_latest": true
+  },
+  {
+   "symbol": "CNC",
+   "cik": 1071739,
+   "sector": "Healthcare",
+   "history": "FMP history 17-29 y",
+   "statement": "income",
+   "item": "net_income",
+   "freq": "annual",
+   "fiscal_year": 2012,
+   "fiscal_period": "FY",
+   "period_end": "2012-12-31",
+   "era": "2011-2013",
+   "filing_date": "2013-02-19",
+   "filing_year": "2013",
+   "quality": "FILED",
+   "class": "LOOKAHEAD_RISK",
+   "restated": true,
+   "fmp_value": 2000000.0,
+   "sec_original": {
+    "value": 1859000.0,
+    "filed": "2013-02-19",
+    "form": "10-K",
+    "accn": "0001071739-13-000024",
+    "tag": "netincomeloss",
+    "start": "2012-01-01",
+    "end": "2012-12-31"
+   },
+   "sec_first_match": {
+    "value": 2000000.0,
+    "filed": "2015-02-23",
+    "form": "10-K",
+    "accn": "0001071739-15-000034",
+    "tag": "netincomeloss",
+    "start": "2012-01-01",
+    "end": "2012-12-31"
+   },
+   "sec_latest": {
+    "value": 2000000.0,
+    "filed": "2015-02-23",
+    "form": "10-K",
+    "accn": "0001071739-15-000034",
+    "tag": "netincomeloss",
+    "start": "2012-01-01",
+    "end": "2012-12-31"
+   },
+   "days_early": 734,
+   "equals_latest": true
+  },
+  {
+   "symbol": "DXCM",
+   "cik": 1093557,
+   "sector": "Healthcare",
+   "history": "FMP history 17-29 y",
+   "statement": "income",
+   "item": "revenue",
+   "freq": "annual",
+   "fiscal_year": 2012,
+   "fiscal_period": "FY",
+   "period_end": "2012-12-31",
+   "era": "2011-2013",
+   "filing_date": "2013-02-21",
+   "filing_year": "2013",
+   "quality": "FILED",
+   "class": "LOOKAHEAD_RISK",
+   "restated": true,
+   "fmp_value": 99900000.0,
+   "sec_original": {
+    "value": 93000000.0,
+    "filed": "2013-02-21",
+    "form": "10-K",
+    "accn": "0001193125-13-069590",
+    "tag": "salesrevenuegoodsnet",
+    "start": "2012-01-01",
+    "end": "2012-12-31"
+   },
+   "sec_first_match": {
+    "value": 99900000.0,
+    "filed": "2015-02-25",
+    "form": "10-K",
+    "accn": "0001093557-15-000040",
+    "tag": "salesrevenuenet",
+    "start": "2012-01-01",
+    "end": "2012-12-31"
+   },
+   "sec_latest": {
+    "value": 99900000.0,
+    "filed": "2015-02-25",
+    "form": "10-K",
+    "accn": "0001093557-15-000040",
+    "tag": "salesrevenuenet",
+    "start": "2012-01-01",
+    "end": "2012-12-31"
+   },
+   "days_early": 734,
+   "equals_latest": true
+  },
+  {
+   "symbol": "FBIN",
+   "cik": 1519751,
+   "sector": "Basic Materials",
+   "history": "FMP history <= 16 y",
+   "statement": "income",
+   "item": "revenue",
+   "freq": "annual",
+   "fiscal_year": 2020,
+   "fiscal_period": "FY",
+   "period_end": "2020-12-31",
+   "era": "2020-2022",
+   "filing_date": "2021-02-24",
+   "filing_year": "2021",
+   "quality": "FILED",
+   "class": "LOOKAHEAD_RISK",
+   "restated": true,
+   "fmp_value": 3621300000.0,
+   "sec_original": {
+    "value": 6090300000.0,
+    "filed": "2021-02-24",
+    "form": "10-K",
+    "accn": "0001564590-21-008129",
+    "tag": "revenuefromcontractwithcustomerincludingassessedtax",
+    "start": "2020-01-01",
+    "end": "2020-12-31"
+   },
+   "sec_first_match": {
+    "value": 3621300000.0,
+    "filed": "2023-02-28",
+    "form": "10-K",
+    "accn": "0000950170-23-005127",
+    "tag": "revenues",
+    "start": "2020-01-01",
+    "end": "2020-12-31"
+   },
+   "sec_latest": {
+    "value": 3621300000.0,
+    "filed": "2023-02-28",
+    "form": "10-K",
+    "accn": "0000950170-23-005127",
+    "tag": "revenues",
+    "start": "2020-01-01",
+    "end": "2020-12-31"
+   },
+   "days_early": 734,
+   "equals_latest": true
+  },
+  {
+   "symbol": "FBIN",
+   "cik": 1519751,
+   "sector": "Basic Materials",
+   "history": "FMP history <= 16 y",
+   "statement": "income",
+   "item": "operating_income",
+   "freq": "annual",
+   "fiscal_year": 2020,
+   "fiscal_period": "FY",
+   "period_end": "2020-12-31",
+   "era": "2020-2022",
+   "filing_date": "2021-02-24",
+   "filing_year": "2021",
+   "quality": "FILED",
+   "class": "LOOKAHEAD_RISK",
+   "restated": true,
+   "fmp_value": 567700000.0,
+   "sec_original": {
+    "value": 801400000.0,
+    "filed": "2021-02-24",
+    "form": "10-K",
+    "accn": "0001564590-21-008129",
+    "tag": "operatingincomeloss",
+    "start": "2020-01-01",
+    "end": "2020-12-31"
+   },
+   "sec_first_match": {
+    "value": 567700000.0,
+    "filed": "2023-02-28",
+    "form": "10-K",
+    "accn": "0000950170-23-005127",
+    "tag": "operatingincomeloss",
+    "start": "2020-01-01",
+    "end": "2020-12-31"
+   },
+   "sec_latest": {
+    "value": 567700000.0,
+    "filed": "2023-02-28",
+    "form": "10-K",
+    "accn": "0000950170-23-005127",
+    "tag": "operatingincomeloss",
+    "start": "2020-01-01",
+    "end": "2020-12-31"
+   },
+   "days_early": 734,
+   "equals_latest": true
+  },
+  {
+   "symbol": "PRU",
+   "cik": 1137774,
+   "sector": "Financial Services",
+   "history": "FMP history 17-29 y",
+   "statement": "income",
+   "item": "net_income",
+   "freq": "annual",
+   "fiscal_year": 2011,
+   "fiscal_period": "FY",
+   "period_end": "2011-12-31",
+   "era": "2011-2013",
+   "filing_date": "2012-02-24",
+   "filing_year": "2012",
+   "quality": "FILED",
+   "class": "LOOKAHEAD_RISK",
+   "restated": true,
+   "fmp_value": 3632000000.0,
+   "sec_original": {
+    "value": 3666000000.0,
+    "filed": "2012-02-24",
+    "form": "10-K",
+    "accn": "0001193125-12-078116",
+    "tag": "netincomeloss",
+    "start": "2011-01-01",
+    "end": "2011-12-31"
+   },
+   "sec_first_match": {
+    "value": 3632000000.0,
+    "filed": "2014-02-27",
+    "form": "10-K",
+    "accn": "0001193125-14-073074",
+    "tag": "netincomeloss",
+    "start": "2011-01-01",
+    "end": "2011-12-31"
+   },
+   "sec_latest": {
+    "value": 3632000000.0,
+    "filed": "2014-02-27",
+    "form": "10-K",
+    "accn": "0001193125-14-073074",
+    "tag": "netincomeloss",
+    "start": "2011-01-01",
+    "end": "2011-12-31"
+   },
+   "days_early": 734,
+   "equals_latest": true
+  },
+  {
+   "symbol": "PRU",
+   "cik": 1137774,
+   "sector": "Financial Services",
+   "history": "FMP history 17-29 y",
+   "statement": "income",
+   "item": "net_income",
+   "freq": "annual",
+   "fiscal_year": 2021,
+   "fiscal_period": "FY",
+   "period_end": "2021-12-31",
+   "era": "2020-2022",
+   "filing_date": "2022-02-17",
+   "filing_year": "2022",
+   "quality": "FILED",
+   "class": "LOOKAHEAD_RISK",
+   "restated": true,
+   "fmp_value": 8868000000.0,
+   "sec_original": {
+    "value": 7724000000.0,
+    "filed": "2022-02-17",
+    "form": "10-K",
+    "accn": "0001137774-22-000038",
+    "tag": "netincomeloss",
+    "start": "2021-01-01",
+    "end": "2021-12-31"
+   },
+   "sec_first_match": {
+    "value": 8868000000.0,
+    "filed": "2024-02-21",
+    "form": "10-K",
+    "accn": "0001137774-24-000045",
+    "tag": "netincomeloss",
+    "start": "2021-01-01",
+    "end": "2021-12-31"
+   },
+   "sec_latest": {
+    "value": 8868000000.0,
+    "filed": "2024-02-21",
+    "form": "10-K",
+    "accn": "0001137774-24-000045",
+    "tag": "netincomeloss",
+    "start": "2021-01-01",
+    "end": "2021-12-31"
+   },
+   "days_early": 734,
+   "equals_latest": true
+  },
+  {
+   "symbol": "RJF",
+   "cik": 720005,
+   "sector": "Financial Services",
+   "history": "FMP history >= 30 y",
+   "statement": "cashflow",
+   "item": "operating_cash_flow",
+   "freq": "annual",
+   "fiscal_year": 2017,
+   "fiscal_period": "FY",
+   "period_end": "2017-09-30",
+   "era": "2017-2019",
+   "filing_date": "2017-11-22",
+   "filing_year": "2017",
+   "quality": "FILED",
+   "class": "LOOKAHEAD_RISK",
+   "restated": true,
+   "fmp_value": -125000000.0,
+   "sec_original": {
+    "value": 1305936000.0,
+    "filed": "2017-11-22",
+    "form": "10-K",
+    "accn": "0000720005-17-000089",
+    "tag": "netcashprovidedbyusedinoperatingactivities",
+    "start": "2016-10-01",
+    "end": "2017-09-30"
+   },
+   "sec_first_match": {
+    "value": -125000000.0,
+    "filed": "2019-11-26",
+    "form": "10-K",
+    "accn": "0000720005-19-000086",
+    "tag": "netcashprovidedbyusedinoperatingactivities",
+    "start": "2016-10-01",
+    "end": "2017-09-30"
+   },
+   "sec_latest": {
+    "value": -125000000.0,
+    "filed": "2019-11-26",
+    "form": "10-K",
+    "accn": "0000720005-19-000086",
+    "tag": "netcashprovidedbyusedinoperatingactivities",
+    "start": "2016-10-01",
+    "end": "2017-09-30"
+   },
+   "days_early": 734,
+   "equals_latest": true
+  },
+  {
+   "symbol": "EQIX",
+   "cik": 1101239,
+   "sector": "Real Estate",
+   "history": "FMP history 17-29 y",
+   "statement": "income",
+   "item": "operating_income",
+   "freq": "annual",
+   "fiscal_year": 2010,
+   "fiscal_period": "FY",
+   "period_end": "2010-12-31",
+   "era": "2008-2010",
+   "filing_date": "2011-02-25",
+   "filing_year": "2011",
+   "quality": "FILED",
+   "class": "LOOKAHEAD_RISK",
+   "restated": true,
+   "fmp_value": 193604000.0,
+   "sec_original": {
+    "value": 194711000.0,
+    "filed": "2011-02-25",
+    "form": "10-K",
+    "accn": "0001193125-11-047157",
+    "tag": "operatingincomeloss",
+    "start": "2010-01-01",
+    "end": "2010-12-31"
+   },
+   "sec_first_match": {
+    "value": 193604000.0,
+    "filed": "2013-02-26",
+    "form": "10-K",
+    "accn": "0001193125-13-076572",
+    "tag": "operatingincomeloss",
+    "start": "2010-01-01",
+    "end": "2010-12-31"
+   },
+   "sec_latest": {
+    "value": 193604000.0,
+    "filed": "2013-02-26",
+    "form": "10-K",
+    "accn": "0001193125-13-076572",
+    "tag": "operatingincomeloss",
+    "start": "2010-01-01",
+    "end": "2010-12-31"
+   },
+   "days_early": 732,
+   "equals_latest": true
+  },
+  {
+   "symbol": "ATI",
+   "cik": 1018963,
+   "sector": "Industrials",
+   "history": "FMP history 17-29 y",
+   "statement": "income",
+   "item": "net_income",
+   "freq": "annual",
+   "fiscal_year": 2019,
+   "fiscal_period": "FY",
+   "period_end": "2019-12-31",
+   "era": "2017-2019",
+   "filing_date": "2020-02-25",
+   "filing_year": "2020",
+   "quality": "FILED",
+   "class": "LOOKAHEAD_RISK",
+   "restated": true,
+   "fmp_value": 252500000.0,
+   "sec_original": {
+    "value": 257600000.0,
+    "filed": "2020-02-25",
+    "form": "10-K",
+    "accn": "0001018963-20-000004",
+    "tag": "netincomeloss",
+    "start": "2019-01-01",
+    "end": "2019-12-31"
+   },
+   "sec_first_match": {
+    "value": 252500000.0,
+    "filed": "2022-02-25",
+    "form": "10-K",
+    "accn": "0001628280-22-003961",
+    "tag": "netincomeloss",
+    "start": "2019-01-01",
+    "end": "2019-12-31"
+   },
+   "sec_latest": {
+    "value": 252500000.0,
+    "filed": "2022-02-25",
+    "form": "10-K",
+    "accn": "0001628280-22-003961",
+    "tag": "netincomeloss",
+    "start": "2019-01-01",
+    "end": "2019-12-31"
+   },
+   "days_early": 731,
+   "equals_latest": true
+  },
+  {
+   "symbol": "ATI",
+   "cik": 1018963,
+   "sector": "Industrials",
+   "history": "FMP history 17-29 y",
+   "statement": "income",
+   "item": "eps_diluted",
+   "freq": "annual",
+   "fiscal_year": 2019,
+   "fiscal_period": "FY",
+   "period_end": "2019-12-31",
+   "era": "2017-2019",
+   "filing_date": "2020-02-25",
+   "filing_year": "2020",
+   "quality": "FILED",
+   "class": "LOOKAHEAD_RISK",
+   "restated": true,
+   "fmp_value": 1.81,
+   "sec_original": {
+    "value": 1.85,
+    "filed": "2020-02-25",
+    "form": "10-K",
+    "accn": "0001018963-20-000004",
+    "tag": "earningspersharediluted",
+    "start": "2019-01-01",
+    "end": "2019-12-31"
+   },
+   "sec_first_match": {
+    "value": 1.81,
+    "filed": "2022-02-25",
+    "form": "10-K",
+    "accn": "0001628280-22-003961",
+    "tag": "earningspersharediluted",
+    "start": "2019-01-01",
+    "end": "2019-12-31"
+   },
+   "sec_latest": {
+    "value": 1.81,
+    "filed": "2022-02-25",
+    "form": "10-K",
+    "accn": "0001628280-22-003961",
+    "tag": "earningspersharediluted",
+    "start": "2019-01-01",
+    "end": "2019-12-31"
+   },
+   "days_early": 731,
+   "equals_latest": true
+  },
+  {
+   "symbol": "CNC",
+   "cik": 1071739,
+   "sector": "Healthcare",
+   "history": "FMP history 17-29 y",
+   "statement": "income",
+   "item": "revenue",
+   "freq": "annual",
+   "fiscal_year": 2011,
+   "fiscal_period": "FY",
+   "period_end": "2011-12-31",
+   "era": "2011-2013",
+   "filing_date": "2012-02-21",
+   "filing_year": "2012",
+   "quality": "FILED",
+   "class": "LOOKAHEAD_RISK",
+   "restated": true,
+   "fmp_value": 5211477000.0,
+   "sec_original": {
+    "value": 5340582000.0,
+    "filed": "2012-02-21",
+    "form": "10-K",
+    "accn": "0001071739-12-000006",
+    "tag": "revenues",
+    "start": "2011-01-01",
+    "end": "2011-12-31"
+   },
+   "sec_first_match": {
+    "value": 5211477000.0,
+    "filed": "2014-02-21",
+    "form": "10-K",
+    "accn": "0001071739-14-000033",
+    "tag": "revenues",
+    "start": "2011-01-01",
+    "end": "2011-12-31"
+   },
+   "sec_latest": {
+    "value": 5211477000.0,
+    "filed": "2014-02-21",
+    "form": "10-K",
+    "accn": "0001071739-14-000033",
+    "tag": "revenues",
+    "start": "2011-01-01",
+    "end": "2011-12-31"
+   },
+   "days_early": 731,
+   "equals_latest": true
+  },
+  {
+   "symbol": "CNC",
+   "cik": 1071739,
+   "sector": "Healthcare",
+   "history": "FMP history 17-29 y",
+   "statement": "income",
+   "item": "operating_income",
+   "freq": "annual",
+   "fiscal_year": 2011,
+   "fiscal_period": "FY",
+   "period_end": "2011-12-31",
+   "era": "2011-2013",
+   "filing_date": "2012-02-21",
+   "filing_year": "2012",
+   "quality": "FILED",
+   "class": "LOOKAHEAD_RISK",
+   "restated": true,
+   "fmp_value": 203803000.0,
+   "sec_original": {
+    "value": 190324000.0,
+    "filed": "2012-02-21",
+    "form": "10-K",
+    "accn": "0001071739-12-000006",
+    "tag": "operatingincomeloss",
+    "start": "2011-01-01",
+    "end": "2011-12-31"
+   },
+   "sec_first_match": {
+    "value": 203803000.0,
+    "filed": "2014-02-21",
+    "form": "10-K",
+    "accn": "0001071739-14-000033",
+    "tag": "operatingincomeloss",
+    "start": "2011-01-01",
+    "end": "2011-12-31"
+   },
+   "sec_latest": {
+    "value": 203803000.0,
+    "filed": "2014-02-21",
+    "form": "10-K",
+    "accn": "0001071739-14-000033",
+    "tag": "operatingincomeloss",
+    "start": "2011-01-01",
+    "end": "2011-12-31"
+   },
+   "days_early": 731,
+   "equals_latest": true
+  },
+  {
+   "symbol": "EBAY",
+   "cik": 1065088,
+   "sector": "Consumer Cyclical",
+   "history": "FMP history 17-29 y",
+   "statement": "income",
+   "item": "revenue",
+   "freq": "annual",
+   "fiscal_year": 2013,
+   "fiscal_period": "FY",
+   "period_end": "2013-12-31",
+   "era": "2011-2013",
+   "filing_date": "2014-01-31",
+   "filing_year": "2014",
+   "quality": "FILED",
+   "class": "LOOKAHEAD_RISK",
+   "restated": true,
+   "fmp_value": 8257000000.0,
+   "sec_original": {
+    "value": 16047000000.0,
+    "filed": "2014-01-31",
+    "form": "10-K",
+    "accn": "0001065088-14-000010",
+    "tag": "salesrevenuenet",
+    "start": "2013-01-01",
+    "end": "2013-12-31"
+   },
+   "sec_first_match": {
+    "value": 8257000000.0,
+    "filed": "2016-02-01",
+    "form": "10-K",
+    "accn": "0001065088-16-000265",
+    "tag": "salesrevenuenet",
+    "start": "2013-01-01",
+    "end": "2013-12-31"
+   },
+   "sec_latest": {
+    "value": 8257000000.0,
+    "filed": "2016-02-01",
+    "form": "10-K",
+    "accn": "0001065088-16-000265",
+    "tag": "salesrevenuenet",
+    "start": "2013-01-01",
+    "end": "2013-12-31"
+   },
+   "days_early": 731,
+   "equals_latest": true
+  },
+  {
+   "symbol": "EBAY",
+   "cik": 1065088,
+   "sector": "Consumer Cyclical",
+   "history": "FMP history 17-29 y",
+   "statement": "income",
+   "item": "gross_profit",
+   "freq": "annual",
+   "fiscal_year": 2013,
+   "fiscal_period": "FY",
+   "period_end": "2013-12-31",
+   "era": "2011-2013",
+   "filing_date": "2014-01-31",
+   "filing_year": "2014",
+   "quality": "FILED",
+   "class": "LOOKAHEAD_RISK",
+   "restated": true,
+   "fmp_value": 6765000000.0,
+   "sec_original": {
+    "value": 11011000000.0,
+    "filed": "2014-01-31",
+    "form": "10-K",
+    "accn": "0001065088-14-000010",
+    "tag": "grossprofit",
+    "start": "2013-01-01",
+    "end": "2013-12-31"
+   },
+   "sec_first_match": {
+    "value": 6765000000.0,
+    "filed": "2016-02-01",
+    "form": "10-K",
+    "accn": "0001065088-16-000265",
+    "tag": "grossprofit",
+    "start": "2013-01-01",
+    "end": "2013-12-31"
+   },
+   "sec_latest": {
+    "value": 6765000000.0,
+    "filed": "2016-02-01",
+    "form": "10-K",
+    "accn": "0001065088-16-000265",
+    "tag": "grossprofit",
+    "start": "2013-01-01",
+    "end": "2013-12-31"
+   },
+   "days_early": 731,
+   "equals_latest": true
+  },
+  {
+   "symbol": "EBAY",
+   "cik": 1065088,
+   "sector": "Consumer Cyclical",
+   "history": "FMP history 17-29 y",
+   "statement": "income",
+   "item": "operating_income",
+   "freq": "annual",
+   "fiscal_year": 2013,
+   "fiscal_period": "FY",
+   "period_end": "2013-12-31",
+   "era": "2011-2013",
+   "filing_date": "2014-01-31",
+   "filing_year": "2014",
+   "quality": "FILED",
+   "class": "LOOKAHEAD_RISK",
+   "restated": true,
+   "fmp_value": 2454000000.0,
+   "sec_original": {
+    "value": 3371000000.0,
+    "filed": "2014-01-31",
+    "form": "10-K",
+    "accn": "0001065088-14-000010",
+    "tag": "operatingincomeloss",
+    "start": "2013-01-01",
+    "end": "2013-12-31"
+   },
+   "sec_first_match": {
+    "value": 2454000000.0,
+    "filed": "2016-02-01",
+    "form": "10-K",
+    "accn": "0001065088-16-000265",
+    "tag": "operatingincomeloss",
+    "start": "2013-01-01",
+    "end": "2013-12-31"
+   },
+   "sec_latest": {
+    "value": 2454000000.0,
+    "filed": "2016-02-01",
+    "form": "10-K",
+    "accn": "0001065088-16-000265",
+    "tag": "operatingincomeloss",
+    "start": "2013-01-01",
+    "end": "2013-12-31"
+   },
+   "days_early": 731,
+   "equals_latest": true
+  },
+  {
+   "symbol": "NRG",
+   "cik": 1013871,
+   "sector": "Utilities",
+   "history": "FMP history 17-29 y",
+   "statement": "income",
+   "item": "revenue",
+   "freq": "annual",
+   "fiscal_year": 2015,
+   "fiscal_period": "FY",
+   "period_end": "2015-12-31",
+   "era": "2014-2016",
+   "filing_date": "2016-02-29",
+   "filing_year": "2016",
+   "quality": "FILED",
+   "class": "LOOKAHEAD_RISK",
+   "restated": true,
+   "fmp_value": 12328000000.0,
+   "sec_original": {
+    "value": 14674000000.0,
+    "filed": "2016-02-29",
+    "form": "10-K",
+    "accn": "0001013871-16-000022",
+    "tag": "revenues",
+    "start": "2015-01-01",
+    "end": "2015-12-31"
+   },
+   "sec_first_match": {
+    "value": 12328000000.0,
+    "filed": "2018-03-01",
+    "form": "10-K",
+    "accn": "0001013871-18-000011",
+    "tag": "revenues",
+    "start": "2015-01-01",
+    "end": "2015-12-31"
+   },
+   "sec_latest": {
+    "value": 12328000000.0,
+    "filed": "2018-03-01",
+    "form": "10-K",
+    "accn": "0001013871-18-000011",
+    "tag": "revenues",
+    "start": "2015-01-01",
+    "end": "2015-12-31"
+   },
+   "days_early": 731,
+   "equals_latest": true
+  },
+  {
+   "symbol": "IP",
+   "cik": 51434,
+   "sector": "Basic Materials",
+   "history": "FMP history >= 30 y",
+   "statement": "income",
+   "item": "revenue",
+   "freq": "annual",
+   "fiscal_year": 2012,
+   "fiscal_period": "FY",
+   "period_end": "2012-12-31",
+   "era": "2011-2013",
+   "filing_date": "2013-02-26",
+   "filing_year": "2013",
+   "quality": "FILED",
+   "class": "LOOKAHEAD_RISK",
+   "restated": true,
+   "fmp_value": 21852000000.0,
+   "sec_original": {
+    "value": 27833000000.0,
+    "filed": "2013-02-26",
+    "form": "10-K",
+    "accn": "0000051434-13-000004",
+    "tag": "salesrevenuenet",
+    "start": "2012-01-01",
+    "end": "2012-12-31"
+   },
+   "sec_first_match": {
+    "value": 21852000000.0,
+    "filed": "2015-02-26",
+    "form": "10-K",
+    "accn": "0000051434-15-000009",
+    "tag": "salesrevenuenet",
+    "start": "2012-01-01",
+    "end": "2012-12-31"
+   },
+   "sec_latest": {
+    "value": 21852000000.0,
+    "filed": "2015-02-26",
+    "form": "10-K",
+    "accn": "0000051434-15-000009",
+    "tag": "salesrevenuenet",
+    "start": "2012-01-01",
+    "end": "2012-12-31"
+   },
+   "days_early": 730,
+   "equals_latest": true
+  },
+  {
+   "symbol": "IP",
+   "cik": 51434,
+   "sector": "Basic Materials",
+   "history": "FMP history >= 30 y",
+   "statement": "income",
+   "item": "revenue",
+   "freq": "annual",
+   "fiscal_year": 2019,
+   "fiscal_period": "FY",
+   "period_end": "2019-12-31",
+   "era": "2017-2019",
+   "filing_date": "2020-02-19",
+   "filing_year": "2020",
+   "quality": "FILED",
+   "class": "LOOKAHEAD_RISK",
+   "restated": true,
+   "fmp_value": 18317000000.0,
+   "sec_original": {
+    "value": 22376000000.0,
+    "filed": "2020-02-19",
+    "form": "10-K",
+    "accn": "0000051434-20-000011",
+    "tag": "revenuefromcontractwithcustomerexcludingassessedtax",
+    "start": "2019-01-01",
+    "end": "2019-12-31"
+   },
+   "sec_first_match": {
+    "value": 18317000000.0,
+    "filed": "2022-02-18",
+    "form": "10-K",
+    "accn": "0000051434-22-000016",
+    "tag": "revenuefromcontractwithcustomerexcludingassessedtax",
+    "start": "2019-01-01",
+    "end": "2019-12-31"
+   },
+   "sec_latest": {
+    "value": 18317000000.0,
+    "filed": "2022-02-18",
+    "form": "10-K",
+    "accn": "0000051434-22-000016",
+    "tag": "revenuefromcontractwithcustomerexcludingassessedtax",
+    "start": "2019-01-01",
+    "end": "2019-12-31"
+   },
+   "days_early": 730,
+   "equals_latest": true
+  },
+  {
+   "symbol": "NRG",
+   "cik": 1013871,
+   "sector": "Utilities",
+   "history": "FMP history 17-29 y",
+   "statement": "income",
+   "item": "revenue",
+   "freq": "annual",
+   "fiscal_year": 2016,
+   "fiscal_period": "FY",
+   "period_end": "2016-12-31",
+   "era": "2014-2016",
+   "filing_date": "2017-02-28",
+   "filing_year": "2017",
+   "quality": "FILED",
+   "class": "LOOKAHEAD_RISK",
+   "restated": true,
+   "fmp_value": 8915000000.0,
+   "sec_original": {
+    "value": 12351000000.0,
+    "filed": "2017-02-28",
+    "form": "10-K",
+    "accn": "0001013871-17-000007",
+    "tag": "revenues",
+    "start": "2016-01-01",
+    "end": "2016-12-31"
+   },
+   "sec_first_match": {
+    "value": 8915000000.0,
+    "filed": "2019-02-28",
+    "form": "10-K",
+    "accn": "0001013871-19-000007",
+    "tag": "revenues",
+    "start": "2016-01-01",
+    "end": "2016-12-31"
+   },
+   "sec_latest": {
+    "value": 8915000000.0,
+    "filed": "2019-02-28",
+    "form": "10-K",
+    "accn": "0001013871-19-000007",
+    "tag": "revenues",
+    "start": "2016-01-01",
+    "end": "2016-12-31"
+   },
+   "days_early": 730,
+   "equals_latest": true
+  },
+  {
+   "symbol": "NRG",
+   "cik": 1013871,
+   "sector": "Utilities",
+   "history": "FMP history 17-29 y",
+   "statement": "income",
+   "item": "operating_income",
+   "freq": "annual",
+   "fiscal_year": 2016,
+   "fiscal_period": "FY",
+   "period_end": "2016-12-31",
+   "era": "2014-2016",
+   "filing_date": "2017-02-28",
+   "filing_year": "2017",
+   "quality": "FILED",
+   "class": "LOOKAHEAD_RISK",
+   "restated": true,
+   "fmp_value": 33000000.0,
+   "sec_original": {
+    "value": 527000000.0,
+    "filed": "2017-02-28",
+    "form": "10-K",
+    "accn": "0001013871-17-000007",
+    "tag": "operatingincomeloss",
+    "start": "2016-01-01",
+    "end": "2016-12-31"
+   },
+   "sec_first_match": {
+    "value": 33000000.0,
+    "filed": "2019-02-28",
+    "form": "10-K",
+    "accn": "0001013871-19-000007",
+    "tag": "operatingincomeloss",
+    "start": "2016-01-01",
+    "end": "2016-12-31"
+   },
+   "sec_latest": {
+    "value": 33000000.0,
+    "filed": "2019-02-28",
+    "form": "10-K",
+    "accn": "0001013871-19-000007",
+    "tag": "operatingincomeloss",
+    "start": "2016-01-01",
+    "end": "2016-12-31"
+   },
+   "days_early": 730,
+   "equals_latest": true
+  },
+  {
+   "symbol": "KMB",
+   "cik": 55785,
+   "sector": "Consumer Defensive",
+   "history": "FMP history >= 30 y",
+   "statement": "income",
+   "item": "gross_profit",
+   "freq": "annual",
+   "fiscal_year": 2016,
+   "fiscal_period": "FY",
+   "period_end": "2016-12-31",
+   "era": "2014-2016",
+   "filing_date": "2017-02-08",
+   "filing_year": "2017",
+   "quality": "FILED",
+   "class": "LOOKAHEAD_RISK",
+   "restated": true,
+   "fmp_value": 6691000000.0,
+   "sec_original": {
+    "value": 6651000000.0,
+    "filed": "2017-02-08",
+    "form": "10-K",
+    "accn": "0000055785-17-000017",
+    "tag": "grossprofit",
+    "start": "2016-01-01",
+    "end": "2016-12-31"
+   },
+   "sec_first_match": {
+    "value": 6691000000.0,
+    "filed": "2019-02-07",
+    "form": "10-K",
+    "accn": "0000055785-19-000013",
+    "tag": "grossprofit",
+    "start": "2016-01-01",
+    "end": "2016-12-31"
+   },
+   "sec_latest": {
+    "value": 6691000000.0,
+    "filed": "2019-02-07",
+    "form": "10-K",
+    "accn": "0000055785-19-000013",
+    "tag": "grossprofit",
+    "start": "2016-01-01",
+    "end": "2016-12-31"
+   },
+   "days_early": 729,
+   "equals_latest": true
+  },
+  {
+   "symbol": "KMB",
+   "cik": 55785,
+   "sector": "Consumer Defensive",
+   "history": "FMP history >= 30 y",
+   "statement": "income",
+   "item": "operating_income",
+   "freq": "annual",
+   "fiscal_year": 2016,
+   "fiscal_period": "FY",
+   "period_end": "2016-12-31",
+   "era": "2014-2016",
+   "filing_date": "2017-02-08",
+   "filing_year": "2017",
+   "quality": "FILED",
+   "class": "LOOKAHEAD_RISK",
+   "restated": true,
+   "fmp_value": 3383000000.0,
+   "sec_original": {
+    "value": 3317000000.0,
+    "filed": "2017-02-08",
+    "form": "10-K",
+    "accn": "0000055785-17-000017",
+    "tag": "operatingincomeloss",
+    "start": "2016-01-01",
+    "end": "2016-12-31"
+   },
+   "sec_first_match": {
+    "value": 3383000000.0,
+    "filed": "2019-02-07",
+    "form": "10-K",
+    "accn": "0000055785-19-000013",
+    "tag": "operatingincomeloss",
+    "start": "2016-01-01",
+    "end": "2016-12-31"
+   },
+   "sec_latest": {
+    "value": 3383000000.0,
+    "filed": "2019-02-07",
+    "form": "10-K",
+    "accn": "0000055785-19-000013",
+    "tag": "operatingincomeloss",
+    "start": "2016-01-01",
+    "end": "2016-12-31"
+   },
+   "days_early": 729,
+   "equals_latest": true
+  },
+  {
+   "symbol": "ADM",
+   "cik": 7084,
+   "sector": "Consumer Defensive",
+   "history": "FMP history >= 30 y",
+   "statement": "income",
+   "item": "gross_profit",
+   "freq": "annual",
+   "fiscal_year": 2015,
+   "fiscal_period": "FY",
+   "period_end": "2015-12-31",
+   "era": "2014-2016",
+   "filing_date": "2016-02-19",
+   "filing_year": "2016",
+   "quality": "FILED",
+   "class": "LOOKAHEAD_RISK",
+   "restated": true,
+   "fmp_value": 3966000000.0,
+   "sec_original": {
+    "value": 4020000000.0,
+    "filed": "2016-02-19",
+    "form": "10-K",
+    "accn": "0000007084-16-000046",
+    "tag": "grossprofit",
+    "start": "2015-01-01",
+    "end": "2015-12-31"
+   },
+   "sec_first_match": {
+    "value": 3966000000.0,
+    "filed": "2018-02-16",
+    "form": "10-K",
+    "accn": "0000007084-18-000012",
+    "tag": "grossprofit",
+    "start": "2015-01-01",
+    "end": "2015-12-31"
+   },
+   "sec_latest": {
+    "value": 3966000000.0,
+    "filed": "2018-02-16",
+    "form": "10-K",
+    "accn": "0000007084-18-000012",
+    "tag": "grossprofit",
+    "start": "2015-01-01",
+    "end": "2015-12-31"
+   },
+   "days_early": 728,
+   "equals_latest": true
+  },
+  {
+   "symbol": "AR",
+   "cik": 1433270,
+   "sector": "Energy",
+   "history": "FMP history <= 16 y",
+   "statement": "income",
+   "item": "operating_income",
+   "freq": "annual",
+   "fiscal_year": 2022,
+   "fiscal_period": "FY",
+   "period_end": "2022-12-31",
+   "era": "2020-2022",
+   "filing_date": "2023-02-15",
+   "filing_year": "2023",
+   "quality": "FILED",
+   "class": "LOOKAHEAD_RISK",
+   "restated": true,
+   "fmp_value": 2539342000.0,
+   "sec_original": {
+    "value": 2573905000.0,
+    "filed": "2023-02-15",
+    "form": "10-K",
+    "accn": "0001558370-23-001378",
+    "tag": "operatingincomeloss",
+    "start": "2022-01-01",
+    "end": "2022-12-31"
+   },
+   "sec_first_match": {
+    "value": 2539342000.0,
+    "filed": "2025-02-12",
+    "form": "10-K",
+    "accn": "0001558370-25-000864",
+    "tag": "operatingincomeloss",
+    "start": "2022-01-01",
+    "end": "2022-12-31"
+   },
+   "sec_latest": {
+    "value": 2539342000.0,
+    "filed": "2025-02-12",
+    "form": "10-K",
+    "accn": "0001558370-25-000864",
+    "tag": "operatingincomeloss",
+    "start": "2022-01-01",
+    "end": "2022-12-31"
+   },
+   "days_early": 728,
+   "equals_latest": true
+  },
+  {
+   "symbol": "AR",
+   "cik": 1433270,
+   "sector": "Energy",
+   "history": "FMP history <= 16 y",
+   "statement": "income",
+   "item": "eps_diluted",
+   "freq": "annual",
+   "fiscal_year": 2022,
+   "fiscal_period": "FY",
+   "period_end": "2022-12-31",
+   "era": "2020-2022",
+   "filing_date": "2023-02-15",
+   "filing_year": "2023",
+   "quality": "FILED",
+   "class": "LOOKAHEAD_RISK",
+   "restated": true,
+   "fmp_value": 5.69,
+   "sec_original": {
+    "value": 5.78,
+    "filed": "2023-02-15",
+    "form": "10-K",
+    "accn": "0001558370-23-001378",
+    "tag": "earningspersharediluted",
+    "start": "2022-01-01",
+    "end": "2022-12-31"
+   },
+   "sec_first_match": {
+    "value": 5.69,
+    "filed": "2025-02-12",
+    "form": "10-K",
+    "accn": "0001558370-25-000864",
+    "tag": "earningspersharediluted",
+    "start": "2022-01-01",
+    "end": "2022-12-31"
+   },
+   "sec_latest": {
+    "value": 5.69,
+    "filed": "2025-02-12",
+    "form": "10-K",
+    "accn": "0001558370-25-000864",
+    "tag": "earningspersharediluted",
+    "start": "2022-01-01",
+    "end": "2022-12-31"
+   },
+   "days_early": 728,
+   "equals_latest": true
+  },
+  {
+   "symbol": "CNC",
+   "cik": 1071739,
+   "sector": "Healthcare",
+   "history": "FMP history 17-29 y",
+   "statement": "cashflow",
+   "item": "capex",
+   "freq": "annual",
+   "fiscal_year": 2010,
+   "fiscal_period": "FY",
+   "period_end": "2010-12-31",
+   "era": "2008-2010",
+   "filing_date": "2011-02-22",
+   "filing_year": "2011",
+   "quality": "FILED",
+   "class": "LOOKAHEAD_RISK",
+   "restated": true,
+   "fmp_value": -118556000.0,
+   "sec_original": {
+    "value": 63304000.0,
+    "filed": "2011-02-22",
+    "form": "10-K",
+    "accn": "0001071739-11-000012",
+    "tag": "paymentstoacquirepropertyplantandequipment",
+    "start": "2010-01-01",
+    "end": "2010-12-31"
+   },
+   "sec_first_match": {
+    "value": 118556000.0,
+    "filed": "2013-02-19",
+    "form": "10-K",
+    "accn": "0001071739-13-000024",
+    "tag": "paymentstoacquirepropertyplantandequipment",
+    "start": "2010-01-01",
+    "end": "2010-12-31"
+   },
+   "sec_latest": {
+    "value": 118556000.0,
+    "filed": "2013-02-19",
+    "form": "10-K",
+    "accn": "0001071739-13-000024",
+    "tag": "paymentstoacquirepropertyplantandequipment",
+    "start": "2010-01-01",
+    "end": "2010-12-31"
+   },
+   "days_early": 728,
+   "equals_latest": true
+  },
+  {
+   "symbol": "FBIN",
+   "cik": 1519751,
+   "sector": "Basic Materials",
+   "history": "FMP history <= 16 y",
+   "statement": "income",
+   "item": "revenue",
+   "freq": "annual",
+   "fiscal_year": 2012,
+   "fiscal_period": "FY",
+   "period_end": "2012-12-31",
+   "era": "2011-2013",
+   "filing_date": "2013-02-27",
+   "filing_year": "2013",
+   "quality": "FILED",
+   "class": "LOOKAHEAD_RISK",
+   "restated": true,
+   "fmp_value": 3134800000.0,
+   "sec_original": {
+    "value": 3591100000.0,
+    "filed": "2013-02-27",
+    "form": "10-K",
+    "accn": "0001193125-13-079983",
+    "tag": "salesrevenuenet",
+    "start": "2012-01-01",
+    "end": "2012-12-31"
+   },
+   "sec_first_match": {
+    "value": 3134800000.0,
+    "filed": "2015-02-25",
+    "form": "10-K",
+    "accn": "0001193125-15-062500",
+    "tag": "salesrevenuenet",
+    "start": "2012-01-01",
+    "end": "2012-12-31"
+   },
+   "sec_latest": {
+    "value": 3134800000.0,
+    "filed": "2015-02-25",
+    "form": "10-K",
+    "accn": "0001193125-15-062500",
+    "tag": "salesrevenuenet",
+    "start": "2012-01-01",
+    "end": "2012-12-31"
+   },
+   "days_early": 728,
+   "equals_latest": true
+  },
+  {
+   "symbol": "FBIN",
+   "cik": 1519751,
+   "sector": "Basic Materials",
+   "history": "FMP history <= 16 y",
+   "statement": "income",
+   "item": "operating_income",
+   "freq": "annual",
+   "fiscal_year": 2012,
+   "fiscal_period": "FY",
+   "period_end": "2012-12-31",
+   "era": "2011-2013",
+   "filing_date": "2013-02-27",
+   "filing_year": "2013",
+   "quality": "FILED",
+   "class": "LOOKAHEAD_RISK",
+   "restated": true,
+   "fmp_value": 143200000.0,
+   "sec_original": {
+    "value": 161700000.0,
+    "filed": "2013-02-27",
+    "form": "10-K",
+    "accn": "0001193125-13-079983",
+    "tag": "operatingincomeloss",
+    "start": "2012-01-01",
+    "end": "2012-12-31"
+   },
+   "sec_first_match": {
+    "value": 143200000.0,
+    "filed": "2015-02-25",
+    "form": "10-K",
+    "accn": "0001193125-15-062500",
+    "tag": "operatingincomeloss",
+    "start": "2012-01-01",
+    "end": "2012-12-31"
+   },
+   "sec_latest": {
+    "value": 143200000.0,
+    "filed": "2015-02-25",
+    "form": "10-K",
+    "accn": "0001193125-15-062500",
+    "tag": "operatingincomeloss",
+    "start": "2012-01-01",
+    "end": "2012-12-31"
+   },
+   "days_early": 728,
+   "equals_latest": true
+  },
+  {
+   "symbol": "IP",
+   "cik": 51434,
+   "sector": "Basic Materials",
+   "history": "FMP history >= 30 y",
+   "statement": "income",
+   "item": "revenue",
+   "freq": "annual",
+   "fiscal_year": 2015,
+   "fiscal_period": "FY",
+   "period_end": "2015-12-31",
+   "era": "2014-2016",
+   "filing_date": "2016-02-25",
+   "filing_year": "2016",
+   "quality": "FILED",
+   "class": "LOOKAHEAD_RISK",
+   "restated": true,
+   "fmp_value": 20675000000.0,
+   "sec_original": {
+    "value": 22365000000.0,
+    "filed": "2016-02-25",
+    "form": "10-K",
+    "accn": "0000051434-16-000042",
+    "tag": "salesrevenuenet",
+    "start": "2015-01-01",
+    "end": "2015-12-31"
+   },
+   "sec_first_match": {
+    "value": 20675000000.0,
+    "filed": "2018-02-22",
+    "form": "10-K",
+    "accn": "0000051434-18-000008",
+    "tag": "salesrevenuenet",
+    "start": "2015-01-01",
+    "end": "2015-12-31"
+   },
+   "sec_latest": {
+    "value": 20675000000.0,
+    "filed": "2018-02-22",
+    "form": "10-K",
+    "accn": "0000051434-18-000008",
+    "tag": "salesrevenuenet",
+    "start": "2015-01-01",
+    "end": "2015-12-31"
+   },
+   "days_early": 728,
+   "equals_latest": true
+  },
+  {
+   "symbol": "PRU",
+   "cik": 1137774,
+   "sector": "Financial Services",
+   "history": "FMP history 17-29 y",
+   "statement": "income",
+   "item": "net_income",
+   "freq": "annual",
+   "fiscal_year": 2010,
+   "fiscal_period": "FY",
+   "period_end": "2010-12-31",
+   "era": "2008-2010",
+   "filing_date": "2011-02-25",
+   "filing_year": "2011",
+   "quality": "FILED",
+   "class": "LOOKAHEAD_RISK",
+   "restated": true,
+   "fmp_value": 3001000000.0,
+   "sec_original": {
+    "value": 3195000000.0,
+    "filed": "2011-02-25",
+    "form": "10-K",
+    "accn": "0001193125-11-047467",
+    "tag": "netincomeloss",
+    "start": "2010-01-01",
+    "end": "2010-12-31"
+   },
+   "sec_first_match": {
+    "value": 3001000000.0,
+    "filed": "2013-02-22",
+    "form": "10-K",
+    "accn": "0001193125-13-071582",
+    "tag": "netincomeloss",
+    "start": "2010-01-01",
+    "end": "2010-12-31"
+   },
+   "sec_latest": {
+    "value": 3001000000.0,
+    "filed": "2013-02-22",
+    "form": "10-K",
+    "accn": "0001193125-13-071582",
+    "tag": "netincomeloss",
+    "start": "2010-01-01",
+    "end": "2010-12-31"
+   },
+   "days_early": 728,
+   "equals_latest": true
+  },
+  {
+   "symbol": "RJF",
+   "cik": 720005,
+   "sector": "Financial Services",
+   "history": "FMP history >= 30 y",
+   "statement": "income",
+   "item": "eps_diluted",
+   "freq": "annual",
+   "fiscal_year": 2019,
+   "fiscal_period": "FY",
+   "period_end": "2019-09-30",
+   "era": "2017-2019",
+   "filing_date": "2019-11-26",
+   "filing_year": "2019",
+   "quality": "FILED",
+   "class": "LOOKAHEAD_RISK",
+   "restated": true,
+   "fmp_value": 4.78,
+   "sec_original": {
+    "value": 7.17,
+    "filed": "2019-11-26",
+    "form": "10-K",
+    "accn": "0000720005-19-000086",
+    "tag": "earningspersharediluted",
+    "start": "2018-10-01",
+    "end": "2019-09-30"
+   },
+   "sec_first_match": {
+    "value": 4.78,
+    "filed": "2021-11-23",
+    "form": "10-K",
+    "accn": "0000720005-21-000106",
+    "tag": "earningspersharediluted",
+    "start": "2018-10-01",
+    "end": "2019-09-30"
+   },
+   "sec_latest": {
+    "value": 4.78,
+    "filed": "2021-11-23",
+    "form": "10-K",
+    "accn": "0000720005-21-000106",
+    "tag": "earningspersharediluted",
+    "start": "2018-10-01",
+    "end": "2019-09-30"
+   },
+   "days_early": 728,
+   "equals_latest": true
+  }
+ ],
+ "other_examples": [
+  {
+   "symbol": "AAPL",
+   "cik": 320193,
+   "sector": "Technology",
+   "history": "FMP history >= 30 y",
+   "statement": "income",
+   "item": "revenue",
+   "freq": "annual",
+   "fiscal_year": 2009,
+   "fiscal_period": "FY",
+   "period_end": "2009-09-26",
+   "era": "2008-2010",
+   "filing_date": "2009-10-27",
+   "filing_year": "2009",
+   "quality": "FILED",
+   "class": "DEFINITION_OTHER",
+   "restated": true,
+   "fmp_value": 42603000000.0,
+   "sec_original": {
+    "value": 36537000000.0,
+    "filed": "2009-10-27",
+    "form": "10-K",
+    "accn": "0001193125-09-214859",
+    "tag": "salesrevenuenet",
+    "start": "2008-09-28",
+    "end": "2009-09-26"
+   },
+   "sec_first_match": null,
+   "sec_latest": {
+    "value": 42905000000.0,
+    "filed": "2011-10-26",
+    "form": "10-K",
+    "accn": "0001193125-11-282113",
+    "tag": "salesrevenuenet",
+    "start": "2008-09-28",
+    "end": "2009-09-26"
+   },
+   "days_early": null,
+   "equals_latest": false
+  },
+  {
+   "symbol": "AAPL",
+   "cik": 320193,
+   "sector": "Technology",
+   "history": "FMP history >= 30 y",
+   "statement": "income",
+   "item": "gross_profit",
+   "freq": "annual",
+   "fiscal_year": 2009,
+   "fiscal_period": "FY",
+   "period_end": "2009-09-26",
+   "era": "2008-2010",
+   "filing_date": "2009-10-27",
+   "filing_year": "2009",
+   "quality": "FILED",
+   "class": "DEFINITION_OTHER",
+   "restated": true,
+   "fmp_value": 16852000000.0,
+   "sec_original": {
+    "value": 13140000000.0,
+    "filed": "2009-10-27",
+    "form": "10-K",
+    "accn": "0001193125-09-214859",
+    "tag": "grossprofit",
+    "start": "2008-09-28",
+    "end": "2009-09-26"
+   },
+   "sec_first_match": null,
+   "sec_latest": {
+    "value": 17222000000.0,
+    "filed": "2011-10-26",
+    "form": "10-K",
+    "accn": "0001193125-11-282113",
+    "tag": "grossprofit",
+    "start": "2008-09-28",
+    "end": "2009-09-26"
+   },
+   "days_early": null,
+   "equals_latest": false
+  },
+  {
+   "symbol": "AAPL",
+   "cik": 320193,
+   "sector": "Technology",
+   "history": "FMP history >= 30 y",
+   "statement": "income",
+   "item": "operating_income",
+   "freq": "annual",
+   "fiscal_year": 2009,
+   "fiscal_period": "FY",
+   "period_end": "2009-09-26",
+   "era": "2008-2010",
+   "filing_date": "2009-10-27",
+   "filing_year": "2009",
+   "quality": "FILED",
+   "class": "DEFINITION_OTHER",
+   "restated": true,
+   "fmp_value": 11370000000.0,
+   "sec_original": {
+    "value": 7658000000.0,
+    "filed": "2009-10-27",
+    "form": "10-K",
+    "accn": "0001193125-09-214859",
+    "tag": "operatingincomeloss",
+    "start": "2008-09-28",
+    "end": "2009-09-26"
+   },
+   "sec_first_match": null,
+   "sec_latest": {
+    "value": 11740000000.0,
+    "filed": "2011-10-26",
+    "form": "10-K",
+    "accn": "0001193125-11-282113",
+    "tag": "operatingincomeloss",
+    "start": "2008-09-28",
+    "end": "2009-09-26"
+   },
+   "days_early": null,
+   "equals_latest": false
+  },
+  {
+   "symbol": "AAPL",
+   "cik": 320193,
+   "sector": "Technology",
+   "history": "FMP history >= 30 y",
+   "statement": "income",
+   "item": "eps_diluted",
+   "freq": "annual",
+   "fiscal_year": 2009,
+   "fiscal_period": "FY",
+   "period_end": "2009-09-26",
+   "era": "2008-2010",
+   "filing_date": "2009-10-27",
+   "filing_year": "2009",
+   "quality": "FILED",
+   "class": "DEFINITION_OTHER",
+   "restated": true,
+   "fmp_value": 0.32,
+   "sec_original": {
+    "value": 6.29,
+    "filed": "2009-10-27",
+    "form": "10-K",
+    "accn": "0001193125-09-214859",
+    "tag": "earningspersharediluted",
+    "start": "2008-09-28",
+    "end": "2009-09-26"
+   },
+   "sec_first_match": null,
+   "sec_latest": {
+    "value": 9.08,
+    "filed": "2011-10-26",
+    "form": "10-K",
+    "accn": "0001193125-11-282113",
+    "tag": "earningspersharediluted",
+    "start": "2008-09-28",
+    "end": "2009-09-26"
+   },
+   "days_early": null,
+   "equals_latest": false
+  },
+  {
+   "symbol": "AAPL",
+   "cik": 320193,
+   "sector": "Technology",
+   "history": "FMP history >= 30 y",
+   "statement": "income",
+   "item": "eps_diluted",
+   "freq": "quarter",
+   "fiscal_year": 2010,
+   "fiscal_period": "Q4",
+   "period_end": "2010-09-25",
+   "era": "2008-2010",
+   "filing_date": "2010-10-27",
+   "filing_year": "2010",
+   "quality": "FILED",
+   "class": "DEFINITION_OTHER",
+   "restated": false,
+   "fmp_value": 0.17,
+   "sec_original": {
+    "value": 4.64,
+    "filed": "2010-10-27",
+    "form": "10-K",
+    "accn": "0001193125-10-238044",
+    "tag": "earningspersharediluted",
+    "start": "2010-06-27",
+    "end": "2010-09-25"
+   },
+   "sec_first_match": null,
+   "sec_latest": {
+    "value": 4.64,
+    "filed": "2011-10-26",
+    "form": "10-K",
+    "accn": "0001193125-11-282113",
+    "tag": "earningspersharediluted",
+    "start": "2010-06-27",
+    "end": "2010-09-25"
+   },
+   "days_early": null,
+   "equals_latest": false
+  },
+  {
+   "symbol": "AAPL",
+   "cik": 320193,
+   "sector": "Technology",
+   "history": "FMP history >= 30 y",
+   "statement": "income",
+   "item": "revenue",
+   "freq": "quarter",
+   "fiscal_year": 2012,
+   "fiscal_period": "Q4",
+   "period_end": "2012-09-29",
+   "era": "2011-2013",
+   "filing_date": "2012-10-31",
+   "filing_year": "2012",
+   "quality": "FILED",
+   "class": "DEFINITION_OTHER",
+   "restated": false,
+   "fmp_value": 37472000000.0,
+   "sec_original": {
+    "value": 35966000000.0,
+    "filed": "2012-10-31",
+    "form": "10-K",
+    "accn": "0001193125-12-444068",
+    "tag": "salesrevenuenet",
+    "start": "2012-07-01",
+    "end": "2012-09-29"
+   },
+   "sec_first_match": null,
+   "sec_latest": {
+    "value": 35966000000.0,
+    "filed": "2013-10-30",
+    "form": "10-K",
+    "accn": "0001193125-13-416534",
+    "tag": "salesrevenuenet",
+    "start": "2012-07-01",
+    "end": "2012-09-29"
+   },
+   "days_early": null,
+   "equals_latest": false
+  },
+  {
+   "symbol": "AAPL",
+   "cik": 320193,
+   "sector": "Technology",
+   "history": "FMP history >= 30 y",
+   "statement": "income",
+   "item": "gross_profit",
+   "freq": "quarter",
+   "fiscal_year": 2012,
+   "fiscal_period": "Q4",
+   "period_end": "2012-09-29",
+   "era": "2011-2013",
+   "filing_date": "2012-10-31",
+   "filing_year": "2012",
+   "quality": "FILED",
+   "class": "DEFINITION_OTHER",
+   "restated": false,
+   "fmp_value": 13871000000.0,
+   "sec_original": {
+    "value": 14401000000.0,
+    "filed": "2012-10-31",
+    "form": "10-K",
+    "accn": "0001193125-12-444068",
+    "tag": "grossprofit",
+    "start": "2012-07-01",
+    "end": "2012-09-29"
+   },
+   "sec_first_match": null,
+   "sec_latest": {
+    "value": 14401000000.0,
+    "filed": "2013-10-30",
+    "form": "10-K",
+    "accn": "0001193125-13-416534",
+    "tag": "grossprofit",
+    "start": "2012-07-01",
+    "end": "2012-09-29"
+   },
+   "days_early": null,
+   "equals_latest": false
+  },
+  {
+   "symbol": "AAPL",
+   "cik": 320193,
+   "sector": "Technology",
+   "history": "FMP history >= 30 y",
+   "statement": "income",
+   "item": "net_income",
+   "freq": "quarter",
+   "fiscal_year": 2012,
+   "fiscal_period": "Q4",
+   "period_end": "2012-09-29",
+   "era": "2011-2013",
+   "filing_date": "2012-10-31",
+   "filing_year": "2012",
+   "quality": "FILED",
+   "class": "DEFINITION_OTHER",
+   "restated": false,
+   "fmp_value": 7512000000.0,
+   "sec_original": {
+    "value": 8223000000.0,
+    "filed": "2012-10-31",
+    "form": "10-K",
+    "accn": "0001193125-12-444068",
+    "tag": "netincomeloss",
+    "start": "2012-07-01",
+    "end": "2012-09-29"
+   },
+   "sec_first_match": null,
+   "sec_latest": {
+    "value": 8223000000.0,
+    "filed": "2013-10-30",
+    "form": "10-K",
+    "accn": "0001193125-13-416534",
+    "tag": "netincomeloss",
+    "start": "2012-07-01",
+    "end": "2012-09-29"
+   },
+   "days_early": null,
+   "equals_latest": false
+  },
+  {
+   "symbol": "AAPL",
+   "cik": 320193,
+   "sector": "Technology",
+   "history": "FMP history >= 30 y",
+   "statement": "income",
+   "item": "eps_diluted",
+   "freq": "quarter",
+   "fiscal_year": 2013,
+   "fiscal_period": "Q3",
+   "period_end": "2013-06-29",
+   "era": "2011-2013",
+   "filing_date": "2013-07-24",
+   "filing_year": "2013",
+   "quality": "FILED",
+   "class": "DEFINITION_OTHER",
+   "restated": true,
+   "fmp_value": 0.27,
+   "sec_original": {
+    "value": 7.47,
+    "filed": "2013-07-24",
+    "form": "10-Q",
+    "accn": "0001193125-13-300670",
+    "tag": "earningspersharediluted",
+    "start": "2013-03-31",
+    "end": "2013-06-29"
+   },
+   "sec_first_match": null,
+   "sec_latest": {
+    "value": 1.07,
+    "filed": "2015-01-28",
+    "form": "8-K",
+    "accn": "0001193125-15-023732",
+    "tag": "earningspersharediluted",
+    "start": "2013-03-31",
+    "end": "2013-06-29"
+   },
+   "days_early": null,
+   "equals_latest": false
+  },
+  {
+   "symbol": "AAPL",
+   "cik": 320193,
+   "sector": "Technology",
+   "history": "FMP history >= 30 y",
+   "statement": "income",
+   "item": "eps_diluted",
+   "freq": "quarter",
+   "fiscal_year": 2013,
+   "fiscal_period": "Q4",
+   "period_end": "2013-09-28",
+   "era": "2011-2013",
+   "filing_date": "2013-10-30",
+   "filing_year": "2013",
+   "quality": "FILED",
+   "class": "DEFINITION_OTHER",
+   "restated": true,
+   "fmp_value": 0.2999999999999998,
+   "sec_original": {
+    "value": 8.26,
+    "filed": "2013-10-30",
+    "form": "10-K",
+    "accn": "0001193125-13-416534",
+    "tag": "earningspersharediluted",
+    "start": "2013-06-30",
+    "end": "2013-09-28"
+   },
+   "sec_first_match": null,
+   "sec_latest": {
+    "value": 1.18,
+    "filed": "2015-01-28",
+    "form": "8-K",
+    "accn": "0001193125-15-023732",
+    "tag": "earningspersharediluted",
+    "start": "2013-06-30",
+    "end": "2013-09-28"
+   },
+   "days_early": null,
+   "equals_latest": false
+  },
+  {
+   "symbol": "AAPL",
+   "cik": 320193,
+   "sector": "Technology",
+   "history": "FMP history >= 30 y",
+   "statement": "income",
+   "item": "eps_diluted",
+   "freq": "quarter",
+   "fiscal_year": 2014,
+   "fiscal_period": "Q2",
+   "period_end": "2014-03-29",
+   "era": "2014-2016",
+   "filing_date": "2014-04-24",
+   "filing_year": "2014",
+   "quality": "FILED",
+   "class": "DEFINITION_OTHER",
+   "restated": true,
+   "fmp_value": 0.42,
+   "sec_original": {
+    "value": 11.62,
+    "filed": "2014-04-24",
+    "form": "10-Q",
+    "accn": "0001193125-14-157311",
+    "tag": "earningspersharediluted",
+    "start": "2013-12-29",
+    "end": "2014-03-29"
+   },
+   "sec_first_match": null,
+   "sec_latest": {
+    "value": 1.66,
+    "filed": "2015-10-28",
+    "form": "10-K",
+    "accn": "0001193125-15-356351",
+    "tag": "earningspersharediluted",
+    "start": "2013-12-29",
+    "end": "2014-03-29"
+   },
+   "days_early": null,
+   "equals_latest": false
+  },
+  {
+   "symbol": "AAPL",
+   "cik": 320193,
+   "sector": "Technology",
+   "history": "FMP history >= 30 y",
+   "statement": "income",
+   "item": "eps_diluted",
+   "freq": "quarter",
+   "fiscal_year": 2014,
+   "fiscal_period": "Q4",
+   "period_end": "2014-09-27",
+   "era": "2014-2016",
+   "filing_date": "2014-10-27",
+   "filing_year": "2014",
+   "quality": "FILED",
+   "class": "DEFINITION_OTHER",
+   "restated": false,
+   "fmp_value": 0.35,
+   "sec_original": {
+    "value": 1.42,
+    "filed": "2014-10-27",
+    "form": "10-K",
+    "accn": "0001193125-14-383437",
+    "tag": "earningspersharediluted",
+    "start": "2014-06-29",
+    "end": "2014-09-27"
+   },
+   "sec_first_match": null,
+   "sec_latest": {
+    "value": 1.42,
+    "filed": "2015-10-28",
+    "form": "10-K",
+    "accn": "0001193125-15-356351",
+    "tag": "earningspersharediluted",
+    "start": "2014-06-29",
+    "end": "2014-09-27"
+   },
+   "days_early": null,
+   "equals_latest": false
+  },
+  {
+   "symbol": "AAPL",
+   "cik": 320193,
+   "sector": "Technology",
+   "history": "FMP history >= 30 y",
+   "statement": "income",
+   "item": "eps_diluted",
+   "freq": "quarter",
+   "fiscal_year": 2016,
+   "fiscal_period": "Q2",
+   "period_end": "2016-03-26",
+   "era": "2014-2016",
+   "filing_date": "2016-04-27",
+   "filing_year": "2016",
+   "quality": "FILED",
+   "class": "DEFINITION_OTHER",
+   "restated": false,
+   "fmp_value": 0.47,
+   "sec_original": {
+    "value": 1.9,
+    "filed": "2016-04-27",
+    "form": "10-Q",
+    "accn": "0001193125-16-559625",
+    "tag": "earningspersharediluted",
+    "start": "2015-12-27",
+    "end": "2016-03-26"
+   },
+   "sec_first_match": null,
+   "sec_latest": {
+    "value": 1.9,
+    "filed": "2017-11-03",
+    "form": "10-K",
+    "accn": "0000320193-17-000070",
+    "tag": "earningspersharediluted",
+    "start": "2015-12-27",
+    "end": "2016-03-26"
+   },
+   "days_early": null,
+   "equals_latest": false
+  },
+  {
+   "symbol": "AAPL",
+   "cik": 320193,
+   "sector": "Technology",
+   "history": "FMP history >= 30 y",
+   "statement": "income",
+   "item": "eps_diluted",
+   "freq": "quarter",
+   "fiscal_year": 2016,
+   "fiscal_period": "Q3",
+   "period_end": "2016-06-25",
+   "era": "2014-2016",
+   "filing_date": "2016-07-27",
+   "filing_year": "2016",
+   "quality": "FILED",
+   "class": "DEFINITION_OTHER",
+   "restated": false,
+   "fmp_value": 0.36,
+   "sec_original": {
+    "value": 1.42,
+    "filed": "2016-07-27",
+    "form": "10-Q",
+    "accn": "0001628280-16-017809",
+    "tag": "earningspersharediluted",
+    "start": "2016-03-27",
+    "end": "2016-06-25"
+   },
+   "sec_first_match": null,
+   "sec_latest": {
+    "value": 1.42,
+    "filed": "2017-11-03",
+    "form": "10-K",
+    "accn": "0000320193-17-000070",
+    "tag": "earningspersharediluted",
+    "start": "2016-03-27",
+    "end": "2016-06-25"
+   },
+   "days_early": null,
+   "equals_latest": false
+  },
+  {
+   "symbol": "AAPL",
+   "cik": 320193,
+   "sector": "Technology",
+   "history": "FMP history >= 30 y",
+   "statement": "cashflow",
+   "item": "capex",
+   "freq": "annual",
+   "fiscal_year": 2015,
+   "fiscal_period": "FY",
+   "period_end": "2015-09-26",
+   "era": "2014-2016",
+   "filing_date": "2015-10-28",
+   "filing_year": "2015",
+   "quality": "FILED",
+   "class": "DEFINITION_OTHER",
+   "restated": false,
+   "fmp_value": -11488000000.0,
+   "sec_original": {
+    "value": 11247000000.0,
+    "filed": "2015-10-28",
+    "form": "10-K",
+    "accn": "0001193125-15-356351",
+    "tag": "paymentstoacquirepropertyplantandequipment",
+    "start": "2014-09-28",
+    "end": "2015-09-26"
+   },
+   "sec_first_match": null,
+   "sec_latest": {
+    "value": 11247000000.0,
+    "filed": "2017-11-03",
+    "form": "10-K",
+    "accn": "0000320193-17-000070",
+    "tag": "paymentstoacquirepropertyplantandequipment",
+    "start": "2014-09-28",
+    "end": "2015-09-26"
+   },
+   "days_early": null,
+   "equals_latest": false
+  },
+  {
+   "symbol": "AAPL",
+   "cik": 320193,
+   "sector": "Technology",
+   "history": "FMP history >= 30 y",
+   "statement": "cashflow",
+   "item": "capex",
+   "freq": "annual",
+   "fiscal_year": 2016,
+   "fiscal_period": "FY",
+   "period_end": "2016-09-24",
+   "era": "2014-2016",
+   "filing_date": "2016-10-26",
+   "filing_year": "2016",
+   "quality": "FILED",
+   "class": "DEFINITION_OTHER",
+   "restated": false,
+   "fmp_value": -13548000000.0,
+   "sec_original": {
+    "value": 12734000000.0,
+    "filed": "2016-10-26",
+    "form": "10-K",
+    "accn": "0001628280-16-020309",
+    "tag": "paymentstoacquirepropertyplantandequipment",
+    "start": "2015-09-27",
+    "end": "2016-09-24"
+   },
+   "sec_first_match": null,
+   "sec_latest": {
+    "value": 12734000000.0,
+    "filed": "2018-11-05",
+    "form": "10-K",
+    "accn": "0000320193-18-000145",
+    "tag": "paymentstoacquirepropertyplantandequipment",
+    "start": "2015-09-27",
+    "end": "2016-09-24"
+   },
+   "days_early": null,
+   "equals_latest": false
+  },
+  {
+   "symbol": "AAPL",
+   "cik": 320193,
+   "sector": "Technology",
+   "history": "FMP history >= 30 y",
+   "statement": "cashflow",
+   "item": "capex",
+   "freq": "annual",
+   "fiscal_year": 2017,
+   "fiscal_period": "FY",
+   "period_end": "2017-09-30",
+   "era": "2017-2019",
+   "filing_date": "2017-11-03",
+   "filing_year": "2017",
+   "quality": "FILED",
+   "class": "DEFINITION_OTHER",
+   "restated": false,
+   "fmp_value": -12795000000.0,
+   "sec_original": {
+    "value": 12451000000.0,
+    "filed": "2017-11-03",
+    "form": "10-K",
+    "accn": "0000320193-17-000070",
+    "tag": "paymentstoacquirepropertyplantandequipment",
+    "start": "2016-09-25",
+    "end": "2017-09-30"
+   },
+   "sec_first_match": null,
+   "sec_latest": {
+    "value": 12451000000.0,
+    "filed": "2019-10-31",
+    "form": "10-K",
+    "accn": "0000320193-19-000119",
+    "tag": "paymentstoacquirepropertyplantandequipment",
+    "start": "2016-09-25",
+    "end": "2017-09-30"
+   },
+   "days_early": null,
+   "equals_latest": false
+  },
+  {
+   "symbol": "AAPL",
+   "cik": 320193,
+   "sector": "Technology",
+   "history": "FMP history >= 30 y",
+   "statement": "cashflow",
+   "item": "capex",
+   "freq": "quarter",
+   "fiscal_year": 2015,
+   "fiscal_period": "Q1",
+   "period_end": "2014-12-27",
+   "era": "2014-2016",
+   "filing_date": "2015-01-28",
+   "filing_year": "2015",
+   "quality": "FILED",
+   "class": "DEFINITION_OTHER",
+   "restated": false,
+   "fmp_value": -3265000000.0,
+   "sec_original": {
+    "value": 3217000000.0,
+    "filed": "2015-01-28",
+    "form": "10-Q",
+    "accn": "0001193125-15-023697",
+    "tag": "paymentstoacquirepropertyplantandequipment",
+    "start": "2014-09-28",
+    "end": "2014-12-27"
+   },
+   "sec_first_match": null,
+   "sec_latest": {
+    "value": 3217000000.0,
+    "filed": "2016-01-27",
+    "form": "10-Q",
+    "accn": "0001193125-16-439878",
+    "tag": "paymentstoacquirepropertyplantandequipment",
+    "start": "2014-09-28",
+    "end": "2014-12-27"
+   },
+   "days_early": null,
+   "equals_latest": false
+  },
+  {
+   "symbol": "AAPL",
+   "cik": 320193,
+   "sector": "Technology",
+   "history": "FMP history >= 30 y",
+   "statement": "cashflow",
+   "item": "capex",
+   "freq": "quarter",
+   "fiscal_year": 2016,
+   "fiscal_period": "Q1",
+   "period_end": "2015-12-26",
+   "era": "2014-2016",
+   "filing_date": "2016-01-27",
+   "filing_year": "2016",
+   "quality": "FILED",
+   "class": "DEFINITION_OTHER",
+   "restated": false,
+   "fmp_value": -4006000000.0,
+   "sec_original": {
+    "value": 3612000000.0,
+    "filed": "2016-01-27",
+    "form": "10-Q",
+    "accn": "0001193125-16-439878",
+    "tag": "paymentstoacquirepropertyplantandequipment",
+    "start": "2015-09-27",
+    "end": "2015-12-26"
+   },
+   "sec_first_match": null,
+   "sec_latest": {
+    "value": 3612000000.0,
+    "filed": "2017-02-01",
+    "form": "10-Q",
+    "accn": "0001628280-17-000717",
+    "tag": "paymentstoacquirepropertyplantandequipment",
+    "start": "2015-09-27",
+    "end": "2015-12-26"
+   },
+   "days_early": null,
+   "equals_latest": false
+  },
+  {
+   "symbol": "AAPL",
+   "cik": 320193,
+   "sector": "Technology",
+   "history": "FMP history >= 30 y",
+   "statement": "cashflow",
+   "item": "capex",
+   "freq": "quarter",
+   "fiscal_year": 2017,
+   "fiscal_period": "Q1",
+   "period_end": "2016-12-31",
+   "era": "2014-2016",
+   "filing_date": "2017-02-01",
+   "filing_year": "2017",
+   "quality": "FILED",
+   "class": "DEFINITION_OTHER",
+   "restated": false,
+   "fmp_value": -3420000000.0,
+   "sec_original": {
+    "value": 3334000000.0,
+    "filed": "2017-02-01",
+    "form": "10-Q",
+    "accn": "0001628280-17-000717",
+    "tag": "paymentstoacquirepropertyplantandequipment",
+    "start": "2016-09-25",
+    "end": "2016-12-31"
+   },
+   "sec_first_match": null,
+   "sec_latest": {
+    "value": 3334000000.0,
+    "filed": "2018-02-02",
+    "form": "10-Q",
+    "accn": "0000320193-18-000007",
+    "tag": "paymentstoacquirepropertyplantandequipment",
+    "start": "2016-09-25",
+    "end": "2016-12-31"
+   },
+   "days_early": null,
+   "equals_latest": false
+  },
+  {
+   "symbol": "NG",
+   "cik": 1173420,
+   "sector": "Basic Materials",
+   "history": "FMP history 17-29 y",
+   "statement": "income",
+   "item": "operating_income",
+   "freq": "annual",
+   "fiscal_year": 2013,
+   "fiscal_period": "FY",
+   "period_end": "2013-11-30",
+   "era": "2011-2013",
+   "filing_date": "2014-02-12",
+   "filing_year": "2014",
+   "quality": "FILED",
+   "class": "DEFINITION_OTHER",
+   "restated": false,
+   "fmp_value": -26154595.0,
+   "sec_original": {
+    "value": -55776000.0,
+    "filed": "2014-02-12",
+    "form": "10-K",
+    "accn": "0001102624-14-000184",
+    "tag": "operatingincomeloss",
+    "start": "2012-12-01",
+    "end": "2013-11-30"
+   },
+   "sec_first_match": null,
+   "sec_latest": {
+    "value": -55776000.0,
+    "filed": "2016-01-27",
+    "form": "10-K",
+    "accn": "0001102624-16-002023",
+    "tag": "operatingincomeloss",
+    "start": "2012-12-01",
+    "end": "2013-11-30"
+   },
+   "days_early": null,
+   "equals_latest": false
+  },
+  {
+   "symbol": "NG",
+   "cik": 1173420,
+   "sector": "Basic Materials",
+   "history": "FMP history 17-29 y",
+   "statement": "income",
+   "item": "net_income",
+   "freq": "annual",
+   "fiscal_year": 2013,
+   "fiscal_period": "FY",
+   "period_end": "2013-11-30",
+   "era": "2011-2013",
+   "filing_date": "2014-02-12",
+   "filing_year": "2014",
+   "quality": "FILED",
+   "class": "DEFINITION_OTHER",
+   "restated": false,
+   "fmp_value": -60731923.0,
+   "sec_original": {
+    "value": -62760000.0,
+    "filed": "2014-02-12",
+    "form": "10-K",
+    "accn": "0001102624-14-000184",
+    "tag": "netincomeloss",
+    "start": "2012-12-01",
+    "end": "2013-11-30"
+   },
+   "sec_first_match": null,
+   "sec_latest": {
+    "value": -62760000.0,
+    "filed": "2016-01-27",
+    "form": "10-K",
+    "accn": "0001102624-16-002023",
+    "tag": "netincomeloss",
+    "start": "2012-12-01",
+    "end": "2013-11-30"
+   },
+   "days_early": null,
+   "equals_latest": false
+  },
+  {
+   "symbol": "NG",
+   "cik": 1173420,
+   "sector": "Basic Materials",
+   "history": "FMP history 17-29 y",
+   "statement": "income",
+   "item": "operating_income",
+   "freq": "annual",
+   "fiscal_year": 2014,
+   "fiscal_period": "FY",
+   "period_end": "2014-11-30",
+   "era": "2014-2016",
+   "filing_date": "2015-01-28",
+   "filing_year": "2015",
+   "quality": "FILED",
+   "class": "DEFINITION_OTHER",
+   "restated": false,
+   "fmp_value": -21243658.0,
+   "sec_original": {
+    "value": -38008000.0,
+    "filed": "2015-01-28",
+    "form": "10-K",
+    "accn": "0001102624-15-000109",
+    "tag": "operatingincomeloss",
+    "start": "2013-12-01",
+    "end": "2014-11-30"
+   },
+   "sec_first_match": null,
+   "sec_latest": {
+    "value": -38008000.0,
+    "filed": "2017-01-25",
+    "form": "10-K",
+    "accn": "0001171843-17-000429",
+    "tag": "operatingincomeloss",
+    "start": "2013-12-01",
+    "end": "2014-11-30"
+   },
+   "days_early": null,
+   "equals_latest": false
+  },
+  {
+   "symbol": "NG",
+   "cik": 1173420,
+   "sector": "Basic Materials",
+   "history": "FMP history 17-29 y",
+   "statement": "income",
+   "item": "net_income",
+   "freq": "annual",
+   "fiscal_year": 2014,
+   "fiscal_period": "FY",
+   "period_end": "2014-11-30",
+   "era": "2014-2016",
+   "filing_date": "2015-01-28",
+   "filing_year": "2015",
+   "quality": "FILED",
+   "class": "DEFINITION_OTHER",
+   "restated": false,
+   "fmp_value": -38947028.0,
+   "sec_original": {
+    "value": -40484000.0,
+    "filed": "2015-01-28",
+    "form": "10-K",
+    "accn": "0001102624-15-000109",
+    "tag": "netincomeloss",
+    "start": "2013-12-01",
+    "end": "2014-11-30"
+   },
+   "sec_first_match": null,
+   "sec_latest": {
+    "value": -40484000.0,
+    "filed": "2017-01-25",
+    "form": "10-K",
+    "accn": "0001171843-17-000429",
+    "tag": "netincomeloss",
+    "start": "2013-12-01",
+    "end": "2014-11-30"
+   },
+   "days_early": null,
+   "equals_latest": false
+  },
+  {
+   "symbol": "NG",
+   "cik": 1173420,
+   "sector": "Basic Materials",
+   "history": "FMP history 17-29 y",
+   "statement": "income",
+   "item": "operating_income",
+   "freq": "annual",
+   "fiscal_year": 2015,
+   "fiscal_period": "FY",
+   "period_end": "2015-11-30",
+   "era": "2014-2016",
+   "filing_date": "2016-01-27",
+   "filing_year": "2016",
+   "quality": "FILED",
+   "class": "DEFINITION_OTHER",
+   "restated": false,
+   "fmp_value": -19207516.0,
+   "sec_original": {
+    "value": -31696000.0,
+    "filed": "2016-01-27",
+    "form": "10-K",
+    "accn": "0001102624-16-002023",
+    "tag": "operatingincomeloss",
+    "start": "2014-12-01",
+    "end": "2015-11-30"
+   },
+   "sec_first_match": null,
+   "sec_latest": {
+    "value": -31696000.0,
+    "filed": "2018-01-24",
+    "form": "10-K",
+    "accn": "0001171843-18-000607",
+    "tag": "operatingincomeloss",
+    "start": "2014-12-01",
+    "end": "2015-11-30"
+   },
+   "days_early": null,
+   "equals_latest": false
+  },
+  {
+   "symbol": "NG",
+   "cik": 1173420,
+   "sector": "Basic Materials",
+   "history": "FMP history 17-29 y",
+   "statement": "income",
+   "item": "net_income",
+   "freq": "annual",
+   "fiscal_year": 2015,
+   "fiscal_period": "FY",
+   "period_end": "2015-11-30",
+   "era": "2014-2016",
+   "filing_date": "2016-01-27",
+   "filing_year": "2016",
+   "quality": "FILED",
+   "class": "DEFINITION_OTHER",
+   "restated": true,
+   "fmp_value": -30250323.0,
+   "sec_original": {
+    "value": -31952000.0,
+    "filed": "2016-01-27",
+    "form": "10-K",
+    "accn": "0001102624-16-002023",
+    "tag": "netincomeloss",
+    "start": "2014-12-01",
+    "end": "2015-11-30"
+   },
+   "sec_first_match": null,
+   "sec_latest": {
+    "value": -31952000.0,
+    "filed": "2018-01-24",
+    "form": "10-K",
+    "accn": "0001171843-18-000607",
+    "tag": "netincomeloss",
+    "start": "2014-12-01",
+    "end": "2015-11-30"
+   },
+   "days_early": null,
+   "equals_latest": false
+  },
+  {
+   "symbol": "NG",
+   "cik": 1173420,
+   "sector": "Basic Materials",
+   "history": "FMP history 17-29 y",
+   "statement": "income",
+   "item": "operating_income",
+   "freq": "annual",
+   "fiscal_year": 2016,
+   "fiscal_period": "FY",
+   "period_end": "2016-11-30",
+   "era": "2014-2016",
+   "filing_date": "2017-01-25",
+   "filing_year": "2017",
+   "quality": "FILED",
+   "class": "DEFINITION_OTHER",
+   "restated": true,
+   "fmp_value": -19931710.0,
+   "sec_original": {
+    "value": -30147000.0,
+    "filed": "2017-01-25",
+    "form": "10-K",
+    "accn": "0001171843-17-000429",
+    "tag": "operatingincomeloss",
+    "start": "2015-12-01",
+    "end": "2016-11-30"
+   },
+   "sec_first_match": null,
+   "sec_latest": {
+    "value": -28998000.0,
+    "filed": "2019-01-23",
+    "form": "10-K",
+    "accn": "0001171843-19-000448",
+    "tag": "operatingincomeloss",
+    "start": "2015-12-01",
+    "end": "2016-11-30"
+   },
+   "days_early": null,
+   "equals_latest": false
+  },
+  {
+   "symbol": "NG",
+   "cik": 1173420,
+   "sector": "Basic Materials",
+   "history": "FMP history 17-29 y",
+   "statement": "income",
+   "item": "net_income",
+   "freq": "annual",
+   "fiscal_year": 2016,
+   "fiscal_period": "FY",
+   "period_end": "2016-11-30",
+   "era": "2014-2016",
+   "filing_date": "2017-01-25",
+   "filing_year": "2017",
+   "quality": "FILED",
+   "class": "DEFINITION_OTHER",
+   "restated": false,
+   "fmp_value": -33431224.0,
+   "sec_original": {
+    "value": -33846000.0,
+    "filed": "2017-01-25",
+    "form": "10-K",
+    "accn": "0001171843-17-000429",
+    "tag": "netincomeloss",
+    "start": "2015-12-01",
+    "end": "2016-11-30"
+   },
+   "sec_first_match": null,
+   "sec_latest": {
+    "value": -33846000.0,
+    "filed": "2019-01-23",
+    "form": "10-K",
+    "accn": "0001171843-19-000448",
+    "tag": "netincomeloss",
+    "start": "2015-12-01",
+    "end": "2016-11-30"
+   },
+   "days_early": null,
+   "equals_latest": false
+  },
+  {
+   "symbol": "NG",
+   "cik": 1173420,
+   "sector": "Basic Materials",
+   "history": "FMP history 17-29 y",
+   "statement": "income",
+   "item": "operating_income",
+   "freq": "annual",
+   "fiscal_year": 2017,
+   "fiscal_period": "FY",
+   "period_end": "2017-11-30",
+   "era": "2017-2019",
+   "filing_date": "2018-01-24",
+   "filing_year": "2018",
+   "quality": "FILED",
+   "class": "DEFINITION_OTHER",
+   "restated": true,
+   "fmp_value": -21032164.0,
+   "sec_original": {
+    "value": -33697000.0,
+    "filed": "2018-01-24",
+    "form": "10-K",
+    "accn": "0001171843-18-000607",
+    "tag": "operatingincomeloss",
+    "start": "2016-12-01",
+    "end": "2017-11-30"
+   },
+   "sec_first_match": null,
+   "sec_latest": {
+    "value": -32021000.0,
+    "filed": "2020-01-22",
+    "form": "10-K",
+    "accn": "0001171843-20-000396",
+    "tag": "operatingincomeloss",
+    "start": "2016-12-01",
+    "end": "2017-11-30"
+   },
+   "days_early": null,
+   "equals_latest": false
+  },
+  {
+   "symbol": "NG",
+   "cik": 1173420,
+   "sector": "Basic Materials",
+   "history": "FMP history 17-29 y",
+   "statement": "income",
+   "item": "net_income",
+   "freq": "annual",
+   "fiscal_year": 2017,
+   "fiscal_period": "FY",
+   "period_end": "2017-11-30",
+   "era": "2017-2019",
+   "filing_date": "2018-01-24",
+   "filing_year": "2018",
+   "quality": "FILED",
+   "class": "DEFINITION_OTHER",
+   "restated": false,
+   "fmp_value": -39447694.0,
+   "sec_original": {
+    "value": -39016000.0,
+    "filed": "2018-01-24",
+    "form": "10-K",
+    "accn": "0001171843-18-000607",
+    "tag": "netincomeloss",
+    "start": "2016-12-01",
+    "end": "2017-11-30"
+   },
+   "sec_first_match": null,
+   "sec_latest": {
+    "value": -39016000.0,
+    "filed": "2020-01-22",
+    "form": "10-K",
+    "accn": "0001171843-20-000396",
+    "tag": "netincomeloss",
+    "start": "2016-12-01",
+    "end": "2017-11-30"
+   },
+   "days_early": null,
+   "equals_latest": false
+  }
+ ]
+}
