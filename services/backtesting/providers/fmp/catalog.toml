@@ -191,9 +191,9 @@ scope = ["date"]
 content_type = "csv"
 required_fields = ["symbol", "date", "close"]
 cap_bytes = 104857600
-est_bytes = 1600000
+est_bytes = 4600000
 min_interval_s = 300
-evidence = "probe: one date, 26,657 rows, 1.6 MB CSV, uncompressed; 2,447 .NS and 3,222 .BO rows. 2026-12-22: HTTP 429 'Limit Reach. This is a bulk endpoint ...' on the 2nd call 0.2 s after the 1st; paced at one call per 5 minutes (operator-approved)"
+evidence = "probe: one date, 26,657 rows, 1.6 MB CSV, uncompressed; 2,447 .NS and 3,222 .BO rows. 2026-12-22: HTTP 429 'Limit Reach. This is a bulk endpoint ...' on the 2nd call 0.2 s after the 1st; paced at one call per 5 minutes (operator-approved). Measured 2026-12-22: ~4.5 MB per date (the 1.6 MB probe figure was a smaller day)"
 
 # ── fundamentals ─────────────────────────────────────────────────────────────
 # limit is sent as 400 (the highest value probed); a response of exactly 400 rows is
