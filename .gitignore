@@ -9,6 +9,7 @@ build/
 .terraform/
 *.tfstate
 *.tfstate.backup
+*.tfplan
 .terraform.lock.hcl
 .pytest_cache/
 .mypy_cache/
@@ -19,3 +20,19 @@ htmlcov/
 
 # Paper trading session archives (contain fill data / DynamoDB dumps)
 session-archives/
+
+# Generated backtesting lab artifacts and local session reports
+reports/
+archive/
+
+# Backtesting data lake — raw CSVs + Parquet lake (large, not committed)
+backtest-data/
+
+# Office / local planning docs — not source
+*.docx
+*.xlsx
+*.pdf
+journals/
+
+# qe live-gate ephemeral tokens (evidence artifacts ARE committed; tokens are not)
+governance/live-gate/token-*.json

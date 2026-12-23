@@ -122,14 +122,17 @@ class RejectionBreakdown:
 
 @dataclass
 class ExecutionMetrics:
-    total_orders:       int   = 0
-    filled:             int   = 0
-    partially_filled:   int   = 0
-    rejected:           int   = 0
-    cancelled:          int   = 0
-    avg_slippage_pct:   float = 0.0
-    max_slippage_pct:   float = 0.0
-    avg_fill_latency_ms:float = 0.0
+    total_orders:           int   = 0
+    filled:                 int   = 0
+    partially_filled:       int   = 0
+    rejected:               int   = 0
+    cancelled:              int   = 0
+    avg_slippage_pct:       float = 0.0
+    max_slippage_pct:       float = 0.0
+    avg_fill_latency_ms:    float = 0.0
+    # Gross-vs-net cost attribution (India Cost Mandate: 20bps round-trip)
+    total_fill_notional:    float = 0.0   # ∑ fill_price × qty for filled orders
+    estimated_costs_inr:    float = 0.0   # total_fill_notional × 20bps
 
 
 @dataclass
@@ -154,6 +157,37 @@ class CircuitBreakerEvents:
 
 
 @dataclass
+class ModelAccuracy:
+    total:       int = 0
+    labeled:     int = 0
+    correct:     int = 0
+    incorrect:   int = 0
+    unlabelable: int = 0
+    pending:     int = 0
+
+    @property
+    def accuracy_pct(self) -> float:
+        denom = self.correct + self.incorrect
+        return 100.0 * self.correct / denom if denom else 0.0
+
+
+@dataclass
+class AlphaMetrics:
+    total_forecasts:  int   = 0
+    labeled:          int   = 0    # outcome known (LABELED)
+    correct:          int   = 0    # labeled + hit=True
+    incorrect:        int   = 0    # labeled + hit=False
+    unlabelable:      int   = 0    # price didn't move enough to determine outcome
+    pending:          int   = 0    # horizon not yet expired
+    by_model:         dict  = field(default_factory=dict)  # model_id → ModelAccuracy
+
+    @property
+    def accuracy_pct(self) -> float:
+        denom = self.correct + self.incorrect
+        return 100.0 * self.correct / denom if denom else 0.0
+
+
+@dataclass
 class SessionReport:
     report_date:         str
     environment:         str
@@ -165,6 +199,7 @@ class SessionReport:
     execution:           ExecutionMetrics
     strategies:          list[StrategyMetrics]
     circuit_breakers:    CircuitBreakerEvents
+    alpha:               AlphaMetrics
     readiness_checks:    dict[str, str]   # metric_name → PASS|WARN|FAIL
     readiness_verdict:   str              # READY|NOT_READY|BORDERLINE
     notes:               list[str]
@@ -271,8 +306,14 @@ def _fetch_execution_metrics(
                     slip = float(item.get("slippage_pct", {}).get("N", "0"))
                     if slip:
                         slippages.append(slip)
+                    fill_price = float(item.get("avg_fill_price", {}).get("N", "0") or "0")
+                    fill_qty = float(item.get("filled_quantity", {}).get("N", "0") or "0")
+                    exec_m.total_fill_notional += fill_price * fill_qty
                 elif status in ("PARTIALLY_FILLED", "PAPER_PARTIAL"):
                     exec_m.partially_filled += 1
+                    fill_price = float(item.get("avg_fill_price", {}).get("N", "0") or "0")
+                    fill_qty = float(item.get("filled_quantity", {}).get("N", "0") or "0")
+                    exec_m.total_fill_notional += fill_price * fill_qty
                 elif status in ("REJECTED", "PAPER_REJECTED"):
                     exec_m.rejected += 1
                     reject_reason = item.get("reject_reason", {}).get("S", "other")
@@ -293,6 +334,8 @@ def _fetch_execution_metrics(
         if slippages:
             exec_m.avg_slippage_pct = sum(slippages) / len(slippages)
             exec_m.max_slippage_pct = max(slippages)
+        # 20bps round-trip cost per India Cost Mandate (STT + txn + GST + stamp + SEBI)
+        exec_m.estimated_costs_inr = exec_m.total_fill_notional * 0.002
 
     except Exception:
         pass
@@ -341,6 +384,62 @@ def _fetch_circuit_breaker_events(
     except Exception:
         pass
     return events
+
+
+def _fetch_alpha_metrics(
+    dynamo,
+    table_prefix: str,
+    session_date: date,
+) -> AlphaMetrics:
+    """
+    Query {prefix}-alpha-forecasts for the session date (NSE market).
+
+    Schema: PK = DATE#{trade_date}#NSE, SK = {decision_ts_iso}#{forecast_id}.
+    label_status: PENDING | LABELED | UNLABELABLE
+    hit: True (correct) | False (incorrect) — present only when label_status=LABELED.
+    Returns zeroed AlphaMetrics if alpha_engine was not running or table is empty.
+    """
+    metrics = AlphaMetrics()
+    try:
+        table_name = f"{table_prefix}-alpha-forecasts"
+        pk = f"DATE#{session_date.isoformat()}#NSE"
+        paginator = dynamo.get_paginator("query")
+        pages = paginator.paginate(
+            TableName=table_name,
+            KeyConditionExpression="PK = :pk",
+            ExpressionAttributeValues={":pk": {"S": pk}},
+            ProjectionExpression="label_status,hit,model_id",
+        )
+        for page in pages:
+            for item in page.get("Items", []):
+                metrics.total_forecasts += 1
+                model_id = item.get("model_id", {}).get("S", "unknown")
+                if model_id not in metrics.by_model:
+                    metrics.by_model[model_id] = ModelAccuracy()
+                m = metrics.by_model[model_id]
+                m.total += 1
+
+                status = item.get("label_status", {}).get("S", "PENDING")
+                if status == "LABELED":
+                    metrics.labeled += 1
+                    m.labeled += 1
+                    hit_val = item.get("hit", {})
+                    is_hit = hit_val.get("BOOL", False) if isinstance(hit_val, dict) else False
+                    if is_hit:
+                        metrics.correct += 1
+                        m.correct += 1
+                    else:
+                        metrics.incorrect += 1
+                        m.incorrect += 1
+                elif status == "UNLABELABLE":
+                    metrics.unlabelable += 1
+                    m.unlabelable += 1
+                else:
+                    metrics.pending += 1
+                    m.pending += 1
+    except Exception:
+        pass
+    return metrics
 
 
 # ── Readiness assessment ──────────────────────────────────────────────────────
@@ -438,6 +537,14 @@ def _render_console(report: SessionReport) -> None:
     print(f"  Avg slippage:    {e.avg_slippage_pct:.3f}%")
     print(f"  Max slippage:    {e.max_slippage_pct:.3f}%")
 
+    print(f"\n{_CYAN}{_BOLD}Cost Attribution (India Cost Mandate — 20bps round-trip){_RESET}")
+    if e.total_fill_notional > 0:
+        print(f"  Fill notional:        ₹{e.total_fill_notional:,.0f}")
+        print(f"  Est. transaction costs: ₹{e.estimated_costs_inr:,.0f}  (20bps on notional)")
+        print(f"  Strategy must clear:    {20:.0f}bps/trade to break even vs. costs")
+    else:
+        print(f"  No fills recorded — cost attribution unavailable.")
+
     print(f"\n{_CYAN}{_BOLD}Circuit Breaker Events{_RESET}")
     cb = report.circuit_breakers
     print(f"  Kill switch activations:    {cb.kill_switch_activations}")
@@ -455,6 +562,25 @@ def _render_console(report: SessionReport) -> None:
             sh_str   = f"{st.sharpe:.2f}"   if st.sharpe   != 0 else "—"
             dd_str   = f"{st.max_drawdown:.2f}%" if st.max_drawdown != 0 else "—"
             print(f"  {st.name:<20} {st.signals:>7} {st.filled:>6} {pnl_str:>10} {sh_str:>7} {dd_str:>7}")
+
+    print(f"\n{_CYAN}{_BOLD}Alpha Engine (ADR-031 shadow forecasts){_RESET}")
+    a = report.alpha
+    if a.total_forecasts == 0:
+        print(f"  No forecasts recorded — alpha_engine not running or first session.")
+    else:
+        acc_str = f"{a.accuracy_pct:.1f}%" if (a.correct + a.incorrect) > 0 else "pending"
+        print(f"  Forecasts generated:  {a.total_forecasts}")
+        print(f"  Labeled:              {a.labeled}  ({acc_str} accuracy)")
+        print(f"    Correct:            {a.correct}")
+        print(f"    Incorrect:          {a.incorrect}")
+        print(f"  Unlabelable:          {a.unlabelable}  (price didn't move enough)")
+        print(f"  Still pending:        {a.pending}  (horizon not expired)")
+        if a.by_model:
+            print(f"  {'Model':<32} {'Total':>6} {'Labeled':>8} {'Acc%':>7} {'Pending':>8}")
+            print(f"  {'-'*65}")
+            for mid, m in sorted(a.by_model.items()):
+                acc_m = f"{m.accuracy_pct:.1f}%" if (m.correct + m.incorrect) > 0 else "—"
+                print(f"  {mid:<32} {m.total:>6} {m.labeled:>8} {acc_m:>7} {m.pending:>8}")
 
     print(f"\n{_CYAN}{_BOLD}Go-Live Readiness Checks{_RESET}")
     for check, verdict in report.readiness_checks.items():
@@ -506,7 +632,11 @@ def generate_report(session_date: date, n_days: int, env: str) -> int:
 
     try:
         import boto3
-        dynamo = boto3.client("dynamodb", region_name=aws_region)
+        _endpoint = os.environ.get("AWS_ENDPOINT_URL") or os.environ.get("LOCALSTACK_ENDPOINT_URL")
+        _dynamo_kwargs: dict = {"region_name": aws_region}
+        if _endpoint:
+            _dynamo_kwargs["endpoint_url"] = _endpoint
+        dynamo = boto3.client("dynamodb", **_dynamo_kwargs)
     except ImportError:
         print(f"{_RED}boto3 not installed — cannot fetch DynamoDB data{_RESET}")
         dynamo = None
@@ -520,6 +650,7 @@ def generate_report(session_date: date, n_days: int, env: str) -> int:
         exec_m, rej   = _fetch_execution_metrics(dynamo, tbl_prefix, target_date) if dynamo else (ExecutionMetrics(), RejectionBreakdown())
         strategies    = _fetch_strategy_metrics(dynamo, tbl_prefix, target_date)  if dynamo else []
         cb_events     = _fetch_circuit_breaker_events(dynamo, tbl_prefix, target_date) if dynamo else CircuitBreakerEvents()
+        alpha_m       = _fetch_alpha_metrics(dynamo, tbl_prefix, target_date)     if dynamo else AlphaMetrics()
 
         checks, verdict = _assess_readiness(signals, exec_m, rej, cb_events, strategies)
         all_verdicts.append(verdict)
@@ -552,6 +683,7 @@ def generate_report(session_date: date, n_days: int, env: str) -> int:
             execution        = exec_m,
             strategies       = strategies,
             circuit_breakers = cb_events,
+            alpha            = alpha_m,
             readiness_checks = checks,
             readiness_verdict= verdict,
             notes            = notes,

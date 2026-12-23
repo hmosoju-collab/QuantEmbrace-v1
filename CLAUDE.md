@@ -1,6 +1,6 @@
 # QuantEmbrace — Claude Rules & Protocols
 
-_Last updated: 2026-05-30 | Detail in `architecture/system_design.md`, `docs/`, `memory/`_
+_Last updated: 2026-06-05 | Detail in `architecture/system_design.md`, `docs/`, `memory/`_
 
 ---
 
@@ -18,20 +18,87 @@ _Last updated: 2026-05-30 | Detail in `architecture/system_design.md`, `docs/`, 
 
 ---
 
-## Paper Trading Start Protocol
+## QuantEmbrace v2 Engine (`qe`) — ADR-037/038
 
-**Trigger:** user says "start paper trading" / "run paper session" / `/start_paper_trading`
+The research + positional-paper path is being rebuilt as a single deterministic engine
+(`qe/`): one process, three clocks (backtest/paper/live), an event journal, and a frozen,
+content-hashed config per run. **Cutover is in progress (M5).** The monthly forward-book
+cadence and positional paper runs now go through `qe`; the v1 Kafka intraday stack is the
+**frozen fallback** until the decommission gate passes.
+
+- Operator surface (one page): `docs/runbooks/qe-operator-runbook.md`
+- Design + milestones: `architecture/re-architecture-2026-07.md`, `memory/decisions.md` (ADR-037/038)
+- Gated teardown of v1 infra (NOT yet executed): `docs/runbooks/v1-decommission-runbook.md`
+
+```bash
+python -m qe study --config configs/qe_delivery_book.yaml        # forward book (monthly)
+python -m qe paper --config configs/qe_delivery_book_paper.yaml  # real-time paper session
+python -m qe kill  status|activate|deactivate                    # in-process kill switch
+python -m qe report --journal journals/<session>.jsonl           # monitoring = journal reader
+```
+
+Invariants unchanged: **paper==sim to ₹0.00** (proven), full NSE cost stack, backtesting
+recommends / a human promotes, live BLOCKED (the live broker is unconstructible without an
+M6 gate token). The v1 factor scripts (`run_delivery_paper_book.py`,
+`replay_delivery_book_forward.py`) remain as fallback + `qe`-test parity anchors — do not
+delete them; see the decommission runbook.
+
+**"Start paper trading" post-cutover (operator decision 2026-07-08):** the trigger means the
+`qe` cadence — lake refresh → `qe study` both books → v1 replay (interim gate-state feeder,
+ADR-040) → `check_forward_gate.py` → `qe paper` both books → `qe report`. The v1 docker-compose
+intraday protocol below is the **frozen fallback only** — run it only when the operator
+explicitly asks for a v1 intraday session (its strategies are retired, ADR-033/034).
+
+**Hybrid AI research layer (`qe.ai`, ADR-043):** offline, advisory, never imported by the engine;
+`python -m qe.ai research|report|fuse`. Default fusion `AI_ADVISORY` = AI weight 0 (decision == engine
+pick). Paid LLM backends need `--allow-llm-spend`. Pre-cutoff LLM signals are contaminated → never evidence.
+P7–P10 (built 2026-09-26): `qe.ai post-trade` · `dashboard` · `corpus ingest` (NSE announcements; sanitize→screen→promote/hold) · `probe` (LLM access check). Real Bedrock BLOCKED by the AWS account — see `docs/research/ai-research-p7-p10-report.md`.
+P6: `python -m qe lifecycle` (human-approved strategy states; AI cannot promote) · `qe.ai hypothesize` (drafts
+only) · `qe.ai shadow` (forward AI gate — DRAFT until a human signs off; never sign off on the fake backend).
+Docs: `docs/architecture/hybrid-ai-system.md` · `docs/operations/ai-configuration.md`.
+
+**FMP data provider (ADR-044…055, approved 2026-12-21):** pipeline + curators built. **In the lake (operator-approved
+2026-12-22, all `backtest_eligible = false`):** `profile_bulk` and 15 datasets from waves 2–6 — reference tables,
+S&P 500 membership, US/Indian corporate actions, US earnings, US/Indian statements (Indian = RESEARCH_ONLY) — plus
+the US instrument extension `eb4f63ce5c8022df`; snapshots in `docs/fmp/evidence/E-promotion-2026-12-22.md`.
+`eod_full` (US prices) FAILED its gates — do not approve it. `scripts/backtest/fmp_ingest.py
+datasets|plan|fetch|validate|registry|promote|snapshot|usage|refresh-plan` over `services/backtesting/providers/`;
+`scripts/backtest/fmp_build_all.py plan|run` promotes every approved dataset in dependency order (ADR-055; dress
+rehearsals in a scratch root only). `promote` is the only path into a lake root and refuses unless a **person** has
+approved that ingest's gate report in `governance/providers/fmp-datasets.toml` — never edit that file to approve a
+dataset yourself, and never copy an entry from a rehearsal registry. FMP bulk endpoints are rate-limited separately
+(HTTP 429 after one call) — do not retry them without the operator's pacing decision. Operator runbook:
+`docs/runbooks/fmp-ingestion-runbook.md`. iCloud-evicted files make commands stop with a list; `--hydrate` downloads
+them. NSE Bhavcopy/Zerodha stay primary for India; Indian FMP fundamentals are RESEARCH_ONLY (no publication dates).
+Key is `FMP_PROVIDER_API_KEY` in `.env` — never print or commit it. No ingestion without an approved plan. Docs:
+`docs/fmp/` (start at `07` and `14`; evidence in `docs/fmp/evidence/`). Research loaders
+(`services/backtesting/fundamentals_loader.py`, `us_universe.py`) and `qe` loaders (`qe/data/fundamentals.py`,
+`qe/data/universe.py`, snapshot-pinned) fail closed; no strategy, book or `qe.ai` path uses them yet.
+
+---
+
+## Paper Trading Start Protocol (v1 intraday — FROZEN FALLBACK, explicit request only)
+
+**Trigger:** user explicitly asks for a **v1 intraday** paper session / `/start_paper_trading`
 → Execute `.claude/commands/start_paper_trading.md` in full. Never summarise. Run it.
+A bare "start paper trading" means the `qe` cadence above (ADR-038/040), not this protocol.
 
 **Load before touching any service:**
 `architecture/system_design.md` · `memory/decisions.md` · `memory/paper_trading_fixes.md` · `memory/open_tasks.md` · `docs/operations/paper-trading-acceptance-checklist.md`
 
-**Pre-session sequence (all steps mandatory):**
+**Preferred startup command (Session 12+):**
 ```bash
+make start-paper-session   # rebuilds risk_engine image, validates quality gates, starts stack
+```
+
+**Manual pre-session sequence (backup if make is unavailable — all steps mandatory):**
+```bash
+docker-compose build risk_engine               # MUST rebuild to pick up quality-gate validators
 docker-compose down -v
 docker-compose up -d localstack redpanda
 docker-compose run --rm setup
 python scripts/deploy/paper_preflight_check.py   # must exit 0 — STOP if fails
+python scripts/validate_session12_runtime.py     # must exit 0 — STOP if any check fails
 python scripts/zerodha_login.py
 docker-compose up -d
 ```
@@ -48,8 +115,68 @@ docker-compose up -d
 | Real Zerodha credentials | **HARD BLOCK** — stop session if detected |
 | `PAPER_SEED_NAV` | `1000000` |
 
-**During session:** `python scripts/monitoring/paper_trading_monitor.py --counters /tmp/qe_live_counters.json`
-**Session close:** `python scripts/monitoring/paper_session_report.py --date YYYY-MM-DD`
+**During session:** `python scripts/monitoring/paper_trading_monitor.py --counters /tmp/qe_live_counters.json --prefix quantembrace-development --endpoint http://localhost:4566`
+**Session close:** `AWS_ENDPOINT_URL=http://localhost:4566 python scripts/monitoring/paper_session_report.py --date YYYY-MM-DD`
+
+---
+
+## AWS Historical Backtesting Protocol
+
+**Status: `[PLANNED — not yet implemented]`.** The lab's design docs, commands, agents, and skills exist; the engine code and AWS infra do **not** yet. Do not claim any lab phase works until its files exist at the claimed path.
+
+**Governance invariant (NON-NEGOTIABLE):**
+- Backtesting can **recommend**. Backtesting **cannot promote**.
+- GenAI can **explain**. GenAI **cannot trade**.
+- **A human approves all production changes.**
+
+The backtesting lab is an **offline research environment, fully isolated from live/paper trading.** It validates strategy edge over 10–15 yr NSE history, runs TEE old-vs-new and walk-forward validation, and generates AI quality-scorer training datasets. It is **advisory only** — it never promotes a strategy or changes trading behavior.
+
+**Trigger phrases:**
+
+- "start AWS backtesting"
+- "run 10 year backtest"
+- "run 15 year NSE backtest"
+- "AWS backtest phase"
+- "historical backtesting project"
+- "build model dataset"
+
+→ Execute `.claude/commands/aws_bt_session_start.md`. Load context, summarize lab state, **stop for approval.** Never auto-proceed between phases.
+
+**Before AWS backtesting work, Claude must read:**
+
+1. `CLAUDE.md`
+2. `architecture/system_design.md`
+3. `memory/open_tasks.md`
+4. `memory/decisions.md`
+5. AWS onboarding/deployment docs if present (`docs/06_aws_infrastructure.md`, `docs/phase1_ec2_migration.md`)
+6. `docs/backtesting/aws-backtesting-steering.md`
+7. `docs/backtesting/aws-backtesting-specification.md`
+8. `docs/backtesting/aws-backtesting-implementation-plan.md`
+
+Engine to **reuse**: `services/strategy_engine/backtesting/backtester.py` (never rewrite — `prefer_refactor_over_rewrite`).
+
+**Rules:**
+
+- AWS backtesting only.
+- No live trading.
+- No broker orders.
+- No capital changes.
+- No live table mutation.
+- No paper/live table mixing.
+- Use existing AWS architecture.
+- No Fargate/EKS/Lambda-only redesign unless explicitly approved.
+- S3 is the source of historical data.
+- DynamoDB is run registry and metadata only.
+- Large backtest outputs go to S3.
+- Every long run must be resumable.
+- Every run must persist config, code version, data version, trades, metrics, equity curve, reports, labels, and logs.
+- Costs and slippage are mandatory.
+- No lookahead leakage.
+- Every phase writes a report and stops for approval.
+- GitHub/free datasets default to **LOW trust** and must be quarantined (validate before promotion to the curated lake — see `docs/backtesting/aws-data-lake-contract.md`).
+- Licensed/vendor/NSE data required for production strategy validation.
+
+**Approved infra (design only; build is later, phase-gated):** separate `backtest` env / `qe-bt-` table prefix / `quantembrace-backtest-*` buckets · EC2 ARM64 `backtest-worker` ASG (scale-from-0) · DynamoDB `qe-bt-runs`/`qe-bt-checkpoints`/`qe-bt-datasets` · CloudWatch `QuantEmbrace/Backtest` · SNS `quantembrace-backtest-alerts` · on-demand serverless GenAI (EventBridge + Step Functions + Bedrock — no SQS, no polling). No Fargate/ECS/EKS/Lambda-for-compute. Each phase produces a report and **stops for human approval** before the next.
 
 ---
 
@@ -81,6 +208,30 @@ Detail: `architecture/system_design.md`
 - Strategy changes must be evidence-based (from logs, session reports, tests), tested, and reversible.
 - Do not silently ignore missing or stale data — log, alert, degrade or fail.
 - Never include secrets (API keys, tokens, credentials) in reports, logs, Claude prompts, or generated artifacts.
+
+### Strategy Performance Live-Readiness Rule
+
+The platform is **not live-ready just because infrastructure is healthy**.
+
+Live trading remains BLOCKED until ALL of the following pass across ≥5 consecutive paper sessions:
+- Strategy expectancy > 0
+- Profit factor > 1.2
+- Realized P&L > 0
+- Reconciliation: 0 mismatches
+- Section 16 netting gate: PASS
+- TEE: exits routing correctly
+- MIS square-off: all positions closed
+- Section 17 Strategy Performance Health gate: PASS
+
+Until all pass: verdict = `PAPER_OPTIMIZATION`. Do not promote to live.
+
+### Session Validity Rules
+- Sessions 10 and 11 ran on a stale Docker image. Quality gates were inactive. They are NOT valid quality-gate performance tests.
+- Sessions 12–15 ran with the confidence/RR quality filters **silently disabled** by a strategy-name key mismatch (YAML keys unprefixed, signals `nse_`-prefixed — fixed in ADR-030, 2026-06-10). They are NOT valid quality-gate performance tests either.
+- Session 16 is the first valid quality-gate proof session (Week-1 entry-economics rebuild: universal viability gate, ORB v2, VWAP v2, 15-entry/day global budget — ADR-030).
+- A paper session is not valid unless `scripts/validate_session12_runtime.py` passes at startup.
+- Live trading remains BLOCKED until ≥5 consecutive valid quality-gate sessions pass all strategy performance gates.
+- Infrastructure health alone does not prove strategy edge.
 
 ### Claude-Specific Rules
 - Read code before making claims. Documentation and code may disagree — code is truth.

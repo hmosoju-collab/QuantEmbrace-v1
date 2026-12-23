@@ -1,0 +1,364 @@
+# FMP endpoint catalog (story E09-S2, ADR-048).
+#
+# One table per dataset we use. Read by backtesting.providers.catalog.load_catalog.
+# Unknown keys are rejected. Paths are relative to https://financialmodelingprep.com/stable/.
+#
+# Every path here returned data in the probe of 2026-12-21
+# (docs/fmp/05-fmp-api-verification-results.md). "evidence" says what was actually
+# observed; anything not observed is stated as unverified, not assumed.
+#
+# row_cap = the row count at which FMP is known to truncate with HTTP 200.
+#   - date_window datasets page backwards past the cap.
+#   - "none" datasets cannot page: a response at the cap is flagged INCOMPLETE.
+#
+# est_bytes = typical decoded size of ONE response, from the probe (US mean where both markets were
+#   probed). est_requests = typical requests per scope item (worst case for paged datasets).
+#   They drive plan estimates only; a wrong estimate cannot cause over-spend, because per-job
+#   caps are hard stops.
+#
+# field_types = value types checked by `validate` (story E09-S5), declared only for fields whose
+#   format was seen in the probe. A value that does not parse fails the gate. Fields not listed
+#   are recorded in the gate report and never fail it.
+#
+# No credential belongs in this file.
+
+schema_version = 1
+provider = "fmp"
+
+# ── reference ────────────────────────────────────────────────────────────────
+[datasets.stock_list]
+path = "stock-list"
+markets = ["GLOBAL"]
+required_fields = ["symbol", "companyName"]
+cap_bytes = 52428800
+est_bytes = 8200000
+evidence = "probe: 97,137 rows, 8.0 MB, one call"
+
+[datasets.statement_symbol_list]
+path = "financial-statement-symbol-list"
+markets = ["GLOBAL"]
+required_fields = ["symbol"]
+cap_bytes = 52428800
+est_bytes = 9900000
+evidence = "probe: 69,234 rows, 9.6 MB, one call"
+
+[datasets.available_exchanges]
+path = "available-exchanges"
+markets = ["GLOBAL"]
+required_fields = ["exchange", "symbolSuffix"]
+est_bytes = 11200
+evidence = "probe: 64 rows; gives symbolSuffix and stated delay per exchange"
+
+[datasets.exchange_market_hours]
+path = "exchange-market-hours"
+markets = ["IN", "US"]
+scope = ["exchange"]
+required_fields = ["exchange", "timezone"]
+est_bytes = 220
+evidence = "probe: NSE, BSE, NYSE"
+
+[datasets.holidays_by_exchange]
+path = "holidays-by-exchange"
+markets = ["IN", "US"]
+scope = ["exchange"]
+required_fields = ["exchange", "date"]
+field_types = { exchange = "string", date = "date", isClosed = "boolean" }
+est_bytes = 2500
+evidence = "probe: about one year of dates only (2025-12 to 2026-11); not a historical calendar"
+
+[datasets.index_list]
+path = "index-list"
+markets = ["GLOBAL"]
+required_fields = ["symbol", "name"]
+est_bytes = 55000
+evidence = "probe: 429 rows; ^NSEI, ^NSEBANK, ^BSESN present; no India VIX"
+
+[datasets.search_isin]
+path = "search-isin"
+markets = ["IN", "US"]
+scope = ["isin"]
+required_fields = ["symbol"]
+est_bytes = 140
+evidence = "probe: 7 of 7 Indian ISINs resolved; for a dual-listed company it returns the NSE listing only. E05-S1 (2026-12-21): for a company with no NSE listing it returns the .BO symbol (33 of 33)"
+
+[datasets.profile]
+path = "profile"
+markets = ["IN", "US"]
+scope = ["symbol"]
+required_fields = ["symbol", "isin", "exchange", "currency"]
+field_types = { symbol = "string", isin = "string", exchange = "string", currency = "string", country = "string", ipoDate = "date", isEtf = "boolean", isActivelyTrading = "boolean" }
+est_bytes = 3100
+evidence = "probe: complete for 7 Indian and 6 US symbols; cik null for India. E05-S1 (2026-12-21): 40 of 40 sampled .BO symbols carry an ISIN; ipoDate is not reliable for BSE names (9 of 33 BSE-only names show 2024-12-30)"
+
+[datasets.profile_bulk]
+path = "profile-bulk"
+markets = ["GLOBAL"]
+paging = "page"
+page_param = "part"
+limit_param = ""
+max_pages = 20
+end_of_list_status = 400
+end_of_list_text = "Invalid or missing query parameter - part"
+content_type = "csv"
+required_fields = ["symbol", "isin"]
+cap_bytes = 104857600
+est_bytes = 30000000
+est_requests = 4
+evidence = "probe: part=0, 24,191 rows, 32 MB uncompressed. Wave 1 (2026-12-21): parts 0-3 hold 24,194 / 24,198 / 24,195 / 24,192 rows (96,779 in all, 119.9 MB; the stock list has 97,137 symbols). The last part is NOT shorter. Part 4 answers HTTP 400 'Query Error: Invalid or missing query parameter - part': that is how the list ends, declared as end_of_list_status"
+
+[datasets.delisted_companies]
+path = "delisted-companies"
+markets = ["GLOBAL"]
+paging = "page"
+page_size = 100
+max_pages = 300
+date_field = "delistedDate"
+required_fields = ["symbol", "exchange", "delistedDate"]
+field_types = { symbol = "string", exchange = "string", delistedDate = "date", ipoDate = "date" }
+est_bytes = 17500
+est_requests = 180
+evidence = "E05-S1 (2026-12-21): limit above 100 is ignored (limit=1000 returned 100 rows). Paged to the end: 175 pages, 17,455 rows, 232 of them duplicate (symbol, delistedDate) pairs; the last page is short. 95.8% of rows are dated 2020 or later; 535 Indian rows (296 NSE, 239 BSE), 2016-03 onwards. Some dates are in the future and one is 1970-01-01"
+
+[datasets.symbol_changes]
+path = "symbol-change"
+markets = ["GLOBAL"]
+params = { limit = 20000 }
+row_cap = 20000
+required_fields = ["date", "oldSymbol", "newSymbol"]
+field_types = { date = "date", oldSymbol = "string", newSymbol = "string" }
+est_bytes = 760000
+evidence = "E05-S1 (2026-12-21): the default is 100 rows; limit is honoured - limit=20000 returned the whole list, 5,704 rows (757 KB), dated 1998-01 to 2026-12 plus one 1969-12-31 placeholder. A response of 20,000 rows would be flagged incomplete. Indian rows: 26, all from 2026-02 onwards - no Indian rename history before that"
+
+[datasets.sp500_constituent]
+path = "sp500-constituent"
+markets = ["US"]
+required_fields = ["symbol"]
+est_bytes = 131000
+evidence = "probe: 503 rows"
+
+[datasets.sp500_constituent_history]
+path = "historical-sp500-constituent"
+markets = ["US"]
+required_fields = ["date", "symbol"]
+field_types = { date = "date", symbol = "string" }
+est_bytes = 457000
+evidence = "probe: 1,534 change rows, 1957-03-04 to 2026-12-04"
+
+# ── prices ───────────────────────────────────────────────────────────────────
+[datasets.eod_full]
+path = "historical-price-eod/full"
+markets = ["IN", "US"]
+scope = ["symbol"]
+paging = "date_window"
+row_cap = 5000
+history_start = 1950-01-01
+required_fields = ["symbol", "date", "open", "high", "low", "close", "volume"]
+field_types = { symbol = "string", date = "date", open = "number", high = "number", low = "number", close = "number", volume = "number" }
+est_bytes = 1080000
+est_requests = 3
+evidence = "probe: 1990-to-today returned the LATEST 5,000 rows only (India from 2006-09, US from 2007-02). Split-adjusted. E05-S1 (2026-12-21): earlier windows return earlier rows - IBM back to 1962-01-02 (so the lower bound is 1950, not 1980), RELIANCE.NS to 1994-11-03, INFY.NS to 1996-01-01, RELIANCE.BO to 1990-01-01"
+
+[datasets.eod_non_split_adjusted]
+path = "historical-price-eod/non-split-adjusted"
+markets = ["IN", "US"]
+scope = ["symbol"]
+paging = "date_window"
+row_cap = 5000
+history_start = 1950-01-01
+required_fields = ["symbol", "date", "adjOpen", "adjHigh", "adjLow", "adjClose", "volume"]
+field_types = { symbol = "string", date = "date", adjOpen = "number", adjHigh = "number", adjLow = "number", adjClose = "number", volume = "number" }
+est_bytes = 820000
+est_requests = 3
+evidence = "probe: same 5,000-row cap. Fields are named adj* although the series is the unadjusted one. NOT raw for RELIANCE (0.923 factor before 2023-07-20)"
+
+[datasets.eod_dividend_adjusted]
+path = "historical-price-eod/dividend-adjusted"
+markets = ["IN", "US"]
+scope = ["symbol"]
+paging = "date_window"
+row_cap = 5000
+history_start = 1950-01-01
+required_fields = ["symbol", "date", "adjOpen", "adjHigh", "adjLow", "adjClose", "volume"]
+field_types = { symbol = "string", date = "date", adjOpen = "number", adjHigh = "number", adjLow = "number", adjClose = "number", volume = "number" }
+est_bytes = 830000
+est_requests = 3
+evidence = "probe: same 5,000-row cap"
+
+[datasets.eod_bulk]
+path = "eod-bulk"
+markets = ["GLOBAL"]
+scope = ["date"]
+content_type = "csv"
+required_fields = ["symbol", "date", "close"]
+cap_bytes = 104857600
+est_bytes = 4600000
+min_interval_s = 300
+evidence = "probe: one date, 26,657 rows, 1.6 MB CSV, uncompressed; 2,447 .NS and 3,222 .BO rows. 2026-12-22: HTTP 429 'Limit Reach. This is a bulk endpoint ...' on the 2nd call 0.2 s after the 1st; paced at one call per 5 minutes (operator-approved). Measured 2026-12-22: ~4.5 MB per date (the 1.6 MB probe figure was a smaller day)"
+
+# ── fundamentals ─────────────────────────────────────────────────────────────
+# limit is sent as 400 (the highest value probed); a response of exactly 400 rows is
+# therefore treated as truncated. The longest history seen was 165 quarterly rows.
+[datasets.income_statement]
+path = "income-statement"
+markets = ["US"]
+scope = ["symbol", "period"]
+params = { limit = 400 }
+row_cap = 400
+required_fields = ["symbol", "date", "reportedCurrency", "filingDate", "acceptedDate"]
+field_types = { symbol = "string", date = "date", reportedCurrency = "string", filingDate = "date", acceptedDate = "datetime" }
+est_bytes = 140000
+evidence = "probe: annual and quarter. India filingDate equals period end (no publication date). US from 1985"
+
+[datasets.balance_sheet_statement]
+path = "balance-sheet-statement"
+markets = ["US"]
+scope = ["symbol", "period"]
+params = { limit = 400 }
+row_cap = 400
+required_fields = ["symbol", "date", "reportedCurrency", "filingDate", "acceptedDate"]
+field_types = { symbol = "string", date = "date", reportedCurrency = "string", filingDate = "date", acceptedDate = "datetime" }
+est_bytes = 200000
+evidence = "probe: annual and quarter"
+
+[datasets.cash_flow_statement]
+path = "cash-flow-statement"
+markets = ["US"]
+scope = ["symbol", "period"]
+params = { limit = 400 }
+row_cap = 400
+required_fields = ["symbol", "date", "reportedCurrency", "filingDate", "acceptedDate"]
+field_types = { symbol = "string", date = "date", reportedCurrency = "string", filingDate = "date", acceptedDate = "datetime" }
+est_bytes = 160000
+evidence = "probe: annual and quarter"
+
+[datasets.financial_statement_full_as_reported]
+path = "financial-statement-full-as-reported"
+markets = ["US"]
+scope = ["symbol", "period"]
+params = { limit = 50 }
+row_cap = 50
+required_fields = ["symbol", "date"]
+est_bytes = 810000
+evidence = "probe: annual, limit=50; US from 2009 (17-18 rows, up to 1.2 MB). No data for Indian symbols. Quarterly not probed"
+
+[datasets.income_statement_bulk]
+path = "income-statement-bulk"
+markets = ["GLOBAL"]
+scope = ["year", "period"]
+content_type = "csv"
+required_fields = ["symbol", "date", "filingDate"]
+cap_bytes = 104857600
+est_bytes = 17800000
+min_interval_s = 300
+evidence = "probe: year=2025, period=FY: 53,044 rows, 18 MB CSV, uncompressed. Balance-sheet and cash-flow bulk were NOT probed and are not listed. Bulk endpoints are rate-limited separately (eod_bulk 429, 2026-12-22): one call per 5 minutes"
+
+# ── corporate actions and calendars ──────────────────────────────────────────
+[datasets.splits]
+path = "splits"
+markets = ["US"]
+scope = ["symbol"]
+required_fields = ["symbol", "date", "numerator", "denominator"]
+field_types = { symbol = "string", date = "date", numerator = "number", denominator = "number" }
+est_bytes = 600
+evidence = "probe: matched our CA ledger 4 of 4; bonus issues appear as splits; no demergers or rights. No row cap observed (max 9 rows)"
+
+[datasets.dividends]
+path = "dividends"
+markets = ["US"]
+scope = ["symbol"]
+required_fields = ["symbol", "date"]
+field_types = { symbol = "string", date = "date", dividend = "number", adjDividend = "number" }
+est_bytes = 32000
+evidence = "probe: RELIANCE from 1996, IBM 227 rows from 1970. No row cap observed"
+
+[datasets.earnings]
+path = "earnings"
+markets = ["US"]
+scope = ["symbol"]
+required_fields = ["symbol", "date"]
+field_types = { symbol = "string", date = "date" }
+est_bytes = 25000
+evidence = "probe: US from 1985 (166 rows); most Indian names only 20 rows from 2022. No row cap observed"
+
+[datasets.splits_calendar]
+path = "splits-calendar"
+markets = ["GLOBAL"]
+scope = ["from", "to"]
+required_fields = ["symbol", "date"]
+est_bytes = 48000
+evidence = "probe: 30-day window, 361 rows. No row cap observed"
+
+[datasets.earnings_calendar]
+path = "earnings-calendar"
+markets = ["GLOBAL"]
+scope = ["from", "to"]
+required_fields = ["symbol", "date"]
+est_bytes = 770000
+evidence = "probe: 30-day window, 3,782 rows. Close to 4,000; a cap is suspected but UNVERIFIED"
+
+[datasets.dividends_calendar]
+path = "dividends-calendar"
+markets = ["GLOBAL"]
+scope = ["from", "to"]
+row_cap = 4000
+required_fields = ["symbol", "date"]
+est_bytes = 1054000
+evidence = "probe: 30-day window returned exactly 4,000 rows - a cap. Use narrower windows"
+
+# ── India twins (2026-12-22, stories E12-S3 and E11-S3) ─────────────────────
+# Same endpoints as above, for .NS / .BO symbols only. They are separate datasets because the
+# registry approves one dataset at a time (ADR-046): Indian statements are RESEARCH_ONLY (no
+# publication dates) and Indian corporate actions are gated by a reconciliation against the
+# detector ledger, while the US datasets above are judged on their own gate reports.
+# `plan` refuses a symbol whose suffix does not match the dataset's market.
+
+[datasets.income_statement_in]
+path = "income-statement"
+markets = ["IN"]
+scope = ["symbol", "period"]
+params = { limit = 400 }
+row_cap = 400
+required_fields = ["symbol", "date", "reportedCurrency", "filingDate", "acceptedDate"]
+field_types = { symbol = "string", date = "date", reportedCurrency = "string", filingDate = "date", acceptedDate = "datetime" }
+est_bytes = 140000
+evidence = "probe: annual and quarter. India filingDate equals period end (no publication date). US from 1985"
+
+[datasets.balance_sheet_statement_in]
+path = "balance-sheet-statement"
+markets = ["IN"]
+scope = ["symbol", "period"]
+params = { limit = 400 }
+row_cap = 400
+required_fields = ["symbol", "date", "reportedCurrency", "filingDate", "acceptedDate"]
+field_types = { symbol = "string", date = "date", reportedCurrency = "string", filingDate = "date", acceptedDate = "datetime" }
+est_bytes = 200000
+evidence = "probe: annual and quarter"
+
+[datasets.cash_flow_statement_in]
+path = "cash-flow-statement"
+markets = ["IN"]
+scope = ["symbol", "period"]
+params = { limit = 400 }
+row_cap = 400
+required_fields = ["symbol", "date", "reportedCurrency", "filingDate", "acceptedDate"]
+field_types = { symbol = "string", date = "date", reportedCurrency = "string", filingDate = "date", acceptedDate = "datetime" }
+est_bytes = 160000
+evidence = "probe: annual and quarter"
+
+[datasets.splits_in]
+path = "splits"
+markets = ["IN"]
+scope = ["symbol"]
+required_fields = ["symbol", "date", "numerator", "denominator"]
+field_types = { symbol = "string", date = "date", numerator = "number", denominator = "number" }
+est_bytes = 600
+evidence = "probe: matched our CA ledger 4 of 4; bonus issues appear as splits; no demergers or rights. No row cap observed (max 9 rows)"
+
+[datasets.dividends_in]
+path = "dividends"
+markets = ["IN"]
+scope = ["symbol"]
+required_fields = ["symbol", "date"]
+field_types = { symbol = "string", date = "date", dividend = "number", adjDividend = "number" }
+est_bytes = 32000
+evidence = "probe: RELIANCE from 1996, IBM 227 rows from 1970. No row cap observed"

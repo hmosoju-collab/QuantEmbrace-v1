@@ -1,0 +1,4542 @@
+{
+ "generated_utc": "2026-12-22T18:31:39+00:00",
+ "rule": {
+  "declared_utc": "2026-12-22T16:25:00Z",
+  "G1": {
+   "return_tolerance": 0.001,
+   "symbol_share": 0.99,
+   "rounding_aware_share": 0.999,
+   "min_common_returns": 250
+  },
+  "G2": {
+   "invalid_ohlc_max_share": 0.0001
+  },
+  "G3": {
+   "closed_day_bars_max_share": 0.0001
+  },
+  "G4": {
+   "missing_sessions_max_share": 0.005,
+   "symbol_list_above": 0.05
+  },
+  "G5": {
+   "days_before": 10,
+   "days_after": 3,
+   "min_share": 0.9
+  }
+ },
+ "inputs": {
+  "eod_full": "quarantine/fmp/dataset=eod_full/ingest_date=2026-12-22",
+  "eod_full_gate": {
+   "verdict": "FAIL",
+   "content_fingerprint": "e8f2e2d4f553360e84a757a4482a7dc2e70d4068f138250195581273c3bd3aff",
+   "errors": 1,
+   "warnings": 2,
+   "rows": 8346318
+  },
+  "eod_dividend_adjusted": "quarantine/fmp/dataset=eod_dividend_adjusted/ingest_date=2026-12-22",
+  "eod_dividend_adjusted_gate": {
+   "verdict": "PASS",
+   "content_fingerprint": "85dae0dd4decae7f394d0a379b75b9e7baaa203303adedba143cc0e983e5bf27",
+   "errors": 0,
+   "warnings": 0,
+   "rows": 1005127
+  },
+  "yahoo_lake": "backtest-data/lake/ohlcv/market=US",
+  "universe": "docs/fmp/evidence/universes/us_universe.txt",
+  "overlap": "docs/fmp/evidence/universes/us_lake.txt",
+  "delisted_companies": "quarantine/fmp/dataset=delisted_companies/ingest_date=2026-12-21",
+  "sp500_constituent_history": "quarantine/fmp/dataset=sp500_constituent_history/ingest_date=2026-12-21"
+ },
+ "fmp_span": [
+  "1962-01-02",
+  "2026-12-22"
+ ],
+ "fmp_rows": 8346318,
+ "fmp_symbols_with_bars": 1191,
+ "G2_integrity": {
+  "pass": false,
+  "rows": 8346318,
+  "duplicate_rows": 55,
+  "duplicate_dates": 22,
+  "duplicate_symbols": [
+   "BNY",
+   "CLL"
+  ],
+  "duplicate_list": [
+   {
+    "symbol": "BNY",
+    "date": "1974-03-05",
+    "bars": 2,
+    "kind": "conflicting",
+    "closes": [
+     1.56,
+     1.57
+    ],
+    "volumes": [
+     0.0,
+     38471.0
+    ]
+   },
+   {
+    "symbol": "CLL",
+    "date": "2025-01-02",
+    "bars": 2,
+    "kind": "conflicting",
+    "closes": [
+     1711.86,
+     1728.15
+    ],
+    "volumes": [
+     0.0
+    ]
+   },
+   {
+    "symbol": "CLL",
+    "date": "2025-01-06",
+    "bars": 2,
+    "kind": "conflicting",
+    "closes": [
+     1721.29,
+     1736.07
+    ],
+    "volumes": [
+     0.0
+    ]
+   },
+   {
+    "symbol": "CLL",
+    "date": "2025-01-07",
+    "bars": 2,
+    "kind": "conflicting",
+    "closes": [
+     1721.29,
+     1723.37
+    ],
+    "volumes": [
+     0.0
+    ]
+   },
+   {
+    "symbol": "CLL",
+    "date": "2025-01-12",
+    "bars": 2,
+    "kind": "identical",
+    "closes": [
+     1704.01
+    ],
+    "volumes": [
+     0.0
+    ]
+   },
+   {
+    "symbol": "CLL",
+    "date": "2025-01-13",
+    "bars": 3,
+    "kind": "conflicting",
+    "closes": [
+     1704.01,
+     1704.72
+    ],
+    "volumes": [
+     0.0
+    ]
+   },
+   {
+    "symbol": "CLL",
+    "date": "2025-01-14",
+    "bars": 3,
+    "kind": "conflicting",
+    "closes": [
+     1704.72,
+     1728.56
+    ],
+    "volumes": [
+     0.0
+    ]
+   },
+   {
+    "symbol": "CLL",
+    "date": "2025-01-15",
+    "bars": 3,
+    "kind": "conflicting",
+    "closes": [
+     1724.45,
+     1728.56
+    ],
+    "volumes": [
+     0.0
+    ]
+   },
+   {
+    "symbol": "CLL",
+    "date": "2025-01-16",
+    "bars": 3,
+    "kind": "conflicting",
+    "closes": [
+     1724.45,
+     1739.82
+    ],
+    "volumes": [
+     0.0
+    ]
+   },
+   {
+    "symbol": "CLL",
+    "date": "2025-01-20",
+    "bars": 2,
+    "kind": "identical",
+    "closes": [
+     1751.7
+    ],
+    "volumes": [
+     0.0
+    ]
+   },
+   {
+    "symbol": "CLL",
+    "date": "2025-01-21",
+    "bars": 3,
+    "kind": "conflicting",
+    "closes": [
+     1751.7,
+     1761.91
+    ],
+    "volumes": [
+     0.0
+    ]
+   },
+   {
+    "symbol": "CLL",
+    "date": "2025-01-22",
+    "bars": 3,
+    "kind": "conflicting",
+    "closes": [
+     1761.91,
+     1770.47
+    ],
+    "volumes": [
+     0.0
+    ]
+   },
+   {
+    "symbol": "CLL",
+    "date": "2025-01-23",
+    "bars": 3,
+    "kind": "conflicting",
+    "closes": [
+     1765.93,
+     1770.47
+    ],
+    "volumes": [
+     0.0
+    ]
+   },
+   {
+    "symbol": "CLL",
+    "date": "2025-01-26",
+    "bars": 2,
+    "kind": "identical",
+    "closes": [
+     1743.85
+    ],
+    "volumes": [
+     0.0
+    ]
+   },
+   {
+    "symbol": "CLL",
+    "date": "2025-01-27",
+    "bars": 3,
+    "kind": "conflicting",
+    "closes": [
+     1743.85,
+     1757.25
+    ],
+    "volumes": [
+     0.0
+    ]
+   },
+   {
+    "symbol": "CLL",
+    "date": "2025-01-28",
+    "bars": 3,
+    "kind": "conflicting",
+    "closes": [
+     1749.46,
+     1757.25
+    ],
+    "volumes": [
+     0.0
+    ]
+   },
+   {
+    "symbol": "CLL",
+    "date": "2025-01-29",
+    "bars": 3,
+    "kind": "conflicting",
+    "closes": [
+     1749.46,
+     1757.33
+    ],
+    "volumes": [
+     0.0
+    ]
+   },
+   {
+    "symbol": "CLL",
+    "date": "2025-01-30",
+    "bars": 3,
+    "kind": "conflicting",
+    "closes": [
+     1749.8,
+     1757.33
+    ],
+    "volumes": [
+     0.0
+    ]
+   },
+   {
+    "symbol": "CLL",
+    "date": "2025-02-03",
+    "bars": 2,
+    "kind": "conflicting",
+    "closes": [
+     1738.58,
+     1748.54
+    ],
+    "volumes": [
+     0.0
+    ]
+   },
+   {
+    "symbol": "CLL",
+    "date": "2025-02-04",
+    "bars": 2,
+    "kind": "conflicting",
+    "closes": [
+     1748.54,
+     1753.98
+    ],
+    "volumes": [
+     0.0
+    ]
+   },
+   {
+    "symbol": "CLL",
+    "date": "2025-02-05",
+    "bars": 2,
+    "kind": "conflicting",
+    "closes": [
+     1753.98,
+     1759.78
+    ],
+    "volumes": [
+     0.0
+    ]
+   },
+   {
+    "symbol": "CLL",
+    "date": "2025-02-06",
+    "bars": 2,
+    "kind": "conflicting",
+    "closes": [
+     1744.78,
+     1759.78
+    ],
+    "volumes": [
+     0.0
+    ]
+   }
+  ],
+  "missing_ohlc_rows": 0,
+  "nonpositive_rows": 0,
+  "nonpositive_symbols": 0,
+  "nonpositive_examples": [],
+  "invalid_ohlc_rows": 4,
+  "invalid_ohlc_share": 4.8e-07,
+  "invalid_ohlc_examples": [
+   "AMI 2000-02-22 O=1.0 H=5.1 L=4.0 C=4.1",
+   "COMS 2009-04-02 O=297292.81 H=230553.59 L=224486.41 C=224486.41",
+   "DIGI 2012-11-15 O=0.03 H=0.02 L=0.02 C=0.02",
+   "SFR 2023-11-07 O=0.03 H=0.02 L=0.02 C=0.02"
+  ],
+  "zero_volume_rows": 75377
+ },
+ "G3_calendar": {
+  "pass": false,
+  "closed_day_rows": 3966,
+  "closed_day_share": 0.00047518,
+  "weekend_rows": 3650,
+  "closed_dates": 197,
+  "closed_dates_list": [
+   "1974-01-06 (153)",
+   "1974-01-13 (152)",
+   "1974-01-20 (154)",
+   "1974-01-27 (152)",
+   "1974-02-03 (152)",
+   "1974-02-10 (151)",
+   "1974-02-18 (154)",
+   "1974-02-24 (153)",
+   "1974-03-03 (150)",
+   "1974-03-10 (150)",
+   "1974-03-17 (151)",
+   "1974-03-24 (151)",
+   "1974-03-31 (153)",
+   "1974-04-07 (148)",
+   "1974-04-14 (153)",
+   "1974-04-21 (148)",
+   "1975-02-23 (150)",
+   "1975-03-02 (151)",
+   "1975-03-09 (152)",
+   "1975-03-16 (153)",
+   "1975-03-23 (151)",
+   "1975-03-30 (153)",
+   "1975-04-06 (149)",
+   "1975-04-13 (153)",
+   "1975-04-20 (154)",
+   "1986-07-04 (1)",
+   "1986-11-27 (1)",
+   "1986-12-25 (1)",
+   "1987-01-01 (1)",
+   "1987-04-17 (1)",
+   "1987-07-03 (1)",
+   "1987-11-26 (1)",
+   "1987-12-25 (1)",
+   "1988-01-01 (1)",
+   "1988-04-01 (1)",
+   "1988-11-24 (1)",
+   "1989-03-24 (1)",
+   "1989-07-04 (1)",
+   "1989-11-23 (1)",
+   "1990-04-13 (1)"
+  ],
+  "closed_rows_examples": [
+   "AA 1975-04-20",
+   "AA 1975-04-13",
+   "AA 1975-04-06",
+   "AA 1975-03-30",
+   "AA 1975-03-23",
+   "AA 1975-03-16",
+   "AA 1975-03-09",
+   "AA 1975-03-02",
+   "AA 1975-02-23",
+   "AA 1974-04-21",
+   "AA 1974-04-14",
+   "AA 1974-04-07",
+   "AA 1974-03-31",
+   "AA 1974-03-24",
+   "AA 1974-03-17",
+   "AA 1974-03-10",
+   "AA 1974-03-03",
+   "AA 1974-02-24",
+   "AA 1974-02-18",
+   "AA 1974-02-10",
+   "AA 1974-02-03",
+   "AA 1974-01-27",
+   "AA 1974-01-20",
+   "AA 1974-01-13",
+   "AA 1974-01-06",
+   "ADI 1975-04-20",
+   "ADI 1975-04-13",
+   "ADI 1975-04-06",
+   "ADI 1975-03-30",
+   "ADI 1975-03-23",
+   "ADI 1975-03-16",
+   "ADI 1975-03-09",
+   "ADI 1975-03-02",
+   "ADI 1975-02-23",
+   "ADI 1974-04-21",
+   "ADI 1974-04-14",
+   "ADI 1974-04-07",
+   "ADI 1974-03-31",
+   "ADI 1974-03-24",
+   "ADI 1974-03-17"
+  ]
+ },
+ "G4_missing_sessions": {
+  "pass": false,
+  "expected_symbol_sessions": 8413106,
+  "missing_symbol_sessions": 70784,
+  "missing_share": 0.008414,
+  "symbols_above_5pct": 51,
+  "symbols_above_5pct_list": [
+   "BU 2473/2497 (99.0%)",
+   "MER 1511/1742 (86.7%)",
+   "RMG 2437/3256 (74.8%)",
+   "HCR 2878/4238 (67.9%)",
+   "AXO 2777/4419 (62.8%)",
+   "TSG 2602/4191 (62.1%)",
+   "SPK 170/355 (47.9%)",
+   "PSY 2130/4779 (44.6%)",
+   "NES 820/1893 (43.3%)",
+   "EP 3280/8231 (39.8%)",
+   "GSX 1538/4132 (37.2%)",
+   "SPLS 2146/5859 (36.6%)",
+   "AT 2010/5859 (34.3%)",
+   "ANV 995/3650 (27.3%)",
+   "LNG 3208/11980 (26.8%)",
+   "ESM 117/468 (25.0%)",
+   "BUR 710/2950 (24.1%)",
+   "UN 1404/5859 (24.0%)",
+   "FERG 1406/5906 (23.8%)",
+   "CTX 948/4188 (22.6%)",
+   "MON 94/450 (20.9%)",
+   "DEC 424/2053 (20.7%)",
+   "COX 306/1555 (19.7%)",
+   "CHIR 317/1634 (19.4%)",
+   "BVSN 746/4201 (17.8%)",
+   "FRO 1213/8325 (14.6%)",
+   "JJN 618/4436 (13.9%)",
+   "CPWR 662/5044 (13.1%)",
+   "SOV 552/4547 (12.1%)",
+   "EVY 816/6897 (11.8%)",
+   "PET 128/1116 (11.5%)",
+   "SMI 584/5354 (10.9%)",
+   "FLM 423/4209 (10.0%)",
+   "RCA 321/3393 (9.5%)",
+   "BRY 191/2118 (9.0%)",
+   "RGI 422/4696 (9.0%)",
+   "TEX 1170/13392 (8.7%)",
+   "N 286/3314 (8.6%)",
+   "DTV 311/3912 (7.9%)",
+   "DIGI 330/4178 (7.9%)"
+  ],
+  "symbols_with_a_run_of_20_or_more_missing_sessions": 65,
+  "long_runs_examples": [
+   "AGN (62 sessions)",
+   "AMCC (20 sessions)",
+   "ANDV (30 sessions)",
+   "ANSS (340 sessions)",
+   "ANV (983 sessions)",
+   "AT (1337 sessions)",
+   "AVY (745 sessions)",
+   "AXO (2744 sessions)",
+   "BFI (82 sessions)",
+   "BK (229 sessions)",
+   "BNY (229 sessions)",
+   "BRY (34 sessions)",
+   "BU (2285 sessions)",
+   "BUR (109 sessions)",
+   "BVSN (675 sessions)",
+   "CCE (121 sessions)",
+   "CHIR (317 sessions)",
+   "CIT (26 sessions)",
+   "COX (66 sessions)",
+   "CPWR (632 sessions)",
+   "CTC (237 sessions)",
+   "CTX (661 sessions)",
+   "DDS (201 sessions)",
+   "DEC (77 sessions)",
+   "DIGI (122 sessions)",
+   "DTV (306 sessions)",
+   "EP (25 sessions)",
+   "ETFC (20 sessions)",
+   "EVY (788 sessions)",
+   "FERG (58 sessions)",
+   "FLM (421 sessions)",
+   "FRO (47 sessions)",
+   "GSK (50 sessions)",
+   "GSX (1538 sessions)",
+   "HCR (2878 sessions)",
+   "JJN (503 sessions)",
+   "LNG (3125 sessions)",
+   "MER (1510 sessions)",
+   "MXIM (257 sessions)",
+   "N (273 sessions)"
+  ]
+ },
+ "derived_calendar": {
+  "rule": "a date is an observed session when >= 50% of symbols listed then have a bar",
+  "compared_from": "1990-01-02",
+  "xnys_sessions_not_observed": 0,
+  "xnys_sessions_not_observed_list": [],
+  "observed_sessions_not_in_xnys": 0,
+  "observed_not_in_xnys_list": []
+ },
+ "G1_agreement": {
+  "pass": false,
+  "symbols_compared": 97,
+  "symbols_judged": 97,
+  "symbols_pass_strict": 86,
+  "symbols_pass_only_rounding_aware": 9,
+  "symbols_fail": [
+   "GLD",
+   "IWM"
+  ],
+  "symbols_not_judged": [],
+  "pooled_returns": 515225,
+  "pooled_within_10bps": 0.991687,
+  "abs_diff_quantiles": {
+   "p50": 3.389002922737916e-08,
+   "p90": 0.0001255538176582416,
+   "p99": 0.0008520109983663841,
+   "p999": 0.0035400599472149748,
+   "max": 0.15003921031154477
+  },
+  "returns_where_rounding_bound_exceeds_10bps": 0.037886,
+  "per_symbol": [
+   {
+    "symbol": "AAPL",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.89891,
+    "within_10bps_plus_rounding": 0.99963,
+    "level_within_0_1pct": 0.928862,
+    "pass": false,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2005-07-07: fmp +0.00000 lake +0.00642",
+     "2005-06-06: fmp -0.01460 lake -0.00837",
+     "2005-07-15: fmp +0.01370 lake +0.01963"
+    ]
+   },
+   {
+    "symbol": "ABBV",
+    "common_returns": 3398,
+    "judged": true,
+    "within_10bps": 1.0,
+    "within_10bps_plus_rounding": 1.0,
+    "level_within_0_1pct": 1.0,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2013-01-02",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2026-02-12: fmp +0.03030 lake +0.02992",
+     "2025-08-11: fmp +0.00328 lake +0.00298",
+     "2025-08-12: fmp -0.00030 lake +0.00000"
+    ]
+   },
+   {
+    "symbol": "ABT",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.999815,
+    "within_10bps_plus_rounding": 0.999815,
+    "level_within_0_1pct": 0.628049,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2013-01-02: fmp +0.02265 lake +0.01983",
+     "2006-02-27: fmp +0.01094 lake +0.01138",
+     "2023-01-24: fmp -0.01342 lake -0.01298"
+    ]
+   },
+   {
+    "symbol": "ACN",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 1.0,
+    "within_10bps_plus_rounding": 1.0,
+    "level_within_0_1pct": 1.0,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2026-02-12: fmp -0.03662 lake -0.03637",
+     "2026-02-11: fmp -0.04305 lake -0.04330",
+     "2026-01-15: fmp -0.00246 lake -0.00267"
+    ]
+   },
+   {
+    "symbol": "ADBE",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.998706,
+    "within_10bps_plus_rounding": 0.998706,
+    "level_within_0_1pct": 0.999261,
+    "pass": true,
+    "pass_rounding_aware": false,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2007-03-12: fmp +0.00842 lake +0.01200",
+     "2008-01-24: fmp +0.00493 lake +0.00844",
+     "2007-03-13: fmp -0.02152 lake -0.02497"
+    ]
+   },
+   {
+    "symbol": "ADP",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.999076,
+    "within_10bps_plus_rounding": 0.999076,
+    "level_within_0_1pct": 0.895602,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2008-01-31: fmp +0.02109 lake +0.02864",
+     "2008-02-01: fmp -0.00792 lake -0.01503",
+     "2007-04-02: fmp +0.04824 lake +0.04232"
+    ]
+   },
+   {
+    "symbol": "AMAT",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.99963,
+    "within_10bps_plus_rounding": 0.99963,
+    "level_within_0_1pct": 0.999815,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2005-06-02: fmp +0.01261 lake +0.01444",
+     "2005-06-01: fmp +0.01401 lake +0.01218",
+     "2010-11-29: fmp -0.00159 lake -0.00080"
+    ]
+   },
+   {
+    "symbol": "AMD",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.996489,
+    "within_10bps_plus_rounding": 0.998891,
+    "level_within_0_1pct": 0.997967,
+    "pass": true,
+    "pass_rounding_aware": false,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2006-01-19: fmp +0.11268 lake +0.08726",
+     "2006-01-18: fmp +0.01552 lake +0.03926",
+     "2015-01-02: fmp +0.00749 lake +0.00000"
+    ]
+   },
+   {
+    "symbol": "AMGN",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.99963,
+    "within_10bps_plus_rounding": 1.0,
+    "level_within_0_1pct": 0.999815,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2008-01-23: fmp -0.01540 lake -0.01432",
+     "2008-01-22: fmp -0.04215 lake -0.04320",
+     "2011-09-12: fmp +0.00019 lake +0.00037"
+    ]
+   },
+   {
+    "symbol": "AMZN",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.882462,
+    "within_10bps_plus_rounding": 1.0,
+    "level_within_0_1pct": 0.902624,
+    "pass": false,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2006-08-02: fmp -0.01515 lake -0.00874",
+     "2006-08-01: fmp -0.01493 lake -0.02120",
+     "2006-08-18: fmp +0.00690 lake +0.00103"
+    ]
+   },
+   {
+    "symbol": "AVGO",
+    "common_returns": 4255,
+    "judged": true,
+    "within_10bps": 0.874266,
+    "within_10bps_plus_rounding": 1.0,
+    "level_within_0_1pct": 0.905075,
+    "pass": false,
+    "pass_rounding_aware": true,
+    "first_common": "2009-08-06",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2009-10-27: fmp -0.01899 lake -0.02462",
+     "2009-10-26: fmp -0.01863 lake -0.01308",
+     "2009-10-12: fmp +0.00000 lake +0.00554"
+    ]
+   },
+   {
+    "symbol": "AXP",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.999446,
+    "within_10bps_plus_rounding": 0.999446,
+    "level_within_0_1pct": 0.964893,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2005-10-03: fmp +0.00000 lake +0.00940",
+     "2010-11-29: fmp +0.02169 lake +0.02508",
+     "2010-11-26: fmp -0.01372 lake -0.01698"
+    ]
+   },
+   {
+    "symbol": "BA",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.998337,
+    "within_10bps_plus_rounding": 0.998337,
+    "level_within_0_1pct": 0.999076,
+    "pass": true,
+    "pass_rounding_aware": false,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2008-10-29: fmp +0.01469 lake +0.01820",
+     "2008-10-28: fmp +0.15699 lake +0.15463",
+     "2010-11-29: fmp -0.00847 lake -0.00679"
+    ]
+   },
+   {
+    "symbol": "BAC",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.99963,
+    "within_10bps_plus_rounding": 1.0,
+    "level_within_0_1pct": 0.999815,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2010-11-29: fmp +0.01526 lake +0.01709",
+     "2010-11-26: fmp -0.01241 lake -0.01418",
+     "2013-09-18: fmp +0.01168 lake +0.01100"
+    ]
+   },
+   {
+    "symbol": "BKNG",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.917206,
+    "within_10bps_plus_rounding": 1.0,
+    "level_within_0_1pct": 0.935144,
+    "pass": false,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2006-07-31: fmp +0.00000 lake -0.00812",
+     "2006-07-28: fmp +0.01887 lake +0.02690",
+     "2006-04-06: fmp +0.01000 lake +0.00199"
+    ]
+   },
+   {
+    "symbol": "BLK",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 1.0,
+    "within_10bps_plus_rounding": 1.0,
+    "level_within_0_1pct": 1.0,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2023-01-24: fmp +0.00500 lake +0.00541",
+     "2023-01-25: fmp -0.00068 lake -0.00109",
+     "2026-05-06: fmp +0.02358 lake +0.02351"
+    ]
+   },
+   {
+    "symbol": "BMY",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 1.0,
+    "within_10bps_plus_rounding": 1.0,
+    "level_within_0_1pct": 1.0,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2010-11-26: fmp -0.00351 lake -0.00390",
+     "2010-11-29: fmp -0.00548 lake -0.00509",
+     "2025-01-27: fmp +0.01592 lake +0.01559"
+    ]
+   },
+   {
+    "symbol": "BRK-B",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 1.0,
+    "within_10bps_plus_rounding": 1.0,
+    "level_within_0_1pct": 1.0,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2025-12-22: fmp +0.01052 lake +0.01096",
+     "2025-12-23: fmp +0.00156 lake +0.00112",
+     "2024-07-05: fmp +0.01352 lake +0.01331"
+    ]
+   },
+   {
+    "symbol": "CAT",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 1.0,
+    "within_10bps_plus_rounding": 1.0,
+    "level_within_0_1pct": 1.0,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2026-05-06: fmp +0.02438 lake +0.02470",
+     "2026-05-07: fmp -0.03340 lake -0.03370",
+     "2005-04-04: fmp +0.00089 lake +0.00067"
+    ]
+   },
+   {
+    "symbol": "CB",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.99963,
+    "within_10bps_plus_rounding": 0.99963,
+    "level_within_0_1pct": 0.999815,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2016-01-19: fmp +0.01362 lake -0.00135",
+     "2016-01-15: fmp -0.01477 lake +0.00000",
+     "2019-02-04: fmp +0.00270 lake +0.00270"
+    ]
+   },
+   {
+    "symbol": "COST",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.99963,
+    "within_10bps_plus_rounding": 0.99963,
+    "level_within_0_1pct": 0.999815,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2008-01-23: fmp +0.03860 lake +0.03735",
+     "2008-01-22: fmp +0.02371 lake +0.02495",
+     "2005-11-07: fmp +0.00998 lake +0.01080"
+    ]
+   },
+   {
+    "symbol": "CRM",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.98041,
+    "within_10bps_plus_rounding": 1.0,
+    "level_within_0_1pct": 0.992794,
+    "pass": false,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2005-01-31: fmp +0.01484 lake +0.01783",
+     "2005-01-28: fmp -0.00882 lake -0.01175",
+     "2005-02-02: fmp -0.02632 lake -0.02920"
+    ]
+   },
+   {
+    "symbol": "CSCO",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.999261,
+    "within_10bps_plus_rounding": 0.999261,
+    "level_within_0_1pct": 0.99963,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2008-01-23: fmp +0.02605 lake +0.02342",
+     "2010-11-26: fmp +0.00411 lake +0.00154",
+     "2010-11-29: fmp -0.00512 lake -0.00257"
+    ]
+   },
+   {
+    "symbol": "CVX",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 1.0,
+    "within_10bps_plus_rounding": 1.0,
+    "level_within_0_1pct": 1.0,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2010-11-29: fmp -0.00512 lake -0.00439",
+     "2010-11-26: fmp -0.00989 lake -0.01061",
+     "2012-10-18: fmp -0.00451 lake -0.00460"
+    ]
+   },
+   {
+    "symbol": "DE",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 1.0,
+    "within_10bps_plus_rounding": 1.0,
+    "level_within_0_1pct": 1.0,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2005-05-16: fmp +0.00134 lake +0.00168",
+     "2005-05-13: fmp -0.01322 lake -0.01355",
+     "2005-05-18: fmp +0.02730 lake +0.02697"
+    ]
+   },
+   {
+    "symbol": "DIA",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.99963,
+    "within_10bps_plus_rounding": 0.99963,
+    "level_within_0_1pct": 0.999815,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2010-11-29: fmp -0.00243 lake +0.00009",
+     "2010-11-26: fmp -0.00831 lake -0.01082",
+     "2016-06-27: fmp -0.01473 lake -0.01394"
+    ]
+   },
+   {
+    "symbol": "DIS",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.999815,
+    "within_10bps_plus_rounding": 0.999815,
+    "level_within_0_1pct": 0.886548,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2007-06-13: fmp -0.00299 lake +0.00885",
+     "2005-12-12: fmp -0.00119 lake -0.00159",
+     "2005-12-09: fmp +0.00520 lake +0.00559"
+    ]
+   },
+   {
+    "symbol": "EEM",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.993162,
+    "within_10bps_plus_rounding": 0.994641,
+    "level_within_0_1pct": 0.996674,
+    "pass": true,
+    "pass_rounding_aware": false,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2007-12-12: fmp -0.01497 lake +0.03001",
+     "2007-12-11: fmp +0.00131 lake -0.04235",
+     "2007-02-28: fmp +0.01696 lake +0.02502"
+    ]
+   },
+   {
+    "symbol": "EFA",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.998337,
+    "within_10bps_plus_rounding": 0.999261,
+    "level_within_0_1pct": 0.999261,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2006-09-05: fmp +0.00382 lake +0.00529",
+     "2006-09-06: fmp -0.01536 lake -0.01680",
+     "2006-09-27: fmp +0.00759 lake +0.00639"
+    ]
+   },
+   {
+    "symbol": "GE",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.999261,
+    "within_10bps_plus_rounding": 0.999261,
+    "level_within_0_1pct": 0.182742,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2007-02-14: fmp +0.01677 lake +0.01957",
+     "2007-02-15: fmp -0.00632 lake -0.00905",
+     "2010-11-29: fmp +0.00884 lake +0.01076"
+    ]
+   },
+   {
+    "symbol": "GLD",
+    "common_returns": 5288,
+    "judged": true,
+    "within_10bps": 0.983737,
+    "within_10bps_plus_rounding": 0.984304,
+    "level_within_0_1pct": 0.98979,
+    "pass": false,
+    "pass_rounding_aware": false,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2006-01-19: fmp +0.01981 lake +0.02811",
+     "2006-01-18: fmp -0.01357 lake -0.02153",
+     "2008-08-13: fmp +0.00655 lake +0.01292"
+    ]
+   },
+   {
+    "symbol": "GOOGL",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.991129,
+    "within_10bps_plus_rounding": 0.999446,
+    "level_within_0_1pct": 0.999076,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2005-09-14: fmp -0.03077 lake -0.02785",
+     "2005-06-01: fmp +0.03602 lake +0.03870",
+     "2005-09-15: fmp +0.00132 lake -0.00125"
+    ]
+   },
+   {
+    "symbol": "GS",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.99963,
+    "within_10bps_plus_rounding": 0.99963,
+    "level_within_0_1pct": 0.999815,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2007-02-28: fmp +0.00996 lake +0.02934",
+     "2007-02-27: fmp -0.06654 lake -0.08411",
+     "2025-04-24: fmp +0.03059 lake +0.03034"
+    ]
+   },
+   {
+    "symbol": "HD",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 1.0,
+    "within_10bps_plus_rounding": 1.0,
+    "level_within_0_1pct": 1.0,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2016-01-05: fmp -0.00488 lake -0.00488",
+     "2017-01-13: fmp -0.00022 lake -0.00022",
+     "2016-08-12: fmp -0.00343 lake -0.00343"
+    ]
+   },
+   {
+    "symbol": "HON",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 1.0,
+    "within_10bps_plus_rounding": 1.0,
+    "level_within_0_1pct": 1.0,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2008-12-10: fmp +0.04408 lake +0.04444",
+     "2009-03-12: fmp +0.02548 lake +0.02513",
+     "2008-10-24: fmp -0.05988 lake -0.05956"
+    ]
+   },
+   {
+    "symbol": "HYG",
+    "common_returns": 4841,
+    "judged": true,
+    "within_10bps": 0.999587,
+    "within_10bps_plus_rounding": 1.0,
+    "level_within_0_1pct": 0.999793,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2007-04-11",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2017-03-20: fmp -0.00092 lake -0.00195",
+     "2017-03-21: fmp -0.00816 lake -0.00713",
+     "2010-11-29: fmp +0.00316 lake +0.00260"
+    ]
+   },
+   {
+    "symbol": "IBM",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 1.0,
+    "within_10bps_plus_rounding": 1.0,
+    "level_within_0_1pct": 1.0,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2006-07-14: fmp -0.00916 lake -0.00902",
+     "2005-08-12: fmp -0.00557 lake -0.00569",
+     "2008-12-05: fmp +0.04079 lake +0.04068"
+    ]
+   },
+   {
+    "symbol": "IEF",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.998891,
+    "within_10bps_plus_rounding": 0.998891,
+    "level_within_0_1pct": 0.999446,
+    "pass": true,
+    "pass_rounding_aware": false,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2006-10-09: fmp +0.00254 lake +0.00121",
+     "2006-10-10: fmp -0.00737 lake -0.00605",
+     "2007-11-14: fmp +0.00199 lake +0.00070"
+    ]
+   },
+   {
+    "symbol": "INTC",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.998522,
+    "within_10bps_plus_rounding": 0.998891,
+    "level_within_0_1pct": 0.999261,
+    "pass": true,
+    "pass_rounding_aware": false,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2007-11-13: fmp +0.03361 lake +0.03035",
+     "2007-11-12: fmp +0.00557 lake +0.00875",
+     "2005-11-17: fmp +0.00965 lake +0.00803"
+    ]
+   },
+   {
+    "symbol": "INTU",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.99963,
+    "within_10bps_plus_rounding": 0.99963,
+    "level_within_0_1pct": 0.999815,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2008-01-23: fmp +0.01867 lake +0.01656",
+     "2008-01-22: fmp -0.05459 lake -0.05263",
+     "2020-01-22: fmp +0.01933 lake +0.01849"
+    ]
+   },
+   {
+    "symbol": "IWM",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.986509,
+    "within_10bps_plus_rounding": 0.989281,
+    "level_within_0_1pct": 0.992794,
+    "pass": false,
+    "pass_rounding_aware": false,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2007-07-10: fmp -0.02951 lake -0.01641",
+     "2007-07-09: fmp +0.01108 lake -0.00094",
+     "2007-03-08: fmp +0.01351 lake +0.00754"
+    ]
+   },
+   {
+    "symbol": "JNJ",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.999261,
+    "within_10bps_plus_rounding": 0.999261,
+    "level_within_0_1pct": 0.99963,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2010-11-29: fmp -0.00833 lake -0.00626",
+     "2010-11-26: fmp -0.01359 lake -0.01564",
+     "2006-07-26: fmp +0.00242 lake +0.00081"
+    ]
+   },
+   {
+    "symbol": "JPM",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.999261,
+    "within_10bps_plus_rounding": 0.999261,
+    "level_within_0_1pct": 0.99963,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2007-07-19: fmp -0.00246 lake -0.00532",
+     "2007-07-18: fmp -0.02364 lake -0.02083",
+     "2010-11-29: fmp +0.00851 lake +0.01093"
+    ]
+   },
+   {
+    "symbol": "KO",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.99963,
+    "within_10bps_plus_rounding": 1.0,
+    "level_within_0_1pct": 0.999815,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2010-11-26: fmp -0.00650 lake -0.00774",
+     "2010-11-29: fmp -0.01246 lake -0.01123",
+     "2009-03-04: fmp +0.02266 lake +0.02318"
+    ]
+   },
+   {
+    "symbol": "LIN",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 1.0,
+    "within_10bps_plus_rounding": 1.0,
+    "level_within_0_1pct": 1.0,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2014-08-21: fmp +0.00790 lake +0.00790",
+     "2014-02-20: fmp -0.00062 lake -0.00062",
+     "2022-09-19: fmp +0.00628 lake +0.00628"
+    ]
+   },
+   {
+    "symbol": "LMT",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 1.0,
+    "within_10bps_plus_rounding": 1.0,
+    "level_within_0_1pct": 1.0,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2024-10-21: fmp +0.00485 lake +0.00458",
+     "2024-10-22: fmp -0.06149 lake -0.06123",
+     "2026-04-27: fmp -0.00035 lake -0.00019"
+    ]
+   },
+   {
+    "symbol": "LOW",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 1.0,
+    "within_10bps_plus_rounding": 1.0,
+    "level_within_0_1pct": 1.0,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2025-08-13: fmp +0.04639 lake +0.04680",
+     "2025-08-14: fmp -0.01241 lake -0.01280",
+     "2005-01-25: fmp +0.00980 lake +0.01017"
+    ]
+   },
+   {
+    "symbol": "LQD",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.999261,
+    "within_10bps_plus_rounding": 0.99963,
+    "level_within_0_1pct": 0.99963,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2006-10-12: fmp +0.00095 lake +0.00237",
+     "2006-10-11: fmp -0.00085 lake -0.00227",
+     "2006-09-25: fmp +0.00047 lake +0.00149"
+    ]
+   },
+   {
+    "symbol": "MA",
+    "common_returns": 5060,
+    "judged": true,
+    "within_10bps": 0.996443,
+    "within_10bps_plus_rounding": 1.0,
+    "level_within_0_1pct": 0.998419,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2006-05-25",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2006-06-15: fmp +0.01996 lake +0.01840",
+     "2006-07-13: fmp -0.01974 lake -0.01822",
+     "2006-06-16: fmp -0.02174 lake -0.02024"
+    ]
+   },
+   {
+    "symbol": "MCD",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.99963,
+    "within_10bps_plus_rounding": 0.99963,
+    "level_within_0_1pct": 0.999815,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2010-11-29: fmp -0.00698 lake -0.00357",
+     "2010-11-26: fmp -0.00843 lake -0.01183",
+     "2024-11-08: fmp +0.01418 lake +0.01463"
+    ]
+   },
+   {
+    "symbol": "MDT",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 1.0,
+    "within_10bps_plus_rounding": 1.0,
+    "level_within_0_1pct": 1.0,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2025-04-24: fmp +0.00693 lake +0.00657",
+     "2025-04-23: fmp +0.00420 lake +0.00456",
+     "2026-06-25: fmp +0.00474 lake +0.00487"
+    ]
+   },
+   {
+    "symbol": "META",
+    "common_returns": 3553,
+    "judged": true,
+    "within_10bps": 0.999437,
+    "within_10bps_plus_rounding": 0.999437,
+    "level_within_0_1pct": 0.999719,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2012-05-18",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2016-07-06: fmp +0.02368 lake +0.02189",
+     "2016-07-05: fmp -0.00166 lake +0.00009",
+     "2013-10-16: fmp +0.03293 lake +0.03313"
+    ]
+   },
+   {
+    "symbol": "MRK",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.998522,
+    "within_10bps_plus_rounding": 0.998522,
+    "level_within_0_1pct": 0.999076,
+    "pass": true,
+    "pass_rounding_aware": false,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2008-01-31: fmp -0.01258 lake -0.00108",
+     "2008-01-30: fmp -0.02752 lake -0.03874",
+     "2019-08-13: fmp +0.00404 lake +0.01247"
+    ]
+   },
+   {
+    "symbol": "MS",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.999446,
+    "within_10bps_plus_rounding": 0.999446,
+    "level_within_0_1pct": 0.883962,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2007-07-02: fmp +0.00042 lake -0.14962",
+     "2010-11-29: fmp +0.00728 lake +0.00891",
+     "2010-11-26: fmp -0.01630 lake -0.01789"
+    ]
+   },
+   {
+    "symbol": "MSFT",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.998891,
+    "within_10bps_plus_rounding": 0.999261,
+    "level_within_0_1pct": 0.999446,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2007-08-10: fmp -0.00726 lake -0.02014",
+     "2007-08-09: fmp -0.03600 lake -0.02333",
+     "2010-11-29: fmp -0.00118 lake +0.00238"
+    ]
+   },
+   {
+    "symbol": "NEE",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.999076,
+    "within_10bps_plus_rounding": 1.0,
+    "level_within_0_1pct": 1.0,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2005-02-03: fmp +0.00613 lake +0.00716",
+     "2006-04-13: fmp -0.00714 lake -0.00815",
+     "2006-05-04: fmp -0.00305 lake -0.00203"
+    ]
+   },
+   {
+    "symbol": "NFLX",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.899464,
+    "within_10bps_plus_rounding": 0.999815,
+    "level_within_0_1pct": 0.919254,
+    "pass": false,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2012-05-11: fmp +0.07767 lake +0.06849",
+     "2012-05-04: fmp -0.04587 lake -0.03725",
+     "2011-10-26: fmp +0.01802 lake +0.02624"
+    ]
+   },
+   {
+    "symbol": "NVDA",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.934947,
+    "within_10bps_plus_rounding": 1.0,
+    "level_within_0_1pct": 0.960089,
+    "pass": false,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2016-06-10: fmp -0.01695 lake -0.02491",
+     "2016-05-17: fmp +0.00952 lake +0.00213",
+     "2016-05-18: fmp +0.01887 lake +0.02554"
+    ]
+   },
+   {
+    "symbol": "ORCL",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.99963,
+    "within_10bps_plus_rounding": 0.99963,
+    "level_within_0_1pct": 0.999815,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2012-04-13: fmp -0.00697 lake -0.00488",
+     "2012-04-16: fmp +0.00456 lake +0.00280",
+     "2010-12-13: fmp +0.01536 lake +0.01603"
+    ]
+   },
+   {
+    "symbol": "PEP",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.99963,
+    "within_10bps_plus_rounding": 0.99963,
+    "level_within_0_1pct": 0.999815,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2010-11-29: fmp +0.00047 lake +0.00172",
+     "2010-11-26: fmp -0.00544 lake -0.00668",
+     "2011-03-29: fmp -0.00280 lake -0.00280"
+    ]
+   },
+   {
+    "symbol": "PFE",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.99963,
+    "within_10bps_plus_rounding": 0.99963,
+    "level_within_0_1pct": 0.899852,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2010-11-26: fmp -0.00695 lake -0.01198",
+     "2010-11-29: fmp -0.00064 lake +0.00425",
+     "2020-11-17: fmp +0.01837 lake +0.01758"
+    ]
+   },
+   {
+    "symbol": "PG",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 1.0,
+    "within_10bps_plus_rounding": 1.0,
+    "level_within_0_1pct": 1.0,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2012-06-06: fmp +0.01046 lake +0.01030",
+     "2012-06-05: fmp -0.00391 lake -0.00375",
+     "2011-12-05: fmp +0.00278 lake +0.00278"
+    ]
+   },
+   {
+    "symbol": "PGR",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 1.0,
+    "within_10bps_plus_rounding": 1.0,
+    "level_within_0_1pct": 1.0,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2005-01-28: fmp +0.00048 lake +0.00097",
+     "2005-03-14: fmp +0.02259 lake +0.02214",
+     "2005-04-08: fmp -0.00266 lake -0.00222"
+    ]
+   },
+   {
+    "symbol": "PM",
+    "common_returns": 4606,
+    "judged": true,
+    "within_10bps": 1.0,
+    "within_10bps_plus_rounding": 1.0,
+    "level_within_0_1pct": 1.0,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2008-03-17",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2025-12-30: fmp +0.00019 lake +0.00006",
+     "2025-12-31: fmp -0.00969 lake -0.00957",
+     "2025-08-11: fmp +0.00088 lake +0.00082"
+    ]
+   },
+   {
+    "symbol": "QCOM",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.99963,
+    "within_10bps_plus_rounding": 0.99963,
+    "level_within_0_1pct": 0.999815,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2005-06-01: fmp +0.02388 lake +0.02227",
+     "2005-06-02: fmp +0.00236 lake +0.00394",
+     "2010-11-26: fmp -0.00707 lake -0.00770"
+    ]
+   },
+   {
+    "symbol": "QQQ",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.998706,
+    "within_10bps_plus_rounding": 0.998891,
+    "level_within_0_1pct": 0.999261,
+    "pass": true,
+    "pass_rounding_aware": false,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2007-05-02: fmp +0.00672 lake +0.01089",
+     "2007-05-01: fmp +0.00326 lake -0.00087",
+     "2010-11-29: fmp -0.00453 lake -0.00076"
+    ]
+   },
+   {
+    "symbol": "RTX",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.999815,
+    "within_10bps_plus_rounding": 0.999815,
+    "level_within_0_1pct": 0.29065,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2020-04-03: fmp -0.01577 lake -0.07756",
+     "2009-03-30: fmp -0.04194 lake -0.04227",
+     "2005-06-14: fmp +0.00386 lake +0.00417"
+    ]
+   },
+   {
+    "symbol": "SCHW",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 1.0,
+    "within_10bps_plus_rounding": 1.0,
+    "level_within_0_1pct": 1.0,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2025-04-24: fmp +0.02005 lake +0.01965",
+     "2025-04-23: fmp +0.01619 lake +0.01658",
+     "2006-08-04: fmp +0.01060 lake +0.01060"
+    ]
+   },
+   {
+    "symbol": "SHY",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.998891,
+    "within_10bps_plus_rounding": 0.998891,
+    "level_within_0_1pct": 0.999446,
+    "pass": true,
+    "pass_rounding_aware": false,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2007-09-10: fmp -0.00148 lake +0.00037",
+     "2007-08-31: fmp +0.00160 lake +0.00000",
+     "2007-09-19: fmp +0.00160 lake +0.00000"
+    ]
+   },
+   {
+    "symbol": "SLV",
+    "common_returns": 5079,
+    "judged": true,
+    "within_10bps": 0.999606,
+    "within_10bps_plus_rounding": 0.999606,
+    "level_within_0_1pct": 0.999803,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2006-04-28",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2010-11-29: fmp +0.01375 lake +0.01607",
+     "2010-11-26: fmp -0.02784 lake -0.03007",
+     "2006-09-26: fmp +0.01797 lake +0.01698"
+    ]
+   },
+   {
+    "symbol": "SPGI",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 1.0,
+    "within_10bps_plus_rounding": 1.0,
+    "level_within_0_1pct": 1.0,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2009-03-05: fmp -0.04941 lake -0.04992",
+     "2009-01-23: fmp -0.01789 lake -0.01742",
+     "2009-03-24: fmp +0.07761 lake +0.07718"
+    ]
+   },
+   {
+    "symbol": "SPY",
+    "common_returns": 5288,
+    "judged": true,
+    "within_10bps": 1.0,
+    "within_10bps_plus_rounding": 1.0,
+    "level_within_0_1pct": 1.0,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2024-03-13: fmp -0.00157 lake -0.00157",
+     "2008-08-14: fmp +0.00754 lake +0.00754",
+     "2008-02-08: fmp -0.00642 lake -0.00642"
+    ]
+   },
+   {
+    "symbol": "SYK",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 1.0,
+    "within_10bps_plus_rounding": 1.0,
+    "level_within_0_1pct": 1.0,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2026-03-26: fmp +0.01508 lake +0.01535",
+     "2026-03-27: fmp -0.01548 lake -0.01575",
+     "2025-12-30: fmp +0.00474 lake +0.00460"
+    ]
+   },
+   {
+    "symbol": "T",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.99963,
+    "within_10bps_plus_rounding": 0.99963,
+    "level_within_0_1pct": 0.999815,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2010-11-26: fmp -0.00565 lake -0.00746",
+     "2010-11-29: fmp -0.00994 lake -0.00823",
+     "2022-04-11: fmp +0.07739 lake +0.07664"
+    ]
+   },
+   {
+    "symbol": "TJX",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.973942,
+    "within_10bps_plus_rounding": 0.99963,
+    "level_within_0_1pct": 0.998891,
+    "pass": false,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2019-08-13: fmp +0.03160 lake +0.03519",
+     "2019-08-12: fmp -0.02002 lake -0.02341",
+     "2005-12-13: fmp +0.01573 lake +0.01397"
+    ]
+   },
+   {
+    "symbol": "TLT",
+    "common_returns": 5288,
+    "judged": true,
+    "within_10bps": 0.999622,
+    "within_10bps_plus_rounding": 0.999622,
+    "level_within_0_1pct": 0.999811,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2006-11-06: fmp +0.00418 lake +0.00294",
+     "2006-11-03: fmp -0.01306 lake -0.01183",
+     "2006-09-19: fmp +0.01030 lake +0.01122"
+    ]
+   },
+   {
+    "symbol": "TMO",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 1.0,
+    "within_10bps_plus_rounding": 1.0,
+    "level_within_0_1pct": 1.0,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2015-06-10: fmp +0.01252 lake +0.01252",
+     "2021-02-02: fmp +0.00594 lake +0.00594",
+     "2006-01-25: fmp +0.00272 lake +0.00272"
+    ]
+   },
+   {
+    "symbol": "TSLA",
+    "common_returns": 4030,
+    "judged": true,
+    "within_10bps": 0.886352,
+    "within_10bps_plus_rounding": 1.0,
+    "level_within_0_1pct": 0.892334,
+    "pass": false,
+    "pass_rounding_aware": true,
+    "first_common": "2010-06-29",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2011-02-04: fmp -0.01266 lake -0.00719",
+     "2010-08-06: fmp -0.03676 lake -0.04205",
+     "2011-01-03: fmp -0.00562 lake -0.00038"
+    ]
+   },
+   {
+    "symbol": "TXN",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.99963,
+    "within_10bps_plus_rounding": 0.99963,
+    "level_within_0_1pct": 0.999815,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2010-11-29: fmp -0.00217 lake +0.00000",
+     "2010-11-26: fmp -0.00860 lake -0.01075",
+     "2012-10-01: fmp +0.00218 lake +0.00181"
+    ]
+   },
+   {
+    "symbol": "UNH",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 1.0,
+    "within_10bps_plus_rounding": 1.0,
+    "level_within_0_1pct": 1.0,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2026-03-24: fmp +0.00968 lake +0.01017",
+     "2026-03-23: fmp -0.02148 lake -0.02195",
+     "2026-03-13: fmp +0.01782 lake +0.01819"
+    ]
+   },
+   {
+    "symbol": "UNP",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 1.0,
+    "within_10bps_plus_rounding": 1.0,
+    "level_within_0_1pct": 1.0,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2005-11-01: fmp +0.00405 lake +0.00347",
+     "2009-02-20: fmp +0.02091 lake +0.02039",
+     "2005-01-27: fmp +0.00747 lake +0.00799"
+    ]
+   },
+   {
+    "symbol": "UPS",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 1.0,
+    "within_10bps_plus_rounding": 1.0,
+    "level_within_0_1pct": 1.0,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2010-11-24: fmp +0.02098 lake +0.02098",
+     "2010-10-29: fmp -0.00473 lake -0.00473",
+     "2024-11-25: fmp +0.02018 lake +0.02017"
+    ]
+   },
+   {
+    "symbol": "V",
+    "common_returns": 4604,
+    "judged": true,
+    "within_10bps": 1.0,
+    "within_10bps_plus_rounding": 1.0,
+    "level_within_0_1pct": 1.0,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2008-03-19",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2009-01-21: fmp +0.04245 lake +0.04149",
+     "2008-11-21: fmp -0.03574 lake -0.03656",
+     "2008-11-20: fmp -0.06744 lake -0.06669"
+    ]
+   },
+   {
+    "symbol": "VNQ",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.998891,
+    "within_10bps_plus_rounding": 0.998891,
+    "level_within_0_1pct": 0.999446,
+    "pass": true,
+    "pass_rounding_aware": false,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2006-10-02: fmp -0.00042 lake -0.00194",
+     "2006-09-29: fmp -0.00250 lake -0.00097",
+     "2006-09-06: fmp -0.00601 lake -0.00475"
+    ]
+   },
+   {
+    "symbol": "VZ",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.999076,
+    "within_10bps_plus_rounding": 0.999076,
+    "level_within_0_1pct": 0.744087,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2008-04-01: fmp +0.01641 lake +0.04159",
+     "2010-07-02: fmp +0.02017 lake +0.01619",
+     "2006-11-20: fmp -0.00452 lake -0.00140"
+    ]
+   },
+   {
+    "symbol": "WFC",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.99963,
+    "within_10bps_plus_rounding": 0.99963,
+    "level_within_0_1pct": 0.999815,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2010-11-29: fmp +0.01835 lake +0.02064",
+     "2010-11-26: fmp -0.01475 lake -0.01697",
+     "2011-06-13: fmp +0.02398 lake +0.02359"
+    ]
+   },
+   {
+    "symbol": "WMT",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 1.0,
+    "within_10bps_plus_rounding": 1.0,
+    "level_within_0_1pct": 1.0,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2005-09-22: fmp +0.01695 lake +0.01647",
+     "2007-09-13: fmp +0.00772 lake +0.00819",
+     "2005-09-29: fmp +0.00904 lake +0.00951"
+    ]
+   },
+   {
+    "symbol": "XLB",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.999261,
+    "within_10bps_plus_rounding": 0.999261,
+    "level_within_0_1pct": 0.99963,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2007-02-28: fmp +0.00753 lake +0.00108",
+     "2007-03-01: fmp -0.01068 lake -0.00430",
+     "2010-11-29: fmp +0.00687 lake +0.00860"
+    ]
+   },
+   {
+    "symbol": "XLE",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.99963,
+    "within_10bps_plus_rounding": 0.99963,
+    "level_within_0_1pct": 0.999815,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2006-01-19: fmp +0.02183 lake +0.01739",
+     "2006-01-18: fmp -0.01258 lake -0.00826",
+     "2017-03-21: fmp -0.00803 lake -0.00703"
+    ]
+   },
+   {
+    "symbol": "XLF",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.997967,
+    "within_10bps_plus_rounding": 0.99963,
+    "level_within_0_1pct": 0.984109,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2010-11-29: fmp +0.00511 lake +0.00832",
+     "2010-11-26: fmp -0.01178 lake -0.01435",
+     "2009-02-25: fmp -0.00765 lake -0.00621"
+    ]
+   },
+   {
+    "symbol": "XLI",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.999261,
+    "within_10bps_plus_rounding": 0.99963,
+    "level_within_0_1pct": 0.99963,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2007-02-28: fmp +0.00340 lake +0.00113",
+     "2007-03-01: fmp -0.00395 lake -0.00170",
+     "2015-08-25: fmp -0.01190 lake -0.01310"
+    ]
+   },
+   {
+    "symbol": "XLK",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.99538,
+    "within_10bps_plus_rounding": 0.999261,
+    "level_within_0_1pct": 0.999261,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2010-11-29: fmp -0.00657 lake -0.00247",
+     "2010-11-26: fmp -0.00571 lake -0.00980",
+     "2015-08-25: fmp -0.01154 lake -0.00789"
+    ]
+   },
+   {
+    "symbol": "XLP",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.999261,
+    "within_10bps_plus_rounding": 0.999261,
+    "level_within_0_1pct": 0.99963,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2007-02-28: fmp +0.00382 lake +0.00153",
+     "2007-03-01: fmp +0.00000 lake +0.00229",
+     "2016-04-20: fmp -0.01351 lake -0.01125"
+    ]
+   },
+   {
+    "symbol": "XLU",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.998891,
+    "within_10bps_plus_rounding": 0.998891,
+    "level_within_0_1pct": 0.999446,
+    "pass": true,
+    "pass_rounding_aware": false,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2016-06-27: fmp +0.00830 lake +0.01230",
+     "2016-06-24: fmp +0.00556 lake +0.00159",
+     "2007-03-12: fmp +0.01152 lake +0.00995"
+    ]
+   },
+   {
+    "symbol": "XLV",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.999261,
+    "within_10bps_plus_rounding": 0.999261,
+    "level_within_0_1pct": 0.99963,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2007-07-12: fmp +0.01580 lake +0.01867",
+     "2007-07-11: fmp +0.00624 lake +0.00341",
+     "2013-03-28: fmp +0.01010 lake +0.00878"
+    ]
+   },
+   {
+    "symbol": "XLY",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.997228,
+    "within_10bps_plus_rounding": 0.998891,
+    "level_within_0_1pct": 0.999446,
+    "pass": true,
+    "pass_rounding_aware": false,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2010-11-29: fmp -0.00495 lake -0.00220",
+     "2010-11-26: fmp -0.00601 lake -0.00819",
+     "2007-02-28: fmp +0.00157 lake +0.00341"
+    ]
+   },
+   {
+    "symbol": "XOM",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.99963,
+    "within_10bps_plus_rounding": 0.99963,
+    "level_within_0_1pct": 0.999815,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2008-01-31: fmp +0.01313 lake +0.00492",
+     "2008-02-01: fmp -0.00521 lake +0.00292",
+     "2010-11-29: fmp +0.00260 lake +0.00318"
+    ]
+   }
+  ]
+ },
+ "I1_total_return": {
+  "pass": false,
+  "symbols_compared": 97,
+  "symbols_judged": 97,
+  "symbols_pass_strict": 76,
+  "symbols_pass_only_rounding_aware": 11,
+  "symbols_fail": [
+   "AAPL",
+   "AVGO",
+   "BKNG",
+   "IWM",
+   "NVDA",
+   "T",
+   "XLB",
+   "XLE",
+   "XLK",
+   "XLU"
+  ],
+  "symbols_not_judged": [],
+  "pooled_returns": 515225,
+  "pooled_within_10bps": 0.985383,
+  "abs_diff_quantiles": {
+   "p50": 4.5860841368594585e-05,
+   "p90": 0.0002864912128976993,
+   "p99": 0.0012939205773893829,
+   "p999": 0.004942770504886048,
+   "max": 0.07101869418597428
+  },
+  "returns_where_rounding_bound_exceeds_10bps": 0.065659,
+  "per_symbol": [
+   {
+    "symbol": "AAPL",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.854925,
+    "within_10bps_plus_rounding": 0.99501,
+    "level_within_0_1pct": 0.063562,
+    "pass": false,
+    "pass_rounding_aware": false,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2005-01-19: fmp +0.00000 lake -0.01090",
+     "2005-04-07: fmp +0.03968 lake +0.02906",
+     "2005-04-06: fmp +0.00000 lake +0.01050"
+    ]
+   },
+   {
+    "symbol": "ABBV",
+    "common_returns": 3398,
+    "judged": true,
+    "within_10bps": 1.0,
+    "within_10bps_plus_rounding": 1.0,
+    "level_within_0_1pct": 0.0,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2013-01-02",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2013-02-28: fmp +0.00559 lake +0.00517",
+     "2013-01-10: fmp +0.00255 lake +0.00295",
+     "2026-02-12: fmp +0.03031 lake +0.02992"
+    ]
+   },
+   {
+    "symbol": "ABT",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.999815,
+    "within_10bps_plus_rounding": 0.999815,
+    "level_within_0_1pct": 0.0,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2013-01-02: fmp +0.02262 lake +0.01983",
+     "2006-02-07: fmp -0.00636 lake -0.00731",
+     "2005-02-10: fmp -0.00306 lake -0.00399"
+    ]
+   },
+   {
+    "symbol": "ACN",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.99963,
+    "within_10bps_plus_rounding": 0.99963,
+    "level_within_0_1pct": 0.0,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2025-10-10: fmp -0.03781 lake -0.04404",
+     "2026-01-13: fmp -0.00906 lake -0.01481",
+     "2005-06-07: fmp +0.01071 lake +0.01014"
+    ]
+   },
+   {
+    "symbol": "ADBE",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.998706,
+    "within_10bps_plus_rounding": 0.998706,
+    "level_within_0_1pct": 0.999261,
+    "pass": true,
+    "pass_rounding_aware": false,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2007-03-12: fmp +0.00842 lake +0.01200",
+     "2008-01-24: fmp +0.00493 lake +0.00844",
+     "2007-03-13: fmp -0.02152 lake -0.02497"
+    ]
+   },
+   {
+    "symbol": "ADP",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.999076,
+    "within_10bps_plus_rounding": 0.999076,
+    "level_within_0_1pct": 0.0,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2008-01-31: fmp +0.02130 lake +0.02864",
+     "2008-02-01: fmp -0.00816 lake -0.01503",
+     "2007-04-02: fmp +0.04825 lake +0.04232"
+    ]
+   },
+   {
+    "symbol": "AMAT",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.997782,
+    "within_10bps_plus_rounding": 0.999815,
+    "level_within_0_1pct": 0.000185,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2005-06-02: fmp +0.01248 lake +0.01444",
+     "2005-06-01: fmp +0.01349 lake +0.01218",
+     "2010-11-29: fmp -0.00203 lake -0.00080"
+    ]
+   },
+   {
+    "symbol": "AMD",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.997967,
+    "within_10bps_plus_rounding": 0.998891,
+    "level_within_0_1pct": 0.998891,
+    "pass": true,
+    "pass_rounding_aware": false,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2006-01-19: fmp +0.11268 lake +0.08726",
+     "2006-01-18: fmp +0.01552 lake +0.03926",
+     "2015-01-02: fmp +0.00749 lake +0.00000"
+    ]
+   },
+   {
+    "symbol": "AMGN",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 1.0,
+    "within_10bps_plus_rounding": 1.0,
+    "level_within_0_1pct": 0.0,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2008-01-22: fmp -0.04224 lake -0.04320",
+     "2008-01-23: fmp -0.01525 lake -0.01432",
+     "2008-03-31: fmp +0.00763 lake +0.00796"
+    ]
+   },
+   {
+    "symbol": "AMZN",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.882462,
+    "within_10bps_plus_rounding": 1.0,
+    "level_within_0_1pct": 0.902624,
+    "pass": false,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2006-08-02: fmp -0.01515 lake -0.00874",
+     "2006-08-01: fmp -0.01493 lake -0.02120",
+     "2006-08-18: fmp +0.00690 lake +0.00103"
+    ]
+   },
+   {
+    "symbol": "AVGO",
+    "common_returns": 4255,
+    "judged": true,
+    "within_10bps": 0.80094,
+    "within_10bps_plus_rounding": 0.996005,
+    "level_within_0_1pct": 0.0,
+    "pass": false,
+    "pass_rounding_aware": false,
+    "first_common": "2009-08-06",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2009-10-09: fmp +0.02655 lake +0.01499",
+     "2009-11-19: fmp -0.01770 lake -0.02870",
+     "2009-12-15: fmp -0.01667 lake -0.00653"
+    ]
+   },
+   {
+    "symbol": "AXP",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.999446,
+    "within_10bps_plus_rounding": 0.999446,
+    "level_within_0_1pct": 0.000185,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2005-10-03: fmp +0.00000 lake +0.00940",
+     "2010-11-26: fmp -0.01365 lake -0.01698",
+     "2010-11-29: fmp +0.02178 lake +0.02508"
+    ]
+   },
+   {
+    "symbol": "BA",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.998337,
+    "within_10bps_plus_rounding": 0.998337,
+    "level_within_0_1pct": 0.999076,
+    "pass": true,
+    "pass_rounding_aware": false,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2008-10-29: fmp +0.01452 lake +0.01820",
+     "2008-10-28: fmp +0.15694 lake +0.15463",
+     "2010-11-26: fmp -0.00766 lake -0.00933"
+    ]
+   },
+   {
+    "symbol": "BAC",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.983737,
+    "within_10bps_plus_rounding": 0.999815,
+    "level_within_0_1pct": 0.0,
+    "pass": false,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2026-06-05: fmp -0.00113 lake -0.00628",
+     "2009-03-04: fmp -0.01091 lake -0.01374",
+     "2009-03-10: fmp +0.27465 lake +0.27733"
+    ]
+   },
+   {
+    "symbol": "BKNG",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.897431,
+    "within_10bps_plus_rounding": 0.996489,
+    "level_within_0_1pct": 0.00037,
+    "pass": false,
+    "pass_rounding_aware": false,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2006-09-22: fmp +0.03788 lake +0.05022",
+     "2007-01-18: fmp -0.01170 lake -0.01999",
+     "2006-07-31: fmp +0.00000 lake -0.00812"
+    ]
+   },
+   {
+    "symbol": "BLK",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.999815,
+    "within_10bps_plus_rounding": 0.999815,
+    "level_within_0_1pct": 0.0,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2026-06-05: fmp -0.02088 lake -0.02637",
+     "2023-01-25: fmp -0.00067 lake -0.00109",
+     "2023-01-24: fmp +0.00501 lake +0.00541"
+    ]
+   },
+   {
+    "symbol": "BMY",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 1.0,
+    "within_10bps_plus_rounding": 1.0,
+    "level_within_0_1pct": 0.0,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2008-10-21: fmp +0.00420 lake +0.00326",
+     "2008-03-17: fmp -0.00782 lake -0.00872",
+     "2008-07-01: fmp +0.01550 lake +0.01461"
+    ]
+   },
+   {
+    "symbol": "BRK-B",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 1.0,
+    "within_10bps_plus_rounding": 1.0,
+    "level_within_0_1pct": 1.0,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2025-12-22: fmp +0.01052 lake +0.01096",
+     "2025-12-23: fmp +0.00156 lake +0.00112",
+     "2024-07-05: fmp +0.01351 lake +0.01331"
+    ]
+   },
+   {
+    "symbol": "CAT",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 1.0,
+    "within_10bps_plus_rounding": 1.0,
+    "level_within_0_1pct": 0.0,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2009-03-04: fmp +0.13269 lake +0.13218",
+     "2005-05-10: fmp -0.00745 lake -0.00698",
+     "2009-03-12: fmp +0.02655 lake +0.02699"
+    ]
+   },
+   {
+    "symbol": "CB",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.998337,
+    "within_10bps_plus_rounding": 0.998337,
+    "level_within_0_1pct": 0.0,
+    "pass": true,
+    "pass_rounding_aware": false,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2016-01-19: fmp +0.01360 lake -0.00135",
+     "2016-01-15: fmp -0.01483 lake +0.00000",
+     "2009-12-16: fmp +0.00431 lake -0.00284"
+    ]
+   },
+   {
+    "symbol": "COST",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.999446,
+    "within_10bps_plus_rounding": 0.999815,
+    "level_within_0_1pct": 0.0,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2017-05-10: fmp -0.00773 lake -0.00482",
+     "2008-01-22: fmp +0.02376 lake +0.02495",
+     "2008-01-23: fmp +0.03853 lake +0.03734"
+    ]
+   },
+   {
+    "symbol": "CRM",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.963962,
+    "within_10bps_plus_rounding": 0.99963,
+    "level_within_0_1pct": 0.0,
+    "pass": false,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2005-02-23: fmp -0.01031 lake -0.01447",
+     "2006-07-24: fmp +0.06168 lake +0.05845",
+     "2005-01-28: fmp -0.00901 lake -0.01175"
+    ]
+   },
+   {
+    "symbol": "CSCO",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.998706,
+    "within_10bps_plus_rounding": 0.999261,
+    "level_within_0_1pct": 0.0,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2008-01-23: fmp +0.02607 lake +0.02342",
+     "2010-11-26: fmp +0.00402 lake +0.00154",
+     "2008-01-22: fmp -0.03608 lake -0.03375"
+    ]
+   },
+   {
+    "symbol": "CVX",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 1.0,
+    "within_10bps_plus_rounding": 1.0,
+    "level_within_0_1pct": 0.0,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2010-11-29: fmp -0.00508 lake -0.00439",
+     "2010-11-26: fmp -0.01006 lake -0.01061",
+     "2005-01-21: fmp +0.00000 lake +0.00039"
+    ]
+   },
+   {
+    "symbol": "DE",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 1.0,
+    "within_10bps_plus_rounding": 1.0,
+    "level_within_0_1pct": 0.0,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2005-05-16: fmp +0.00101 lake +0.00168",
+     "2005-05-13: fmp -0.01292 lake -0.01355",
+     "2005-09-13: fmp -0.01099 lake -0.01041"
+    ]
+   },
+   {
+    "symbol": "DIA",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.99963,
+    "within_10bps_plus_rounding": 0.99963,
+    "level_within_0_1pct": 0.0,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2010-11-29: fmp -0.00240 lake +0.00009",
+     "2010-11-26: fmp -0.00839 lake -0.01082",
+     "2014-10-17: fmp +0.01625 lake +0.01534"
+    ]
+   },
+   {
+    "symbol": "DIS",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.999815,
+    "within_10bps_plus_rounding": 0.999815,
+    "level_within_0_1pct": 0.0,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2007-06-13: fmp -0.00296 lake +0.00885",
+     "2006-01-10: fmp +0.01201 lake +0.01280",
+     "2005-11-09: fmp +0.00955 lake +0.01033"
+    ]
+   },
+   {
+    "symbol": "EEM",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.993532,
+    "within_10bps_plus_rounding": 0.99538,
+    "level_within_0_1pct": 0.0,
+    "pass": true,
+    "pass_rounding_aware": false,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2007-12-12: fmp -0.01503 lake +0.03001",
+     "2007-12-11: fmp +0.00114 lake -0.04235",
+     "2007-02-28: fmp +0.01684 lake +0.02502"
+    ]
+   },
+   {
+    "symbol": "EFA",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.998152,
+    "within_10bps_plus_rounding": 0.99963,
+    "level_within_0_1pct": 0.0,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2006-09-05: fmp +0.00378 lake +0.00529",
+     "2006-09-06: fmp -0.01533 lake -0.01680",
+     "2006-09-27: fmp +0.00766 lake +0.00639"
+    ]
+   },
+   {
+    "symbol": "GE",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.999076,
+    "within_10bps_plus_rounding": 0.999076,
+    "level_within_0_1pct": 0.346452,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2012-06-15: fmp +0.01420 lake +0.01704",
+     "2007-02-14: fmp +0.01679 lake +0.01957",
+     "2007-02-15: fmp -0.00635 lake -0.00905"
+    ]
+   },
+   {
+    "symbol": "GLD",
+    "common_returns": 5288,
+    "judged": true,
+    "within_10bps": 0.997352,
+    "within_10bps_plus_rounding": 0.997352,
+    "level_within_0_1pct": 0.998676,
+    "pass": true,
+    "pass_rounding_aware": false,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2008-03-12: fmp +0.01645 lake +0.01063",
+     "2008-03-11: fmp -0.00449 lake +0.00125",
+     "2008-06-26: fmp +0.04221 lake +0.03649"
+    ]
+   },
+   {
+    "symbol": "GOOGL",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.979301,
+    "within_10bps_plus_rounding": 0.99963,
+    "level_within_0_1pct": 0.041759,
+    "pass": false,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2005-09-14: fmp -0.03109 lake -0.02785",
+     "2005-09-15: fmp +0.00134 lake -0.00125",
+     "2005-01-26: fmp +0.07078 lake +0.06843"
+    ]
+   },
+   {
+    "symbol": "GS",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.999446,
+    "within_10bps_plus_rounding": 0.999446,
+    "level_within_0_1pct": 0.0,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2007-02-28: fmp +0.00993 lake +0.02934",
+     "2007-02-27: fmp -0.06653 lake -0.08411",
+     "2026-06-01: fmp +0.02695 lake +0.02245"
+    ]
+   },
+   {
+    "symbol": "HD",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.999815,
+    "within_10bps_plus_rounding": 0.999815,
+    "level_within_0_1pct": 0.0,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2026-06-04: fmp -0.00222 lake -0.00965",
+     "2008-10-28: fmp +0.14142 lake +0.14067",
+     "2009-02-24: fmp +0.10544 lake +0.10476"
+    ]
+   },
+   {
+    "symbol": "HON",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.99076,
+    "within_10bps_plus_rounding": 0.99076,
+    "level_within_0_1pct": 0.010902,
+    "pass": true,
+    "pass_rounding_aware": false,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2018-09-17: fmp +0.01041 lake +0.00388",
+     "2009-05-18: fmp +0.03837 lake +0.04275",
+     "2009-02-18: fmp -0.02520 lake -0.02091"
+    ]
+   },
+   {
+    "symbol": "HYG",
+    "common_returns": 4841,
+    "judged": true,
+    "within_10bps": 0.99938,
+    "within_10bps_plus_rounding": 0.999587,
+    "level_within_0_1pct": 0.0,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2007-04-11",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2012-11-01: fmp +0.00492 lake -0.00054",
+     "2026-06-01: fmp -0.00078 lake -0.00585",
+     "2017-03-21: fmp -0.00816 lake -0.00713"
+    ]
+   },
+   {
+    "symbol": "IBM",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 1.0,
+    "within_10bps_plus_rounding": 1.0,
+    "level_within_0_1pct": 0.0,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2006-03-28: fmp -0.00813 lake -0.00782",
+     "2006-05-05: fmp +0.01060 lake +0.01031",
+     "2006-04-25: fmp +0.00653 lake +0.00682"
+    ]
+   },
+   {
+    "symbol": "IEF",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.998706,
+    "within_10bps_plus_rounding": 0.998891,
+    "level_within_0_1pct": 0.0,
+    "pass": true,
+    "pass_rounding_aware": false,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2026-06-01: fmp -0.00174 lake -0.00507",
+     "2007-11-14: fmp +0.00208 lake +0.00070",
+     "2006-10-10: fmp -0.00737 lake -0.00605"
+    ]
+   },
+   {
+    "symbol": "INTC",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.998522,
+    "within_10bps_plus_rounding": 0.99963,
+    "level_within_0_1pct": 0.999261,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2007-11-13: fmp +0.03372 lake +0.03035",
+     "2007-11-12: fmp +0.00587 lake +0.00875",
+     "2005-11-17: fmp +0.00961 lake +0.00803"
+    ]
+   },
+   {
+    "symbol": "INTU",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.99963,
+    "within_10bps_plus_rounding": 0.99963,
+    "level_within_0_1pct": 0.0,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2008-01-23: fmp +0.01867 lake +0.01656",
+     "2008-01-22: fmp -0.05447 lake -0.05263",
+     "2005-10-07: fmp -0.00313 lake -0.00227"
+    ]
+   },
+   {
+    "symbol": "IWM",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.986139,
+    "within_10bps_plus_rounding": 0.989281,
+    "level_within_0_1pct": 0.000185,
+    "pass": false,
+    "pass_rounding_aware": false,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2007-07-10: fmp -0.02957 lake -0.01641",
+     "2007-07-09: fmp +0.01119 lake -0.00094",
+     "2007-03-08: fmp +0.01340 lake +0.00754"
+    ]
+   },
+   {
+    "symbol": "JNJ",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.999261,
+    "within_10bps_plus_rounding": 0.999261,
+    "level_within_0_1pct": 0.0,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2010-11-26: fmp -0.00503 lake -0.00717",
+     "2010-11-29: fmp -0.00834 lake -0.00626",
+     "2006-07-26: fmp +0.00262 lake +0.00081"
+    ]
+   },
+   {
+    "symbol": "JPM",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.999261,
+    "within_10bps_plus_rounding": 0.999261,
+    "level_within_0_1pct": 0.0,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2007-07-19: fmp -0.00234 lake -0.00532",
+     "2007-07-18: fmp -0.02379 lake -0.02083",
+     "2010-11-26: fmp -0.01478 lake -0.01730"
+    ]
+   },
+   {
+    "symbol": "KO",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.997782,
+    "within_10bps_plus_rounding": 1.0,
+    "level_within_0_1pct": 0.0,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2006-01-11: fmp +0.00181 lake +0.00048",
+     "2010-11-29: fmp -0.00561 lake -0.00440",
+     "2006-01-20: fmp -0.01934 lake -0.02052"
+    ]
+   },
+   {
+    "symbol": "LIN",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.999815,
+    "within_10bps_plus_rounding": 0.999815,
+    "level_within_0_1pct": 0.0,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2026-06-04: fmp +0.00292 lake -0.00024",
+     "2005-07-27: fmp +0.01510 lake +0.01539",
+     "2005-02-04: fmp +0.02622 lake +0.02652"
+    ]
+   },
+   {
+    "symbol": "LMT",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.999815,
+    "within_10bps_plus_rounding": 0.999815,
+    "level_within_0_1pct": 0.0,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2026-06-01: fmp -0.01992 lake -0.02630",
+     "2005-02-28: fmp -0.00957 lake -0.00986",
+     "2005-10-13: fmp -0.00308 lake -0.00336"
+    ]
+   },
+   {
+    "symbol": "LOW",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 1.0,
+    "within_10bps_plus_rounding": 1.0,
+    "level_within_0_1pct": 0.0,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2009-03-06: fmp -0.00310 lake -0.00224",
+     "2008-10-10: fmp -0.01992 lake -0.01918",
+     "2008-10-13: fmp +0.11806 lake +0.11732"
+    ]
+   },
+   {
+    "symbol": "LQD",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.998891,
+    "within_10bps_plus_rounding": 0.999261,
+    "level_within_0_1pct": 0.0,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2026-06-01: fmp -0.00019 lake -0.00393",
+     "2012-11-01: fmp -0.00135 lake -0.00439",
+     "2006-10-12: fmp +0.00085 lake +0.00237"
+    ]
+   },
+   {
+    "symbol": "MA",
+    "common_returns": 5060,
+    "judged": true,
+    "within_10bps": 0.98913,
+    "within_10bps_plus_rounding": 0.999802,
+    "level_within_0_1pct": 0.013041,
+    "pass": false,
+    "pass_rounding_aware": true,
+    "first_common": "2006-05-25",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2006-09-29: fmp +0.02746 lake +0.02476",
+     "2006-07-14: fmp -0.01980 lake -0.01722",
+     "2006-06-01: fmp +0.05926 lake +0.05719"
+    ]
+   },
+   {
+    "symbol": "MCD",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.999446,
+    "within_10bps_plus_rounding": 0.999446,
+    "level_within_0_1pct": 0.0,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2026-06-02: fmp +0.00769 lake +0.00091",
+     "2010-11-29: fmp +0.00079 lake +0.00423",
+     "2010-11-26: fmp -0.00839 lake -0.01183"
+    ]
+   },
+   {
+    "symbol": "MDT",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.999815,
+    "within_10bps_plus_rounding": 0.999815,
+    "level_within_0_1pct": 0.0,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2018-09-27: fmp -0.00990 lake -0.01482",
+     "2009-05-21: fmp -0.00576 lake -0.00621",
+     "2009-05-04: fmp +0.02879 lake +0.02923"
+    ]
+   },
+   {
+    "symbol": "META",
+    "common_returns": 3553,
+    "judged": true,
+    "within_10bps": 0.999437,
+    "within_10bps_plus_rounding": 0.999437,
+    "level_within_0_1pct": 0.0,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2012-05-18",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2016-07-06: fmp +0.02366 lake +0.02189",
+     "2016-07-05: fmp -0.00168 lake +0.00009",
+     "2012-08-20: fmp +0.05093 lake +0.05039"
+    ]
+   },
+   {
+    "symbol": "MRK",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.998522,
+    "within_10bps_plus_rounding": 0.998706,
+    "level_within_0_1pct": 0.0,
+    "pass": true,
+    "pass_rounding_aware": false,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2008-01-31: fmp -0.01263 lake -0.00108",
+     "2008-01-30: fmp -0.02753 lake -0.03874",
+     "2019-08-13: fmp +0.00400 lake +0.01247"
+    ]
+   },
+   {
+    "symbol": "MS",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.998337,
+    "within_10bps_plus_rounding": 0.99963,
+    "level_within_0_1pct": 0.0,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2020-12-03: fmp +0.07164 lake +0.00062",
+     "2007-07-02: fmp +0.00046 lake +0.02441",
+     "2010-11-29: fmp +0.00746 lake +0.00891"
+    ]
+   },
+   {
+    "symbol": "MSFT",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.999076,
+    "within_10bps_plus_rounding": 0.999261,
+    "level_within_0_1pct": 0.000185,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2007-08-10: fmp -0.00734 lake -0.02014",
+     "2007-08-09: fmp -0.03587 lake -0.02333",
+     "2010-11-29: fmp -0.00104 lake +0.00238"
+    ]
+   },
+   {
+    "symbol": "NEE",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.957679,
+    "within_10bps_plus_rounding": 0.999815,
+    "level_within_0_1pct": 0.0,
+    "pass": false,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2026-06-05: fmp +0.00919 lake +0.00187",
+     "2005-07-01: fmp +0.01259 lake +0.01498",
+     "2005-07-27: fmp -0.00354 lake -0.00117"
+    ]
+   },
+   {
+    "symbol": "NFLX",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.899649,
+    "within_10bps_plus_rounding": 0.999815,
+    "level_within_0_1pct": 0.919808,
+    "pass": false,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2012-05-11: fmp +0.07767 lake +0.06849",
+     "2012-05-04: fmp -0.04587 lake -0.03725",
+     "2011-10-26: fmp +0.01802 lake +0.02624"
+    ]
+   },
+   {
+    "symbol": "NVDA",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.919608,
+    "within_10bps_plus_rounding": 0.998706,
+    "level_within_0_1pct": 0.004435,
+    "pass": false,
+    "pass_rounding_aware": false,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2016-06-27: fmp +0.00000 lake -0.01072",
+     "2016-05-26: fmp +0.00000 lake +0.01063",
+     "2016-05-17: fmp +0.00980 lake +0.00213"
+    ]
+   },
+   {
+    "symbol": "ORCL",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.99963,
+    "within_10bps_plus_rounding": 0.99963,
+    "level_within_0_1pct": 0.0,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2012-04-13: fmp -0.00686 lake -0.00488",
+     "2012-04-16: fmp +0.00432 lake +0.00280",
+     "2005-04-18: fmp +0.00756 lake +0.00855"
+    ]
+   },
+   {
+    "symbol": "PEP",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.999446,
+    "within_10bps_plus_rounding": 0.999815,
+    "level_within_0_1pct": 0.0,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2026-06-05: fmp +0.00886 lake -0.00162",
+     "2010-11-29: fmp +0.00051 lake +0.00172",
+     "2010-11-26: fmp -0.00562 lake -0.00668"
+    ]
+   },
+   {
+    "symbol": "PFE",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.984106,
+    "within_10bps_plus_rounding": 0.99963,
+    "level_within_0_1pct": 0.0,
+    "pass": false,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2010-11-26: fmp -0.00631 lake -0.01198",
+     "2010-11-29: fmp -0.00127 lake +0.00424",
+     "2009-01-29: fmp -0.02252 lake -0.02073"
+    ]
+   },
+   {
+    "symbol": "PG",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 1.0,
+    "within_10bps_plus_rounding": 1.0,
+    "level_within_0_1pct": 0.0,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2005-02-11: fmp +0.00993 lake +0.01027",
+     "2005-02-14: fmp +0.01088 lake +0.01055",
+     "2006-05-09: fmp +0.00253 lake +0.00284"
+    ]
+   },
+   {
+    "symbol": "PGR",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.998152,
+    "within_10bps_plus_rounding": 1.0,
+    "level_within_0_1pct": 0.998522,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2008-10-23: fmp +0.02335 lake +0.02212",
+     "2008-11-11: fmp +0.02457 lake +0.02579",
+     "2009-02-04: fmp +0.00833 lake +0.00719"
+    ]
+   },
+   {
+    "symbol": "PM",
+    "common_returns": 4606,
+    "judged": true,
+    "within_10bps": 0.999783,
+    "within_10bps_plus_rounding": 0.999783,
+    "level_within_0_1pct": 0.0,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2008-03-17",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2012-12-24: fmp -0.00436 lake -0.01326",
+     "2009-03-16: fmp +0.03131 lake +0.03194",
+     "2008-11-19: fmp -0.04900 lake -0.04955"
+    ]
+   },
+   {
+    "symbol": "QCOM",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.999446,
+    "within_10bps_plus_rounding": 0.99963,
+    "level_within_0_1pct": 0.0,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2026-06-04: fmp -0.02618 lake -0.02976",
+     "2005-06-01: fmp +0.02393 lake +0.02227",
+     "2005-06-02: fmp +0.00255 lake +0.00394"
+    ]
+   },
+   {
+    "symbol": "QQQ",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.998337,
+    "within_10bps_plus_rounding": 0.998522,
+    "level_within_0_1pct": 0.001293,
+    "pass": true,
+    "pass_rounding_aware": false,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2007-05-01: fmp +0.00331 lake -0.00087",
+     "2007-05-02: fmp +0.00684 lake +0.01089",
+     "2010-11-29: fmp -0.00455 lake -0.00076"
+    ]
+   },
+   {
+    "symbol": "RTX",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.999815,
+    "within_10bps_plus_rounding": 0.999815,
+    "level_within_0_1pct": 0.0,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2020-04-03: fmp -0.01562 lake -0.07756",
+     "2009-04-14: fmp -0.01741 lake -0.01811",
+     "2009-03-10: fmp +0.08669 lake +0.08600"
+    ]
+   },
+   {
+    "symbol": "SCHW",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.999076,
+    "within_10bps_plus_rounding": 1.0,
+    "level_within_0_1pct": 0.0,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2005-02-11: fmp +0.03684 lake +0.03558",
+     "2005-02-23: fmp -0.00772 lake -0.00659",
+     "2005-03-15: fmp -0.01765 lake -0.01661"
+    ]
+   },
+   {
+    "symbol": "SHY",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.998706,
+    "within_10bps_plus_rounding": 0.998706,
+    "level_within_0_1pct": 0.0,
+    "pass": true,
+    "pass_rounding_aware": false,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2026-06-01: fmp -0.00062 lake -0.00352",
+     "2007-09-10: fmp -0.00137 lake +0.00037",
+     "2007-08-31: fmp +0.00172 lake +0.00000"
+    ]
+   },
+   {
+    "symbol": "SLV",
+    "common_returns": 5079,
+    "judged": true,
+    "within_10bps": 1.0,
+    "within_10bps_plus_rounding": 1.0,
+    "level_within_0_1pct": 1.0,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2006-04-28",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2006-06-28: fmp +0.00392 lake +0.00304",
+     "2006-07-10: fmp -0.02207 lake -0.02128",
+     "2006-08-16: fmp +0.01734 lake +0.01809"
+    ]
+   },
+   {
+    "symbol": "SPGI",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.99963,
+    "within_10bps_plus_rounding": 0.99963,
+    "level_within_0_1pct": 0.0,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2012-12-14: fmp +0.03212 lake +0.02937",
+     "2005-05-24: fmp +0.01783 lake +0.01579",
+     "2009-01-28: fmp +0.09408 lake +0.09489"
+    ]
+   },
+   {
+    "symbol": "SPY",
+    "common_returns": 5288,
+    "judged": true,
+    "within_10bps": 1.0,
+    "within_10bps_plus_rounding": 1.0,
+    "level_within_0_1pct": 0.0,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2009-03-09: fmp -0.01160 lake -0.01175",
+     "2009-03-06: fmp +0.00160 lake +0.00174",
+     "2008-12-09: fmp -0.01635 lake -0.01648"
+    ]
+   },
+   {
+    "symbol": "SYK",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 1.0,
+    "within_10bps_plus_rounding": 1.0,
+    "level_within_0_1pct": 0.0,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2009-04-22: fmp +0.00166 lake +0.00134",
+     "2008-11-26: fmp +0.02495 lake +0.02527",
+     "2009-03-09: fmp -0.02592 lake -0.02562"
+    ]
+   },
+   {
+    "symbol": "T",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.962669,
+    "within_10bps_plus_rounding": 0.987063,
+    "level_within_0_1pct": 0.011271,
+    "pass": false,
+    "pass_rounding_aware": false,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2022-01-07: fmp +0.02686 lake +0.03416",
+     "2021-07-08: fmp -0.00881 lake -0.00218",
+     "2020-10-08: fmp +0.01133 lake +0.01773"
+    ]
+   },
+   {
+    "symbol": "TJX",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.915173,
+    "within_10bps_plus_rounding": 0.999076,
+    "level_within_0_1pct": 0.0,
+    "pass": false,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2019-08-13: fmp +0.03148 lake +0.03519",
+     "2008-11-24: fmp +0.05598 lake +0.05968",
+     "2019-08-12: fmp -0.02001 lake -0.02341"
+    ]
+   },
+   {
+    "symbol": "TLT",
+    "common_returns": 5288,
+    "judged": true,
+    "within_10bps": 0.999244,
+    "within_10bps_plus_rounding": 0.999244,
+    "level_within_0_1pct": 0.0,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2026-07-01: fmp +0.00337 lake -0.00050",
+     "2012-11-01: fmp -0.00609 lake -0.00819",
+     "2006-11-06: fmp +0.00430 lake +0.00294"
+    ]
+   },
+   {
+    "symbol": "TMO",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 1.0,
+    "within_10bps_plus_rounding": 1.0,
+    "level_within_0_1pct": 0.0,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2005-04-06: fmp -0.00042 lake -0.00080",
+     "2005-04-29: fmp +0.03016 lake +0.03053",
+     "2005-03-04: fmp +0.01369 lake +0.01403"
+    ]
+   },
+   {
+    "symbol": "TSLA",
+    "common_returns": 4030,
+    "judged": true,
+    "within_10bps": 0.886352,
+    "within_10bps_plus_rounding": 1.0,
+    "level_within_0_1pct": 0.892334,
+    "pass": false,
+    "pass_rounding_aware": true,
+    "first_common": "2010-06-29",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2011-02-04: fmp -0.01266 lake -0.00719",
+     "2010-08-06: fmp -0.03676 lake -0.04205",
+     "2011-01-03: fmp -0.00562 lake -0.00038"
+    ]
+   },
+   {
+    "symbol": "TXN",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.99963,
+    "within_10bps_plus_rounding": 0.99963,
+    "level_within_0_1pct": 0.0,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2010-11-29: fmp -0.00189 lake +0.00000",
+     "2010-11-26: fmp -0.00888 lake -0.01075",
+     "2009-03-06: fmp -0.01374 lake -0.01275"
+    ]
+   },
+   {
+    "symbol": "UNH",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 1.0,
+    "within_10bps_plus_rounding": 1.0,
+    "level_within_0_1pct": 0.0,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2008-11-24: fmp +0.11137 lake +0.11195",
+     "2009-02-27: fmp -0.02035 lake -0.02093",
+     "2008-10-08: fmp -0.06483 lake -0.06433"
+    ]
+   },
+   {
+    "symbol": "UNP",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.999446,
+    "within_10bps_plus_rounding": 1.0,
+    "level_within_0_1pct": 0.0,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2005-08-02: fmp +0.00524 lake +0.00409",
+     "2005-05-04: fmp +0.01756 lake +0.01871",
+     "2005-06-10: fmp -0.00189 lake -0.00077"
+    ]
+   },
+   {
+    "symbol": "UPS",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 1.0,
+    "within_10bps_plus_rounding": 1.0,
+    "level_within_0_1pct": 0.0,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2009-03-12: fmp +0.01355 lake +0.01311",
+     "2009-03-02: fmp -0.05528 lake -0.05488",
+     "2009-03-11: fmp +0.03576 lake +0.03615"
+    ]
+   },
+   {
+    "symbol": "V",
+    "common_returns": 4604,
+    "judged": true,
+    "within_10bps": 1.0,
+    "within_10bps_plus_rounding": 1.0,
+    "level_within_0_1pct": 0.0,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2008-03-19",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2008-10-23: fmp -0.00470 lake -0.00392",
+     "2008-12-02: fmp +0.03314 lake +0.03392",
+     "2008-10-31: fmp +0.02103 lake +0.02028"
+    ]
+   },
+   {
+    "symbol": "VNQ",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.998522,
+    "within_10bps_plus_rounding": 0.999076,
+    "level_within_0_1pct": 0.0,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2009-06-25: fmp +0.03008 lake +0.01325",
+     "2009-06-24: fmp +0.00538 lake +0.02183",
+     "2006-10-02: fmp -0.00032 lake -0.00194"
+    ]
+   },
+   {
+    "symbol": "VZ",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.998337,
+    "within_10bps_plus_rounding": 0.999446,
+    "level_within_0_1pct": 0.0,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2008-04-01: fmp +0.01695 lake +0.04158",
+     "2010-07-02: fmp +0.01966 lake +0.01619",
+     "2006-11-20: fmp -0.00424 lake -0.00140"
+    ]
+   },
+   {
+    "symbol": "WFC",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.999261,
+    "within_10bps_plus_rounding": 0.99963,
+    "level_within_0_1pct": 0.0,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2010-11-29: fmp +0.01786 lake +0.02064",
+     "2010-11-26: fmp -0.01476 lake -0.01697",
+     "2009-03-09: fmp +0.15942 lake +0.15796"
+    ]
+   },
+   {
+    "symbol": "WMT",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.996304,
+    "within_10bps_plus_rounding": 1.0,
+    "level_within_0_1pct": 0.0,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2006-01-12: fmp -0.01657 lake -0.01782",
+     "2007-09-12: fmp -0.00411 lake -0.00536",
+     "2006-08-14: fmp +0.00806 lake +0.00917"
+    ]
+   },
+   {
+    "symbol": "XLB",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.964147,
+    "within_10bps_plus_rounding": 0.989836,
+    "level_within_0_1pct": 0.0,
+    "pass": false,
+    "pass_rounding_aware": false,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2010-09-17: fmp +0.02083 lake +0.00018",
+     "2008-12-19: fmp -0.00800 lake -0.02051",
+     "2006-12-15: fmp +0.01856 lake +0.00752"
+    ]
+   },
+   {
+    "symbol": "XLE",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.986694,
+    "within_10bps_plus_rounding": 0.989466,
+    "level_within_0_1pct": 0.0,
+    "pass": false,
+    "pass_rounding_aware": false,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2017-09-15: fmp +0.01549 lake +0.00236",
+     "2022-12-19: fmp +0.01045 lake -0.00012",
+     "2015-12-18: fmp -0.00852 lake -0.01751"
+    ]
+   },
+   {
+    "symbol": "XLF",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.976899,
+    "within_10bps_plus_rounding": 0.99963,
+    "level_within_0_1pct": 0.0,
+    "pass": false,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2010-11-29: fmp +0.00457 lake +0.00832",
+     "2010-11-26: fmp -0.01129 lake -0.01435",
+     "2009-03-05: fmp -0.09136 lake -0.09434"
+    ]
+   },
+   {
+    "symbol": "XLI",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.999261,
+    "within_10bps_plus_rounding": 0.999446,
+    "level_within_0_1pct": 0.0,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2007-02-28: fmp +0.00331 lake +0.00113",
+     "2007-03-01: fmp -0.00371 lake -0.00170",
+     "2015-08-25: fmp -0.01183 lake -0.01310"
+    ]
+   },
+   {
+    "symbol": "XLK",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.938644,
+    "within_10bps_plus_rounding": 0.99076,
+    "level_within_0_1pct": 0.0,
+    "pass": false,
+    "pass_rounding_aware": false,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2005-12-16: fmp +0.00588 lake -0.00148",
+     "2006-12-15: fmp +0.00663 lake +0.00021",
+     "2009-06-19: fmp +0.01812 lake +0.01235"
+    ]
+   },
+   {
+    "symbol": "XLP",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.999261,
+    "within_10bps_plus_rounding": 0.999261,
+    "level_within_0_1pct": 0.0,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2007-02-28: fmp +0.00391 lake +0.00153",
+     "2016-04-21: fmp -0.01552 lake -0.01783",
+     "2016-04-20: fmp -0.01355 lake -0.01125"
+    ]
+   },
+   {
+    "symbol": "XLU",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.884679,
+    "within_10bps_plus_rounding": 0.984661,
+    "level_within_0_1pct": 0.0,
+    "pass": false,
+    "pass_rounding_aware": false,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2009-12-18: fmp +0.02187 lake +0.00865",
+     "2008-12-19: fmp +0.01905 lake +0.00595",
+     "2013-12-20: fmp +0.02143 lake +0.00990"
+    ]
+   },
+   {
+    "symbol": "XLV",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.998706,
+    "within_10bps_plus_rounding": 0.99963,
+    "level_within_0_1pct": 0.0,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2007-07-11: fmp +0.00636 lake +0.00341",
+     "2007-07-12: fmp +0.01579 lake +0.01867",
+     "2013-04-01: fmp +0.00136 lake +0.00261"
+    ]
+   },
+   {
+    "symbol": "XLY",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.991314,
+    "within_10bps_plus_rounding": 0.998891,
+    "level_within_0_1pct": 0.0,
+    "pass": true,
+    "pass_rounding_aware": false,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2010-11-29: fmp -0.00468 lake -0.00220",
+     "2008-11-21: fmp +0.07099 lake +0.06859",
+     "2010-11-26: fmp -0.00598 lake -0.00819"
+    ]
+   },
+   {
+    "symbol": "XOM",
+    "common_returns": 5411,
+    "judged": true,
+    "within_10bps": 0.99963,
+    "within_10bps_plus_rounding": 0.99963,
+    "level_within_0_1pct": 0.0,
+    "pass": true,
+    "pass_rounding_aware": true,
+    "first_common": "2005-01-03",
+    "last_common": "2026-07-09",
+    "worst": [
+     "2008-01-31: fmp +0.01307 lake +0.00493",
+     "2008-02-01: fmp -0.00520 lake +0.00292",
+     "2010-11-26: fmp -0.00862 lake -0.00930"
+    ]
+   }
+  ],
+  "note": "informational; this root does not store a dividend-adjusted column"
+ },
+ "I2_rounding": {
+  "rows": 8342352,
+  "closes_with_at_most_two_decimals": 0.914019,
+  "rows_by_close_level": {
+   "below_1": 448403,
+   "1_to_5": 1036158,
+   "5_to_10": 894749,
+   "10_and_above": 5963042
+  },
+  "share_of_bars_where_rounding_alone_can_exceed_10bps": 0.285209,
+  "that_share_by_decade": {
+   "1960": 0.8495,
+   "1970": 0.9,
+   "1980": 0.7706,
+   "1990": 0.4473,
+   "2000": 0.1824,
+   "2010": 0.0893,
+   "2020": 0.0813
+  }
+ },
+ "G5_delisted": {
+  "pass": false,
+  "universe_symbols_in_delisted_list": 211,
+  "with_bars": 209,
+  "ending_at_delisting": 159,
+  "share": 0.7608,
+  "ending_early": 12,
+  "running_past_delisting": 38,
+  "no_bars": 2,
+  "ending_early_list": [
+   "ABC last bar 2023-09-25, delisted 2025-03-15 (+537 d)",
+   "ALXN last bar 2021-07-20, delisted 2021-07-31 (+11 d)",
+   "BU last bar 2025-12-30, delisted 2026-06-08 (+160 d)",
+   "CERN last bar 2022-06-07, delisted 2022-06-18 (+11 d)",
+   "DEL last bar 2018-02-20, delisted 2018-03-05 (+13 d)",
+   "ENDP last bar 2022-08-25, delisted 2022-09-14 (+20 d)",
+   "IMS last bar 2016-09-30, delisted 2016-10-13 (+13 d)",
+   "MJN last bar 2017-06-14, delisted 2017-06-26 (+12 d)",
+   "MXIM last bar 2021-08-25, delisted 2021-09-05 (+11 d)",
+   "PBCT last bar 2022-04-01, delisted 2022-04-14 (+13 d)",
+   "RAI last bar 2017-07-24, delisted 2024-09-06 (+2601 d)",
+   "XLNX last bar 2022-02-11, delisted 2022-02-24 (+13 d)"
+  ],
+  "running_past_list": [
+   "ACF last bar 2018-04-06, delisted 2010-10-01 (-2744 d), first bar 2003-09-10",
+   "AIC last bar 2024-01-30, delisted 2024-01-05 (-25 d), first bar 2015-03-20",
+   "ATVI last bar 2023-10-20, delisted 2023-10-12 (-8 d), first bar 1993-10-25",
+   "AVB last bar 2026-08-24, delisted 2026-08-17 (-7 d), first bar 1994-03-11",
+   "BFI last bar 2025-07-14, delisted 2025-01-16 (-179 d), first bar 2018-03-26",
+   "BRY last bar 2025-12-26, delisted 2025-12-18 (-8 d), first bar 2017-07-26",
+   "CA last bar 2026-05-26, delisted 2026-05-22 (-4 d), first bar 2023-12-15",
+   "CBH last bar 2024-08-30, delisted 2024-08-26 (-4 d), first bar 2017-06-28",
+   "CEM last bar 2024-09-10, delisted 2024-09-06 (-4 d), first bar 2010-06-25",
+   "CEN last bar 2023-10-19, delisted 2023-10-06 (-13 d), first bar 2013-09-26",
+   "CHK last bar 2024-10-29, delisted 2024-10-02 (-27 d), first bar 2021-02-10",
+   "CID last bar 2024-10-31, delisted 2024-10-23 (-8 d), first bar 2015-08-20",
+   "COX last bar 2017-03-20, delisted 2016-07-26 (-237 d), first bar 2011-01-13",
+   "CSC last bar 2021-09-10, delisted 2017-03-31 (-1624 d), first bar 2003-09-10",
+   "CTC last bar 2022-03-02, delisted 2015-01-08 (-2610 d), first bar 2007-12-31",
+   "CVG last bar 2023-08-08, delisted 2023-08-02 (-6 d), first bar 1998-08-13",
+   "DPL last bar 2018-01-30, delisted 2011-11-28 (-2255 d), first bar 2003-09-10",
+   "EA last bar 2026-08-10, delisted 2026-08-05 (-5 d), first bar 1989-09-20",
+   "EQR last bar 2026-09-04, delisted 2026-08-18 (-17 d), first bar 1993-08-12",
+   "FLM last bar 2025-07-10, delisted 2022-08-01 (-1074 d), first bar 2008-10-15",
+   "FMO last bar 2023-05-23, delisted 2022-03-07 (-442 d), first bar 2004-12-23",
+   "HOT last bar 2017-03-20, delisted 2016-10-03 (-168 d), first bar 2003-09-10",
+   "ID last bar 2024-01-22, delisted 2023-12-26 (-27 d), first bar 2020-11-23",
+   "JJN last bar 2025-06-11, delisted 2023-06-07 (-735 d), first bar 2007-10-24",
+   "MER last bar 2025-08-04, delisted 2018-10-18 (-2482 d), first bar 2018-08-28",
+   "NAV last bar 2021-06-30, delisted 2007-02-14 (-5250 d), first bar 2008-06-30",
+   "NES last bar 2025-04-24, delisted 2022-02-24 (-1155 d), first bar 2017-10-12",
+   "ODP last bar 2025-12-17, delisted 2025-12-10 (-7 d), first bar 1988-06-01",
+   "PCP last bar 2019-06-07, delisted 2016-01-29 (-1225 d), first bar 2018-08-28",
+   "PET last bar 2026-03-09, delisted 2026-02-10 (-27 d), first bar 2021-09-27",
+   "RAD last bar 2023-11-06, delisted 2023-10-16 (-21 d), first bar 1980-03-17",
+   "REE last bar 2026-07-14, delisted 2026-07-07 (-7 d), first bar 2021-01-13",
+   "SFN last bar 2016-07-26, delisted 2011-09-02 (-1789 d), first bar 2013-01-18",
+   "SGN last bar 2026-06-18, delisted 2026-03-17 (-93 d), first bar 2023-11-14",
+   "SMI last bar 2025-06-26, delisted 2025-06-20 (-6 d), first bar 2004-03-17",
+   "SOV last bar 2018-01-30, delisted 2017-10-11 (-111 d), first bar 2000-01-04",
+   "SRCL last bar 2025-06-17, delisted 2024-11-01 (-228 d), first bar 1996-08-23",
+   "USG last bar 2026-11-20, delisted 2026-11-12 (-8 d), first bar 2021-11-03"
+  ],
+  "no_bars_list": [
+   "FLE",
+   "FRX"
+  ]
+ },
+ "I3_coverage": {
+  "universe": 1653,
+  "requested": 1653,
+  "not_requested": [],
+  "with_bars": 1191,
+  "no_bars": 462,
+  "no_bars_left_sp500_before_2020": 462,
+  "no_bars_other": [],
+  "no_bars_list": [
+   "AAF",
+   "AAV",
+   "ABA",
+   "ABS",
+   "ABW",
+   "ACAS",
+   "ACKH",
+   "ADL",
+   "AEX",
+   "AFN",
+   "AFS-A",
+   "AHM",
+   "AHS",
+   "ALS",
+   "AMF",
+   "AMO",
+   "ANDW",
+   "ANR",
+   "APCC",
+   "ASN",
+   "AST",
+   "AW",
+   "AWE",
+   "AYE",
+   "AZA-A",
+   "BAW",
+   "BCR",
+   "BCW",
+   "BDK",
+   "BEL",
+   "BEV",
+   "BGEN",
+   "BJS",
+   "BKB",
+   "BKO",
+   "BLS",
+   "BLY",
+   "BMC",
+   "BMET",
+   "BMGCA",
+   "BNSSA",
+   "BRK",
+   "BRL",
+   "BRNO",
+   "BS",
+   "BSC",
+   "BWN",
+   "BWY",
+   "BXLT",
+   "BYK",
+   "CBE",
+   "CBSS",
+   "CCN",
+   "CEPH",
+   "CFC",
+   "CFL",
+   "CFN",
+   "CGG",
+   "CGM",
+   "CGN",
+   "CGP",
+   "CH",
+   "CHM",
+   "CIC",
+   "CIN",
+   "CIV",
+   "CK",
+   "CKL",
+   "CLN",
+   "CLO",
+   "CLU",
+   "CMB",
+   "CMCSK",
+   "CMK",
+   "CMR",
+   "CMVT",
+   "CMX",
+   "CNG",
+   "CNT",
+   "CNW",
+   "COC-B",
+   "COV",
+   "CPQ",
+   "CPX",
+   "CSE",
+   "CSP",
+   "CSY",
+   "CTCO",
+   "CTN",
+   "CUD",
+   "CUL",
+   "CVH",
+   "CVN",
+   "CYM",
+   "CYR",
+   "CZ",
+   "DF",
+   "DFC",
+   "DGN",
+   "DGR",
+   "DJ",
+   "DMG",
+   "DML",
+   "DN",
+   "DPH",
+   "DPS",
+   "DPT",
+   "DQU",
+   "DWD",
+   "DWDP",
+   "EAL",
+   "EAS",
+   "ECK",
+   "EDS",
+   "EJN",
+   "ELG",
+   "ENRNQ",
+   "EOP",
+   "ESB",
+   "ESY",
+   "FALB",
+   "FBD",
+   "FBF",
+   "FBG",
+   "FBNI",
+   "FBO",
+   "FCI",
+   "FDC",
+   "FDO",
+   "FFB",
+   "FFI",
+   "FFS",
+   "FHP",
+   "FIN",
+   "FIR",
+   "FJ",
+   "FJCC",
+   "FLA",
+   "FLE",
+   "FLIF",
+   "FMIF",
+   "FO",
+   "FPC",
+   "FRX",
+   "FSH",
+   "FSLB",
+   "FTL-A",
+   "FWLT",
+   "GAC",
+   "GAF",
+   "GAO",
+   "GAS",
+   "GCR",
+   "GDW",
+   "GEB",
+   "GFS-A",
+   "GG",
+   "GGP",
+   "GHB",
+   "GID",
+   "GIDL",
+   "GLBC",
+   "GLK",
+   "GLM",
+   "GLR",
+   "GN",
+   "GNN",
+   "GNO",
+   "GOSHA",
+   "GPU",
+   "GQ",
+   "GR",
+   "GRH",
+   "GRL",
+   "GSI",
+   "GTW",
+   "GUX",
+   "GWF",
+   "GWO",
+   "GWU",
+   "HAR",
+   "HBJ",
+   "HBL",
+   "HBOC",
+   "HC",
+   "HCBK",
+   "HDLM",
+   "HFS",
+   "HIA",
+   "HIR",
+   "HJ",
+   "HLY",
+   "HM",
+   "HMX",
+   "HNG",
+   "HNH",
+   "HNS",
+   "HNZ",
+   "HOB",
+   "HOI",
+   "HPC",
+   "HSH",
+   "HSP",
+   "HWR",
+   "HXN",
+   "HYST",
+   "IC",
+   "ICA",
+   "IDL",
+   "IFC",
+   "IK",
+   "IKN",
+   "ILN",
+   "IMNX",
+   "IN",
+   "INA",
+   "IPL",
+   "ITC",
+   "JERR",
+   "JH",
+   "JHF",
+   "JI",
+   "JNY",
+   "JOL",
+   "JOS",
+   "JWC",
+   "JWL",
+   "JWP",
+   "KCC",
+   "KFM",
+   "KLU",
+   "KM",
+   "KNY",
+   "KOE",
+   "KRB",
+   "KRI",
+   "KSE",
+   "KTY",
+   "KWP",
+   "KYR",
+   "LCE",
+   "LEHMQ",
+   "LG",
+   "LGT",
+   "LINB",
+   "LJ",
+   "LKS",
+   "LLC",
+   "LLX",
+   "LOTS",
+   "LSO",
+   "LT",
+   "LTV",
+   "LVI",
+   "LY",
+   "MAE",
+   "MAI",
+   "MAK",
+   "MAY",
+   "MCAWA",
+   "MCL",
+   "MEE",
+   "MEL",
+   "MERQ",
+   "MFE",
+   "MHC",
+   "MHS",
+   "MHT",
+   "MII",
+   "MIL",
+   "MIS",
+   "MKG",
+   "MLL",
+   "MML",
+   "MNC",
+   "MOLX",
+   "MOP",
+   "MPH",
+   "MQC",
+   "MRN",
+   "MTI",
+   "MWI",
+   "MWW",
+   "MXS",
+   "MYG",
+   "MZ",
+   "NAB",
+   "NAE",
+   "NAL",
+   "NCC",
+   "NCE",
+   "NEC",
+   "NFB",
+   "NFK",
+   "NGH",
+   "NGX",
+   "NLC",
+   "NLT",
+   "NLV",
+   "NOVL",
+   "NOXLB",
+   "NT",
+   "NTY",
+   "NVLS",
+   "NWA",
+   "NWP",
+   "NWT",
+   "NXTL",
+   "NYN",
+   "NYX",
+   "OAT",
+   "OK",
+   "OMX",
+   "ORX",
+   "OT",
+   "PA",
+   "PABT",
+   "PALM",
+   "PAS",
+   "PBG",
+   "PDG",
+   "PDQ",
+   "PEL",
+   "PETM",
+   "PGL",
+   "PGN",
+   "PHA",
+   "PHL",
+   "PNU",
+   "PPW",
+   "PRD",
+   "PRX",
+   "PTV",
+   "PU",
+   "PVN",
+   "PVT",
+   "PWJ",
+   "PZE",
+   "QTRN",
+   "RATL",
+   "RBD",
+   "RBK",
+   "RD",
+   "RDC",
+   "RDG",
+   "RDMN",
+   "RDS",
+   "RDT",
+   "REN",
+   "RG",
+   "RHT",
+   "RI",
+   "RJR",
+   "RLM",
+   "RNB",
+   "ROH",
+   "RSH",
+   "RVB",
+   "RVS",
+   "RYC",
+   "SAPE",
+   "SBL",
+   "SCG",
+   "SCV",
+   "SEBL",
+   "SED",
+   "SFA",
+   "SFF",
+   "SFS",
+   "SFX",
+   "SGL",
+   "SHN",
+   "SIAL",
+   "SIH",
+   "SJO",
+   "SKB",
+   "SLR",
+   "SLZ",
+   "SMF",
+   "SMS",
+   "SNI",
+   "SOO",
+   "SOTR",
+   "SPP",
+   "SQB",
+   "SQD",
+   "SRD",
+   "SRR",
+   "SRY",
+   "STA",
+   "STF",
+   "STO",
+   "STY",
+   "SUNEQ",
+   "SUO",
+   "SWY",
+   "SX",
+   "SXCL",
+   "TAP-B",
+   "TCB",
+   "TCOMA",
+   "TDM",
+   "TEG",
+   "TF",
+   "TFB",
+   "TFD",
+   "TIE",
+   "TIN",
+   "TIS",
+   "TKA",
+   "TLAB",
+   "TMC-A",
+   "TNB",
+   "TOY",
+   "TRA",
+   "TRW",
+   "TWC",
+   "TXU",
+   "TYC",
+   "TYM",
+   "UC",
+   "UCM",
+   "UCT",
+   "UD",
+   "UFL",
+   "UH",
+   "UMG",
+   "UNC",
+   "UPJ",
+   "UPR",
+   "URB",
+   "USH",
+   "USHC",
+   "USS",
+   "USW",
+   "UV",
+   "UVN",
+   "VAT",
+   "VTSS",
+   "WANG",
+   "WCI",
+   "WCOM",
+   "WETT",
+   "WFI",
+   "WFT",
+   "WIN",
+   "WLA",
+   "WLB",
+   "WLP",
+   "WMX",
+   "WRC",
+   "WSN",
+   "WSW",
+   "WWY",
+   "WYE",
+   "XTO",
+   "YHOO",
+   "YNR",
+   "ZA",
+   "ZB",
+   "ZE",
+   "ZRN"
+  ]
+ },
+ "I4_date_shift": {
+  "found_after_rule": true,
+  "weeks": 24,
+  "symbol_weeks": 3636,
+  "rows": 17597,
+  "symbols": 156,
+  "ranges_by_week_start": [
+   "1974-01-06 \u2026 1974-02-10",
+   "1974-02-24 \u2026 1974-04-21",
+   "1975-02-23 \u2026 1975-04-20"
+  ],
+  "symbols_per_listed_week": {
+   "1974-01-06": 153,
+   "1974-01-13": 152,
+   "1974-01-20": 154,
+   "1974-01-27": 152,
+   "1974-02-03": 152,
+   "1974-02-10": 151,
+   "1974-02-24": 153,
+   "1974-03-03": 150,
+   "1974-03-10": 150,
+   "1974-03-17": 151,
+   "1974-03-24": 151,
+   "1974-03-31": 153,
+   "1974-04-07": 148,
+   "1974-04-14": 153,
+   "1974-04-21": 148,
+   "1975-02-23": 149,
+   "1975-03-02": 151,
+   "1975-03-09": 152,
+   "1975-03-16": 153,
+   "1975-03-23": 151,
+   "1975-03-30": 153,
+   "1975-04-06": 149,
+   "1975-04-13": 153,
+   "1975-04-20": 154
+  },
+  "rows_the_curator_leaves_out": 14626
+ },
+ "promote_memory_estimate": {
+  "rows_after_curation": 8327726,
+  "symbols": 1191,
+  "files_one_per_symbol_year": 33991,
+  "measured_bytes_per_row_dict": 520,
+  "estimate_gb_today": 8.7,
+  "note": "today's promote keeps the curator's row dicts and a checked copy of each until it writes"
+ },
+ "verdict": "FAIL",
+ "gates": {
+  "G1_agreement": "FAIL",
+  "G2_integrity": "FAIL",
+  "G3_calendar": "FAIL",
+  "G4_missing_sessions": "FAIL",
+  "G5_delisted": "FAIL"
+ },
+ "preview": {
+  "dir": "/private/tmp/claude-501/s/729070871092/scratchpad/agent-prices/preview-us-fmp",
+  "files": 4034,
+  "rows": 1002444,
+  "curator_version": "3+instruments=b282c18839900634",
+  "qe_panel_check": {
+   "symbols": [
+    "AAPL",
+    "GLD",
+    "SPY",
+    "TLT"
+   ],
+   "dates": 252
+  }
+ }
+}

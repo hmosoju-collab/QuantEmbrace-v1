@@ -917,7 +917,10 @@ class OrderManager:
                     raw_items.extend(r)
 
             orders = [_unmarshal_item(item) for item in raw_items]
-            logger.info("Found %d open orders during reconciliation", len(orders))
+            if orders:
+                logger.info("Found %d open orders during reconciliation", len(orders))
+            else:
+                logger.debug("Found 0 open orders during reconciliation")
             return orders
 
         except Exception:
@@ -927,6 +930,92 @@ class OrderManager:
     async def get_all_open_positions(self) -> list[StoredOrder]:
         """Alias for get_open_orders — used by position_monitor."""
         return await self.get_open_orders()
+
+    async def check_direction_conflict(
+        self,
+        symbol: str,
+        new_side: "OrderSide",
+        *,
+        fail_open: bool = True,
+    ) -> tuple[bool, str, float]:
+        """
+        Check whether an existing open position conflicts with a new entry direction.
+
+        Reads the positions table for the given symbol. Returns a conflict if an
+        open position exists in the OPPOSITE direction to new_side:
+            existing LONG + new SELL → conflict
+            existing SHORT + new BUY → conflict
+
+        Args:
+            symbol:    Trading symbol.
+            new_side:  The direction of the proposed new entry order.
+            fail_open: How to behave when the position store is unavailable.
+                       True  (paper) — allow the order through; log a warning.
+                       False (live)  — treat unavailability as a conflict and
+                                       reject the entry with reason
+                                       POSITION_STORE_UNAVAILABLE. Because the
+                                       system cannot know whether a conflicting
+                                       position exists, live mode must fail-closed
+                                       to avoid undetected netting.
+
+        Returns:
+            (conflict: bool, existing_direction: str, existing_qty: float)
+            conflict=True means the new entry must be rejected.
+            When fail_open=False and the store is unavailable, returns
+            (True, "POSITION_STORE_UNAVAILABLE", 0.0).
+        """
+        store_unavailable_result = (
+            (False, "FLAT", 0.0) if fail_open
+            else (True, "POSITION_STORE_UNAVAILABLE", 0.0)
+        )
+
+        if self._dynamo is None:
+            if not fail_open:
+                logger.critical(
+                    "check_direction_conflict.no_dynamo_live_fail_closed symbol=%s — "
+                    "rejecting entry because position store is None in live mode",
+                    symbol,
+                )
+            return store_unavailable_result
+
+        from shared.risk_state import position_key  # noqa: PLC0415
+
+        key = position_key(symbol)
+        try:
+            resp = await asyncio.to_thread(
+                self._dynamo.get_item,
+                TableName=self._positions_table,
+                Key=key,
+                ProjectionExpression="quantity, direction",
+            )
+            item = resp.get("Item") or {}
+            raw_qty = item.get("quantity", {}).get("N") or "0"
+            qty = float(raw_qty)
+            direction = item.get("direction", {}).get("S", "FLAT")
+
+            if abs(qty) < 1e-9 or direction == "FLAT":
+                return False, "FLAT", 0.0
+
+            conflict = (
+                (direction == "LONG" and new_side == OrderSide.SELL)
+                or (direction == "SHORT" and new_side == OrderSide.BUY)
+            )
+            return conflict, direction, qty
+        except Exception:
+            if fail_open:
+                logger.exception(
+                    "check_direction_conflict.error_fail_open symbol=%s — "
+                    "allowing entry (paper fail-open)",
+                    symbol,
+                )
+            else:
+                logger.critical(
+                    "check_direction_conflict.error_fail_closed symbol=%s — "
+                    "rejecting entry because position store raised in live mode",
+                    symbol,
+                    exc_info=True,
+                )
+            return store_unavailable_result
 
     async def get_orders_by_status(self, status_value: str) -> list[StoredOrder]:
         """
@@ -1046,6 +1135,7 @@ class OrderManager:
         tick_time: Optional[str] = None,
         signal_time: Optional[str] = None,
         risk_approval_time: Optional[str] = None,
+        strategy_name: Optional[str] = None,
     ) -> bool:
         """
         Atomically update the positions table to reflect a confirmed fill.
@@ -1172,6 +1262,9 @@ class OrderManager:
                     "product = :product, "
                     "updated_at = :ts"
                 )
+                if strategy_name:
+                    _set_clause += ", strategy_name = :strategy_name"
+                    expr_values[":strategy_name"] = {"S": strategy_name}
                 if direction != "FLAT":
                     _set_clause += " REMOVE exit_order_id, exit_trigger, exit_state"
 
@@ -1220,15 +1313,11 @@ class OrderManager:
                 risk_approval_time=risk_approval_time,
             )
 
-            # Best-effort NAV update in risk-state table.
-            # This allows the risk engine's NAV refresh loop to pick up the
-            # latest portfolio value without a full position scan.
-            # We write portfolio_value = opening_capital + realized_pnl_running.
-            # Unrealized P&L is excluded here (refreshed on next positions scan).
+            # Best-effort NAV update so the risk engine's NAV refresh loop can
+            # pick up the latest portfolio value without a full position scan.
+            # Only exit fills (realized_pnl_delta != 0) trigger a write.
             await self._write_nav_snapshot(
-                side=side,
-                filled_quantity=filled_quantity,
-                avg_fill_price=avg_fill_price,
+                realized_pnl_delta=realized_pnl - old_realized,
             )
 
             return True
@@ -1247,6 +1336,7 @@ class OrderManager:
         stop_price: Optional[float],
         take_profit: Optional[float] = None,
         policy_id: Optional[str] = None,
+        entry_signal_id: Optional[str] = None,
     ) -> bool:
         """
         Attach an exit policy to an open position immediately after entry fill.
@@ -1289,6 +1379,46 @@ class OrderManager:
                 ),
             )
             # Still attach what we have — TEE will alert on every cycle.
+
+        # Guard: do not overwrite an active exit policy that belongs to a
+        # different entry signal. If another strategy's entry is actively
+        # managing this position, overwriting its stop/TP would orphan that
+        # entry's risk management.
+        if entry_signal_id is not None and self._dynamo is not None:
+            from shared.risk_state import position_key as _pos_key  # noqa: PLC0415
+            try:
+                existing_resp = await asyncio.to_thread(
+                    self._dynamo.get_item,
+                    TableName=self._positions_table,
+                    Key=_pos_key(symbol),
+                    ProjectionExpression="exit_policy_id, quantity",
+                )
+                existing_item = existing_resp.get("Item") or {}
+                existing_pid = existing_item.get("exit_policy_id", {}).get("S", "")
+                existing_qty = float(
+                    existing_item.get("quantity", {}).get("N") or "0"
+                )
+                if existing_pid and abs(existing_qty) > 1e-9:
+                    existing_signal = existing_pid.removeprefix("POLICY-")
+                    if existing_signal and existing_signal != entry_signal_id:
+                        logger.warning(
+                            "attach_exit_policy.overwrite_blocked",
+                            symbol=symbol,
+                            existing_policy_id=existing_pid,
+                            new_entry_signal_id=entry_signal_id,
+                            reason="EXIT_POLICY_OVERWRITE_BLOCKED",
+                            detail=(
+                                "Existing exit policy belongs to a different "
+                                "entry signal — overwrite rejected to preserve "
+                                "the original position's risk management."
+                            ),
+                        )
+                        return False
+            except Exception:
+                logger.exception(
+                    "attach_exit_policy.overwrite_check_failed symbol=%s", symbol
+                )
+                # Fail-open: proceed with attach if check fails
 
         pid = policy_id or f"POLICY-{symbol}-{utc_iso()}"
         key = position_key(symbol)
@@ -1334,55 +1464,39 @@ class OrderManager:
             )
             return False
 
-    async def _write_nav_snapshot(
-        self,
-        side: "OrderSide",
-        filled_quantity: float,
-        avg_fill_price: float,
-    ) -> None:
+    async def _write_nav_snapshot(self, realized_pnl_delta: float) -> None:
         """
-        Atomically update the running portfolio NAV in DynamoDB after a fill.
+        Atomically add this fill's realized P&L to the portfolio NAV in DynamoDB.
 
-        Writes to the risk-state table so the risk engine's NAV refresh loop
-        can read current portfolio value without a full position scan.
+        Uses a realized-pnl-delta ADD rather than a cash-flow accumulator.
+        The risk_engine's loss_validator.record_fill does a put_item (full
+        replace) on the same NAV#CURRENT item — a cash-flow accumulator loses
+        its running total on every such write, causing the corruption observed
+        in Session 17 (Bug 6: nav = seed − close_notional).
 
-        The NAV item stores:
-            portfolio_value  — opening_capital + cumulative realized_pnl
-            last_fill_at     — UTC ISO timestamp of last fill
-            updated_at       — UTC ISO timestamp of this write
+        The ADD is idempotent for entry fills: realized_pnl_delta == 0 on
+        any fill that does not close or reduce a position, so those are skipped.
+        Only exits (TEE stop/TP/trailing, MIS square-off) update the NAV item.
 
-        This is a best-effort write. If it fails, the risk engine continues
-        using its last known NAV value (at most 30s stale) and logs a warning.
+        The DynamoDB expression ``if_not_exists(portfolio_value, :opening_nav)``
+        initialises the field to opening_nav when the item has just been created
+        or was last written by loss_validator (which sets portfolio_value but may
+        not carry forward the same opening_nav reference).
 
         Args:
-            side:            BUY or SELL.
-            filled_quantity: Shares filled.
-            avg_fill_price:  Average fill price.
+            realized_pnl_delta: Change in realized P&L from this fill.
+                                Positive = profitable exit, negative = loss exit.
+                                Zero = entry fill (skipped — no write issued).
         """
         if self._dynamo is None or not self._risk_state_table:
             return
 
+        if abs(realized_pnl_delta) < 1e-9:
+            return  # entry fill — no realized P&L change, skip write
+
         try:
             now = utc_iso()
-            fill_value = filled_quantity * avg_fill_price
-
-            # For a SELL, cash increases. For a BUY, cash decreases. This is a
-            # cash-flow NAV approximation; risk_engine.record_fill writes the
-            # realized-PnL NAV fields used for daily-loss gating.
-            cash_delta = fill_value if side == OrderSide.SELL else -fill_value
-            existing = await asyncio.to_thread(
-                self._dynamo.get_item,
-                TableName=self._risk_state_table,
-                Key=nav_key(),
-            )
-            old_cash = float(
-                (existing.get("Item") or {})
-                .get("realized_cash_flow", {})
-                .get("N", "0")
-            )
-            new_cash = old_cash + cash_delta
             opening_nav = float(getattr(self._settings, "portfolio_value", 1_000_000.0))
-            portfolio_value = opening_nav + new_cash
 
             await asyncio.to_thread(
                 self._dynamo.update_item,
@@ -1390,12 +1504,12 @@ class OrderManager:
                 Key=nav_key(),
                 UpdateExpression=(
                     "SET last_fill_at = :ts, updated_at = :ts, "
-                    "realized_cash_flow = :cash, portfolio_value = :nav"
+                    "portfolio_value = if_not_exists(portfolio_value, :opening_nav) + :delta"
                 ),
                 ExpressionAttributeValues={
                     ":ts": {"S": now},
-                    ":cash": {"N": str(new_cash)},
-                    ":nav": {"N": str(portfolio_value)},
+                    ":opening_nav": {"N": str(opening_nav)},
+                    ":delta": {"N": str(realized_pnl_delta)},
                 },
             )
         except Exception:
